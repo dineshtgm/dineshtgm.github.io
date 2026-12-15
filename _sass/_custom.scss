@@ -120,8 +120,9 @@ html[data-theme="dark"] .archive h2 { color: #fff; }
 
 /* ---------- Coloured cards (home skills + research themes) ---------- */
 .cards {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  display: grid; grid-template-columns: repeat(2, 1fr);
   gap: 1em; margin: 0 0 1.8em;
+  @media (max-width: 600px) { grid-template-columns: 1fr; }
 }
 .card {
   background: var(--global-bg-color);
