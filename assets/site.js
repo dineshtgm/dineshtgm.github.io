@@ -206,7 +206,7 @@
     ctx.clearRect(0, 0, W, H);
 
     // 1) EM waves: enter left, attenuate to the right (absorption)
-    var waves = [ {y:.22, c:"20,200,212", k:.018, sp:.0016}, {y:.55, c:"139,124,246", k:.014, sp:.0012}, {y:.84, c:"20,200,212", k:.022, sp:.0019} ];
+    var waves = [ {y:.22, c:"76,194,255", k:.018, sp:.0016}, {y:.55, c:"106,92,255", k:.014, sp:.0012}, {y:.84, c:"76,194,255", k:.022, sp:.0019} ];
     waves.forEach(function(w){
       ctx.beginPath();
       for (var x = 0; x <= W; x += 6){
@@ -242,7 +242,7 @@
       if (!reduce) p.x += p.v * (.2 + 1.1 * S);
       if (p.x > W + 20){ p.x = rnd(-160, -20); p.v = rnd(.5, 1); }
       var fx = Math.max(0, Math.min(1, p.x / W));
-      var col = "rgba(" + Math.round(255 - 235 * fx) + "," + Math.round(138 + 62 * fx) + "," + Math.round(61 + 151 * fx) + ",";
+      var col = "rgba(" + Math.round(106 - 30 * fx) + "," + Math.round(92 + 102 * fx) + ",255,";   // indigo (hot) -> electric blue (cool)
       var y = rowY + Math.sin(p.x * .03 + j) * 6 * (1 - S);
       var grd = ctx.createRadialGradient(p.x, y, 0, p.x, y, 9);
       grd.addColorStop(0, col + (.12 + .22 * S) + ")"); grd.addColorStop(1, col + "0)");
