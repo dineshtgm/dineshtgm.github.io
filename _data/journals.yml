@@ -13,7 +13,7 @@
 "ACS Applied Nano Materials":                            { abbr: "ACS ANM",     color: "#2b5d8a", cover: "" }
 "Advanced Composites and Hybrid Materials":              { abbr: "ACHM",        color: "#6b3fa0", cover: "" }
 "Carbon":                                                { abbr: "Carbon",      color: "#26323d", cover: "" }
-"Chemical Engineering Journal":                          { abbr: "Chem. Eng. J.", color: "#0f6d74", cover: "" }
+"Chemical Engineering Journal":                          { abbr: "Chem. Eng. J.", color: "#0f6d74", cover: "chem-eng-j.jpg" }
 "Colloids and Surfaces A":                               { abbr: "Colloids A",  color: "#3d7a4a", cover: "" }
 "Composites Communications":                             { abbr: "Compos. Commun.", color: "#a2481e", cover: "" }
 "Composites Part A: Applied Science and Manufacturing":  { abbr: "Compos. Part A", color: "#c2571f", cover: "" }
