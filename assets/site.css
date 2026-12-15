@@ -304,3 +304,19 @@ a.cline:hover{background:var(--paper)}
 .lb__nav--prev{left:2vw}.lb__nav--next{right:2vw}
 @media (max-width:760px){.hl__nav{width:40px;height:40px;font-size:1.6rem}.hl__nav--prev{left:2px}.hl__nav--next{right:2px}.lb__nav{width:44px;height:44px;top:auto;bottom:3vh;transform:none}}
 .fcard__cover:has(.fcard__fig){background:#fff}
+
+/* ---------- Selected work carousel ---------- */
+.carousel{position:relative;margin:2rem 0 1rem}
+.car__view{overflow:hidden;padding:.6rem .2rem 1.2rem;margin:0 -.2rem}
+.carousel .feat{display:flex;gap:1.4rem;margin:0;grid-template-columns:none;transition:transform .6s cubic-bezier(.4,.1,.2,1)}
+.carousel .fcard{flex:0 0 calc((100% - 2.8rem)/3)}
+.carousel .hl__nav{top:92px;transform:none}
+.carousel .car__prev{left:-22px}.carousel .car__next{right:-22px}
+.carousel .fcard__cover{aspect-ratio:auto;height:210px;overflow:hidden}
+.fcard__cover--journal{background:linear-gradient(135deg,#e9eef5,#f6f8fb)!important;display:flex;align-items:center;justify-content:center}
+.fcard__cover--journal img{height:178px!important;width:auto!important;border-radius:4px;box-shadow:0 8px 20px rgba(14,27,44,.22)}
+.car__dots{display:flex;justify-content:center;gap:.45rem;margin-top:.2rem}
+.car__dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#c9d3de;cursor:pointer;transition:width .3s,background .3s}
+.car__dots button.is-on{width:22px;border-radius:4px;background:var(--ink)}
+@media (max-width:1000px){.carousel .fcard{flex-basis:calc((100% - 1.4rem)/2)}}
+@media (max-width:640px){.carousel .fcard{flex-basis:100%}.carousel .car__prev{left:-6px}.carousel .car__next{right:-6px}}

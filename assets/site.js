@@ -76,6 +76,36 @@
   apply();
   })();
 
+  /* ---- Selected work carousel: 3 visible, moves one card at a time ---- */
+  var car = document.getElementById("featCarousel");
+  if (car){
+    var view = car.querySelector(".car__view"), ctrack = car.querySelector(".car__track");
+    var cards = Array.prototype.slice.call(ctrack.children), total = cards.length;
+    var dotsBox = car.querySelector(".car__dots"), idx = 0, timer = null, hover = false;
+    function perView(){ return window.innerWidth <= 640 ? 1 : (window.innerWidth <= 1000 ? 2 : 3); }
+    function maxIdx(){ return Math.max(0, total - perView()); }
+    function buildDots(){
+      dotsBox.innerHTML = "";
+      for (var i = 0; i <= maxIdx(); i++){ var d = document.createElement("button"); d.type = "button"; d.setAttribute("aria-label", "Go to card " + (i + 1)); (function(k){ d.addEventListener("click", function(){ go(k); restart(); }); })(i); dotsBox.appendChild(d); }
+    }
+    function go(i){
+      var m = maxIdx(); idx = i > m ? 0 : (i < 0 ? m : i);
+      var step = cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : 0;
+      ctrack.style.transform = "translateX(" + (-idx * step) + "px)";
+      Array.prototype.forEach.call(dotsBox.children, function(d, k){ d.classList.toggle("is-on", k === idx); });
+    }
+    function restart(){ clearInterval(timer); if (!reduce) timer = setInterval(function(){ if (!hover && !document.hidden) go(idx + 1); }, 4500); }
+    car.querySelector(".car__prev").addEventListener("click", function(){ go(idx - 1); restart(); });
+    car.querySelector(".car__next").addEventListener("click", function(){ go(idx + 1); restart(); });
+    car.addEventListener("mouseenter", function(){ hover = true; });
+    car.addEventListener("mouseleave", function(){ hover = false; });
+    var sx = null;
+    view.addEventListener("touchstart", function(e){ sx = e.touches[0].clientX; }, {passive:true});
+    view.addEventListener("touchend", function(e){ if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40){ go(idx + (dx < 0 ? 1 : -1)); restart(); } sx = null; });
+    window.addEventListener("resize", function(){ buildDots(); go(Math.min(idx, maxIdx())); });
+    buildDots(); go(0); restart();
+  }
+
   /* ---- figure strip: auto-scroll + arrows; lightbox with prev/next ---- */
   var hl = document.querySelector(".hl");
   if (hl){

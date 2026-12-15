@@ -5,9 +5,9 @@
 #   type: article / review
 #   cites: number from Google Scholar (update now and then)
 #   link: paste the DOI link, e.g. https://doi.org/10.1016/j.carbon.2022.09.045
-#   featured: true  -> also shown in "Selected publications" (keep 3)
-#   figure: image in images/featured/ shown on a featured card (e.g. a graphical abstract)
-#   art: thermal / emi / network / liquidmetal / green / energy  (drawing used if there is no figure)
+#   featured: true  -> also shown in the "Selected work" carousel
+#   figure: image in images/featured/ shown on its carousel card (e.g. a graphical abstract);
+#           without one, the card shows the journal cover
 # Your name (D. Mani) is highlighted automatically.
 # ============================================================
 - year: 2026
@@ -20,8 +20,7 @@
   cites: 0
   link: https://doi.org/10.1016/j.cej.2026.181744
   featured: true
-  art: emi
-  figure: cej-2026-cover.jpg
+
 - year: 2026
   title: A fully starch-based platform moving beyond partial eco-friendliness for system-level biodegradable organic electronics
   authors: H. Kim, D. Mani, T. Hwang, J. Park, Y. Kim, H. Jang, S. Kim, H.S. Lee
@@ -39,6 +38,8 @@
   type: review
   cites: 1
   link: https://doi.org/10.1016/j.pmatsci.2026.101781
+  featured: true
+
 - year: 2026
   title: 'Photocatalysis-driven gas and chemical sensors: from fundamental mechanisms to advanced materials and emerging applications'
   authors: V. Magdum, D. Mani, J. Park, H.S. Lee
@@ -48,6 +49,8 @@
   type: review
   cites: 2
   link: https://doi.org/10.1016/j.cej.2026.173552
+  featured: true
+
 - year: 2026
   title: Delamination-free multifunctional composite via sugar-templating for thermal interface materials with electromagnetic interference shielding and electrical insulation
   authors: M. Yasir, D. Mani, T. Zahra, K. Kang, M.A. Islam, H.-K. Kim, S.-R. Kim
@@ -66,6 +69,9 @@
   type: article
   cites: 12
   link: https://doi.org/10.1016/j.mtcomm.2025.112043
+  featured: true
+  figure: mtc-2025-gradient.jpg
+
 - year: 2025
   title: Recent advances in structural designs and fabrication of flexible polymer composite films with high thermal conductivity and electromagnetic interference shielding performance
   authors: D. Mani, R. Qurratulain, S.-R. Kim
@@ -75,6 +81,8 @@
   type: review
   cites: 45
   link: https://doi.org/10.1039/d4tc05170j
+  featured: true
+
 - year: 2025
   title: Self-alignment of MXene films induced by electrostatic repulsion from TaS2 nanosheets for multifunctional applications
   authors: S. Anand, D. Mani, M.A. Islam, W.K. Choi, P.J. Park, H. Kim, S.-R. Kim
@@ -102,6 +110,8 @@
   type: article
   cites: 21
   link: https://doi.org/10.1016/j.jmst.2024.07.007
+  featured: true
+
 - year: 2024
   title: 'Janus polyurethane composite film with highly aligned graphene fluoride and liquid metal: a versatile technique for thermal management and electromagnetic interference shielding'
   authors: D. Mani, S. Anand, M.C. Vu, M.A. Islam, S.-R. Kim
@@ -111,6 +121,9 @@
   type: article
   cites: 29
   link: https://doi.org/10.1016/j.compositesa.2024.108179
+  featured: true
+  figure: compa-2024-janus.jpg
+
 - year: 2024
   title: 'Polyurethane composite films with self-assembled graphene fluoride: constructing conductive pathways for thermal management with electrical insulation'
   authors: D. Mani, S. Anand, S.-R. Kim
@@ -120,6 +133,9 @@
   type: article
   cites: 22
   link: https://doi.org/10.1016/j.coco.2024.101853
+  featured: true
+  figure: coco-2024-gf-pu.jpg
+
 - year: 2024
   title: A continuous interfacial bridging approach to fabricate ultrastrong hydroxylated carbon nanotubes intercalated MXene films with superior electromagnetic interference shielding and thermal dissipating properties
   authors: S. Anand, M.C. Vu, D. Mani, et al.
@@ -129,6 +145,8 @@
   type: article
   cites: 67
   link: https://doi.org/10.1007/s42114-024-00842-5
+  featured: true
+
 - year: 2024
   title: Robust 2D layered MXene-boron phosphide/aramid nanofiber films for thermal conductivity and electromagnetic interference shielding
   authors: S. Anand, D. Mani, S.-R. Kim
@@ -165,6 +183,9 @@
   type: article
   cites: 68
   link: https://doi.org/10.1016/j.coco.2023.101735
+  featured: true
+  figure: coco-2023-liquid-metal.jpg
+
 - year: 2023
   title: Dual 3D networks of graphene derivatives-based polydimethylsiloxane composites for electrically insulating electronic packaging materials with outstanding electromagnetic interference shielding and thermal dissipation
   authors: S. Anand, M.C. Vu, D. Mani, J.-B. Kim, T.-H. Jeong, M.A. Islam, S.-R. Kim
@@ -174,6 +195,8 @@
   type: article
   cites: 137
   link: https://doi.org/10.1016/j.cej.2023.142017
+  featured: true
+
 - year: 2023
   title: Fabrication of novel M-type cobalt doped barium hexaferrite nanoplatelets/graphitic carbon nitride composite for efficient supercapacitor applications
   authors: M. Suganya, S. Anand, D. Mani, M.C. Vu, S. Muniyappan, K. Mohamed Racik, S. Nandhini, J. Kishor Kumar
@@ -202,8 +225,8 @@
   cites: 99
   link: https://doi.org/10.1016/j.carbon.2022.09.047
   featured: true
-  art: thermal
   figure: carbon-2022-stretching.jpg
+
 - year: 2022
   title: Nacre-inspired nanocomposite papers of graphene fluoride integrated 3D aramid nanofibers towards heat-dissipating applications
   authors: M.C. Vu, D. Mani, T.-H. Jeong, J.-B. Kim, C.-S. Lim, H. Kang, M.A. Islam, O.-C. Lee, P.J. Park, S.-R. Kim
@@ -213,6 +236,9 @@
   type: article
   cites: 65
   link: https://doi.org/10.1016/j.cej.2021.132182
+  featured: true
+  figure: cej-2022-nacre.jpg
+
 - year: 2022
   title: Vertically interconnected network of graphene fluoride for highly thermoconductive and electrically insulating epoxy composites
   authors: N.A.T. Thieu, D. Mani, M.C. Vu, J.C. Won, K.-Y. Yon, S.-R. Kim
@@ -249,8 +275,8 @@
   cites: 78
   link: https://doi.org/10.1016/j.compositesa.2021.106585
   featured: true
-  art: network
   figure: compa-2021-3d-gf-epoxy.jpg
+
 - year: 2021
   title: Intensification of thermal energy storage using copper-pentaerythritol nanocomposites for renewable energy utilization
   authors: D. Mani, M.K. Saranprabhu, K.S. Rajan
@@ -260,6 +286,8 @@
   type: article
   cites: 28
   link: https://doi.org/10.1016/j.renene.2020.08.119
+  featured: true
+
 - year: 2021
   title: Fabrication and analysis of energy efficient low-cost wireless gas sensor based on ZnO thin films
   authors: D. Mani, K. Ponnusamy, G.K. Mani, D. Ponnusamy, K. Tsuchiya
@@ -269,6 +297,8 @@
   type: article
   cites: 3
   link: https://doi.org/10.1166/jnn.2021.19071
+  featured: true
+
 - year: 2021
   title: Hybrid shell of MXene and reduced graphene oxide assembled on PMMA bead core towards tunable thermoconductive and EMI shielding nanocomposites
   authors: M.C. Vu, D. Mani, J.-B. Kim, T.-H. Jeong, S. Park, G. Murali, I. In, J.-C. Won, D. Losic, C.-S. Lim, S.-R. Kim
@@ -287,3 +317,4 @@
   type: article
   cites: 1
   link: ''
+  featured: true

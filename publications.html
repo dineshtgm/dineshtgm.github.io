@@ -15,21 +15,27 @@ lead: "Peer-reviewed articles and reviews on thermally conductive and EMI-shield
       <div><p class="eyebrow">Highlights</p><h2 class="h2">Selected <em>work</em></h2></div>
       <a class="link-arrow" href="{{ p.links[0].url }}" target="_blank" rel="noopener">Google Scholar →</a>
     </div>
-    <div class="feat">
-      {% assign fi = 0 %}
-      {% for pub in site.data.publications %}{% if pub.featured %}{% assign fi = fi | plus: 1 %}
-      <article class="fcard reveal">
-        <div class="fcard__cover">
-          {% if pub.figure %}<img class="fcard__fig" src="{{ '/images/featured/' | append: pub.figure | relative_url }}" alt="Figure: {{ pub.title | escape }}" loading="lazy">{% else %}<img src="{{ '/assets/art/' | append: pub.art | append: '.svg' | relative_url }}" alt="" loading="lazy">{% endif %}
-        </div>
+    <div class="carousel" id="featCarousel">
+      <button class="hl__nav hl__nav--prev car__prev" type="button" aria-label="Previous paper">‹</button>
+      <button class="hl__nav hl__nav--next car__next" type="button" aria-label="Next paper">›</button>
+      <div class="car__view">
+        <div class="feat car__track">
+      {% for pub in site.data.publications %}{% if pub.featured %}{% assign jn = site.data.journals[pub.journal] %}
+      <article class="fcard">
+        {% if pub.figure %}<div class="fcard__cover"><img class="fcard__fig" src="{{ '/images/featured/' | append: pub.figure | relative_url }}" alt="Figure: {{ pub.title | escape }}" loading="lazy"></div>
+        {% elsif jn and jn.cover != "" %}<div class="fcard__cover fcard__cover--journal"><img src="{{ '/images/covers/' | append: jn.cover | relative_url }}" alt="{{ pub.journal }} cover" loading="lazy"></div>
+        {% else %}<div class="fcard__cover"><img src="{{ '/assets/art/network.svg' | relative_url }}" alt="" loading="lazy"></div>{% endif %}
         <div class="fcard__meta"><span class="fcard__journal">{{ pub.journal }}</span><span class="fcard__year">{{ pub.year }}</span></div>
         <div class="fcard__body">
-          <div class="tags">{% if pub.first_author %}<span class="tag">First author</span>{% endif %}{% if pub.cites > 0 %}<span class="tag tag--cite">Cited by {{ pub.cites }}</span>{% endif %}</div>
+          <div class="tags">{% if pub.first_author %}<span class="tag">First author</span>{% else %}<span class="tag tag--rev">Co-author</span>{% endif %}{% if pub.cites > 0 %}<span class="tag tag--cite">Cited by {{ pub.cites }}</span>{% endif %}</div>
           <h3><a href="{% if pub.link != '' %}{{ pub.link }}{% else %}https://scholar.google.com/scholar?q={{ pub.title | url_encode }}{% endif %}" target="_blank" rel="noopener">{{ pub.title }}</a></h3>
           <p class="fcard__auth">{{ pub.authors | replace: "D. Mani", "<b class='me'>D. Mani</b>" }}</p>
         </div>
       </article>
       {% endif %}{% endfor %}
+        </div>
+      </div>
+      <div class="car__dots" aria-hidden="true"></div>
     </div>
 
     <!-- scrolling figure strip -->
