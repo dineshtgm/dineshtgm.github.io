@@ -51,8 +51,8 @@
     var s = (q.value || "").trim().toLowerCase(), shown = 0;
     pubs.forEach(function(p){
       var ok = (!s || p._txt.indexOf(s) > -1) &&
-        (mode === "all" || (mode === "first" && p.dataset.first === "true") ||
-         (mode === "co" && p.dataset.first !== "true") || (mode === "review" && p.dataset.type === "review"));
+        (mode === "all" || (mode === "review" && p.dataset.type === "review") ||
+         (mode === "article" && p.dataset.type !== "review"));
       p.classList.toggle("is-hidden", !ok); if (ok) shown++;
     });
     var capping = !expanded && !s && mode === "all", k = 0;
