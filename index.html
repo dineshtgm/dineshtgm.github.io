@@ -59,7 +59,9 @@ layout: default
         <li><span class="latest__n">{{ forloop.index }}</span><div>
           <span class="latest__meta">{{ pub.year }} {% if forloop.first %}<span class="tag tag--hot">New</span>{% else %}<span class="tag tag--recent">Recent</span>{% endif %}</span>
           <a href="{% if pub.link != '' %}{{ pub.link }}{% else %}https://scholar.google.com/scholar?q={{ pub.title | url_encode }}{% endif %}" target="_blank" rel="noopener">{{ pub.title }}</a>
-          <span class="latest__j">{{ pub.journal }}</span></div></li>
+          {% assign jn = site.data.journals[pub.journal] %}
+          <span class="latest__j"><i>{{ pub.journal }}</i>{% if pub.details %}, {{ pub.details }}{% endif %} ({{ pub.year }})</span>
+          {% if jn and jn.jif %}<span class="metrics metrics--side"><span class="m m--if">IF {{ jn.jif }}</span><span class="m m--q">{{ jn.quartile }}</span><span class="m m--pct">JCR top {{ 100 | minus: jn.pct | round: 1 }}%</span></span>{% endif %}</div></li>
         {% endfor %}
       </ol>
       <a class="link-arrow" href="{{ '/publications/' | relative_url }}">All publications →</a>

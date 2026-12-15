@@ -122,7 +122,7 @@ em{font-style:normal;color:#1d5fd6}
 .latest__meta .tag{margin-left:.2rem}
 .latest a{font-weight:600;font-size:.9rem;line-height:1.35;text-decoration:none;display:block}
 .latest a:hover{color:#1d5fd6}
-.latest__j{display:block;font-size:.75rem;color:var(--ink-2);font-style:italic;margin-top:.15rem}
+.latest__j{display:block;font-size:.76rem;color:var(--ink-2);margin-top:.2rem}
 
 /* ---------- research ---------- */
 .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
@@ -388,3 +388,4 @@ a.cline:hover .cline__ic--brand{background:#fff;border-color:#b9c9e2}
 .tag--hot{background:#ff4d6d;color:#fff;letter-spacing:.1em;animation:hotPulse 1s ease-in-out infinite}
 .tag--recent{background:rgba(76,194,255,.14);color:#1d5fd6}
 @media (prefers-reduced-motion:reduce){.tag--hot{animation:none}}
+.metrics--side{margin-top:.4rem}

@@ -13,7 +13,7 @@
   title: Delamination-free boron nitride/MXene multilayer films via triple-coordination interfacial bridging for thermal management and electromagnetic interference shielding
   authors: D. Mani, T. Hwang, Y. Kim, H. Jang, J. Seo, S. Kim, S. Oh, M. Yasir, S.-R. Kim, et al.
   journal: Chemical Engineering Journal
-  details: '181744'
+  details: "548, 181744"
   first_author: true
   type: article
   cites: 0
@@ -27,12 +27,13 @@
   first_author: false
   type: article
   cites: 0
+  details: "8(6), 2596–2604"
   link: https://doi.org/10.1021/acsaelm.6c00095
 - year: 2026
   title: 'Design rules for key factors governing two-dimensional MXenes (Mn+1XnTx) in photovoltaic performance: from etching chemistry to programmable interfacial engineering'
   authors: M. Rostami, H. Jang, D. Mani, V. Magdum, D. Tsogbayar, M. Abdi-Jalebi, H.S. Lee, et al.
   journal: Progress in Materials Science
-  details: '101781'
+  details: "164, 101781"
   first_author: false
   type: review
   cites: 1
