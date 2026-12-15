@@ -314,7 +314,9 @@
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !panel.hidden) close(); });
   // on arrival the cat peeks up from the bottom edge, jumps up, then offers help
   var bubble = document.getElementById("qaBubble");
-  function showBubble(){ if (panel.hidden) bubble.hidden = false; }
+  var bubbleTimer;
+  function hideBubble(){ bubble.classList.add("is-leaving"); setTimeout(function(){ bubble.hidden = true; bubble.classList.remove("is-leaving"); }, 500); }
+  function showBubble(){ if (!panel.hidden) return; bubble.hidden = false; clearTimeout(bubbleTimer); bubbleTimer = setTimeout(hideBubble, 10000); }
   bubble.addEventListener("click", function(e){ if (e.target.id === "qaBubbleX") return; bubble.hidden = true; open(); });
   document.getElementById("qaBubbleX").addEventListener("click", function(e){ e.stopPropagation(); bubble.hidden = true; });
   fab.addEventListener("click", function(){ bubble.hidden = true; });
