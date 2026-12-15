@@ -6,26 +6,28 @@
 #          file name here (e.g. "carbon.jpg"). Only use covers you have the
 #          right to reuse (e.g. your own cover-featured article, or publisher
 #          permission). Leave "" to show the coloured tile.
+#   jif / quartile / pct: Journal Impact Factor, JIF quartile and JIF percentile
+#          from Clarivate JCR 2025 (best category). Update each June.
 # A journal not listed here gets a grey tile automatically.
 # ============================================================
-"ACS Applied Electronic Materials":                      { abbr: "ACS AEM",     color: "#1f4e79", cover: "acs-aem.jpg" }
-"ACS Applied Materials & Interfaces":                    { abbr: "ACS AMI",     color: "#1f4e79", cover: "acs-ami.jpg" }
-"ACS Applied Nano Materials":                            { abbr: "ACS ANM",     color: "#2b5d8a", cover: "acs-anm.jpg" }
-"Advanced Composites and Hybrid Materials":              { abbr: "ACHM",        color: "#6b3fa0", cover: "achm.jpg" }
-"Carbon":                                                { abbr: "Carbon",      color: "#26323d", cover: "carbon.jpg" }
-"Chemical Engineering Journal":                          { abbr: "Chem. Eng. J.", color: "#0f6d74", cover: "chem-eng-j.jpg" }
-"Colloids and Surfaces A":                               { abbr: "Colloids A",  color: "#3d7a4a", cover: "colloids-a.jpg" }
-"Composites Communications":                             { abbr: "Compos. Commun.", color: "#a2481e", cover: "compos-commun.jpg" }
-"Composites Part A: Applied Science and Manufacturing":  { abbr: "Compos. Part A", color: "#c2571f", cover: "compos-part-a.jpg" }
-"Inorganic Chemistry Communications":                    { abbr: "Inorg. Chem. Commun.", color: "#55606b", cover: "inorg-chem-commun.jpg" }
-"Journal of Materials Chemistry C":                      { abbr: "J. Mater. Chem. C", color: "#7a1f3d", cover: "jmcc.jpg" }
-"Journal of Materials Science & Technology":             { abbr: "JMST",        color: "#3a4f8a", cover: "jmst.jpg" }
+"ACS Applied Electronic Materials":                      { abbr: "ACS AEM",     color: "#1f4e79", cover: "acs-aem.jpg", jif: 4.7, quartile: "Q2", pct: 72.0 }
+"ACS Applied Materials & Interfaces":                    { abbr: "ACS AMI",     color: "#1f4e79", cover: "acs-ami.jpg", jif: 7.9, quartile: "Q1", pct: 78.1 }
+"ACS Applied Nano Materials":                            { abbr: "ACS ANM",     color: "#2b5d8a", cover: "acs-anm.jpg", jif: 5.8, quartile: "Q2", pct: 68.8 }
+"Advanced Composites and Hybrid Materials":              { abbr: "ACHM",        color: "#6b3fa0", cover: "achm.jpg", jif: 15.5, quartile: "Q1", pct: 95.7 }
+"Carbon":                                                { abbr: "Carbon",      color: "#26323d", cover: "carbon.jpg", jif: 12.7, quartile: "Q1", pct: 88.5 }
+"Chemical Engineering Journal":                          { abbr: "Chem. Eng. J.", color: "#0f6d74", cover: "chem-eng-j.jpg", jif: 12.5, quartile: "Q1", pct: 96.0 }
+"Colloids and Surfaces A":                               { abbr: "Colloids A",  color: "#3d7a4a", cover: "colloids-a.jpg", jif: 5.4, quartile: "Q2", pct: 63.6 }
+"Composites Communications":                             { abbr: "Compos. Commun.", color: "#a2481e", cover: "compos-commun.jpg", jif: 8.6, quartile: "Q1", pct: 84.3 }
+"Composites Part A: Applied Science and Manufacturing":  { abbr: "Compos. Part A", color: "#c2571f", cover: "compos-part-a.jpg", jif: 8.2, quartile: "Q1", pct: 88.0 }
+"Inorganic Chemistry Communications":                    { abbr: "Inorg. Chem. Commun.", color: "#55606b", cover: "inorg-chem-commun.jpg", jif: 5.9, quartile: "Q1", pct: 87.8 }
+"Journal of Materials Chemistry C":                      { abbr: "J. Mater. Chem. C", color: "#7a1f3d", cover: "jmcc.jpg", jif: 5.1, quartile: "Q2", pct: 73.6 }
+"Journal of Materials Science & Technology":             { abbr: "JMST",        color: "#3a4f8a", cover: "jmst.jpg", jif: 16.8, quartile: "Q1", pct: 99.5 }
 "Journal of Nanoscience and Nanotechnology":             { abbr: "J. Nanosci. Nanotech.", color: "#55606b", cover: "jnn.jpg" }
-"Materials Today Communications":                        { abbr: "Mater. Today Commun.", color: "#c2410c", cover: "mater-today-commun.jpg" }
-"Nanoscale":                                             { abbr: "Nanoscale",   color: "#8a1f2f", cover: "nanoscale.jpg" }
-"Polymer Composites":                                    { abbr: "Polym. Compos.", color: "#1d6a8a", cover: "polym-compos.jpg" }
-"Progress in Materials Science":                         { abbr: "Prog. Mater. Sci.", color: "#2d3a8c", cover: "prog-mater-sci.jpg" }
-"Renewable Energy":                                      { abbr: "Renew. Energy", color: "#2f7d32", cover: "renew-energy.jpg" }
+"Materials Today Communications":                        { abbr: "Mater. Today Commun.", color: "#c2410c", cover: "mater-today-commun.jpg", jif: 4.9, quartile: "Q2", pct: 62.3 }
+"Nanoscale":                                             { abbr: "Nanoscale",   color: "#8a1f2f", cover: "nanoscale.jpg", jif: 5.2, quartile: "Q1", pct: 76.2 }
+"Polymer Composites":                                    { abbr: "Polym. Compos.", color: "#1d6a8a", cover: "polym-compos.jpg", jif: 4.9, quartile: "Q2", pct: 73.4 }
+"Progress in Materials Science":                         { abbr: "Prog. Mater. Sci.", color: "#2d3a8c", cover: "prog-mater-sci.jpg", jif: 42.9, quartile: "Q1", pct: 99.3 }
+"Renewable Energy":                                      { abbr: "Renew. Energy", color: "#2f7d32", cover: "renew-energy.jpg", jif: 9.1, quartile: "Q1", pct: 78.5 }
 "Research Journal of Pharmaceutical, Biological and Chemical Sciences": { abbr: "RJPBCS", color: "#55606b", cover: "rjpbcs.jpg" }
-"Separation and Purification Technology":                { abbr: "Sep. Purif. Technol.", color: "#13707f", cover: "sep-purif-technol.jpg" }
-"Synthetic Metals":                                      { abbr: "Synth. Met.", color: "#4a4f57", cover: "synth-met.jpg" }
+"Separation and Purification Technology":                { abbr: "Sep. Purif. Technol.", color: "#13707f", cover: "sep-purif-technol.jpg", jif: 9.1, quartile: "Q1", pct: 88.3 }
+"Synthetic Metals":                                      { abbr: "Synth. Met.", color: "#4a4f57", cover: "synth-met.jpg", jif: 4.5, quartile: "Q2", pct: 69.3 }

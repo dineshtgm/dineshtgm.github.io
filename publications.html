@@ -26,6 +26,7 @@ lead: "Peer-reviewed articles and reviews on thermally conductive and EMI-shield
         {% elsif pub.figure %}<div class="fcard__cover"><img class="fcard__fig" src="{{ '/images/featured/' | append: pub.figure | relative_url }}" alt="Figure: {{ pub.title | escape }}" loading="lazy"></div>
         {% else %}<div class="fcard__cover"><img src="{{ '/assets/art/network.svg' | relative_url }}" alt="" loading="lazy"></div>{% endif %}
         <div class="fcard__meta"><span class="fcard__journal">{{ pub.journal }}</span><span class="fcard__year">{{ pub.year }}</span></div>
+        {% if jn and jn.jif %}<p class="metrics metrics--card"><span class="m m--if">IF {{ jn.jif }}</span><span class="m m--q">{{ jn.quartile }}</span><span class="m m--pct">JCR top {{ 100 | minus: jn.pct | round: 1 }}%</span></p>{% endif %}
         <div class="fcard__body">
           <div class="tags">{% if pub.first_author %}<span class="tag">First author</span>{% else %}<span class="tag tag--rev">Co-author</span>{% endif %}{% if pub.cites > 0 %}<span class="tag tag--cite">Cited by {{ pub.cites }}</span>{% endif %}</div>
           <h3><a href="{% if pub.link != '' %}{{ pub.link }}{% else %}https://scholar.google.com/scholar?q={{ pub.title | url_encode }}{% endif %}" target="_blank" rel="noopener">{{ pub.title }}</a></h3>
@@ -81,10 +82,11 @@ lead: "Peer-reviewed articles and reviews on thermally conductive and EMI-shield
         </div>
       </div>
       <p class="plist__count" id="pubCount"></p>
+      <p class="plist__note">IF = Journal Impact Factor; Q and "top %" = JIF quartile and percentile rank in the journal's best category. Source: Clarivate Journal Citation Reports 2025.</p>
       {% assign prev = "" %}
       {% for pub in site.data.publications %}
         {% capture y %}{{ pub.year }}{% endcapture %}
-        {% if y != prev %}{% unless forloop.first %}</div>{% endunless %}<div class="ygroup" id="year-{{ y }}" data-year="{{ y }}"><h3 class="ygroup__h"><span class="dot"></span>{{ y }} <span class="ygroup__n"></span></h3>{% assign prev = y %}{% endif %}
+        {% if y != prev %}{% unless forloop.first %}</div>{% endunless %}<div class="ygroup" id="year-{{ y }}" data-year="{{ y }}"><h3 class="ygroup__h"><span class="dot"></span>{{ y }}</h3>{% assign prev = y %}{% endif %}
         {% assign jn = site.data.journals[pub.journal] %}
         <div class="pub" data-first="{{ pub.first_author }}" data-type="{{ pub.type }}">
           <div class="jtile{% if jn and jn.cover != "" %} jtile--img{% endif %}"{% if jn and jn.cover != "" %} style="background:#fff"{% else %} style="background:{% if jn %}{{ jn.color }}{% else %}#55606b{% endif %}"{% endif %}>
@@ -95,6 +97,7 @@ lead: "Peer-reviewed articles and reviews on thermally conductive and EMI-shield
             <a class="pub__t" href="{% if pub.link != '' %}{{ pub.link }}{% else %}https://scholar.google.com/scholar?q={{ pub.title | url_encode }}{% endif %}" target="_blank" rel="noopener">{{ pub.title }}</a>
             <p class="pub__a">{{ pub.authors | replace: "D. Mani", "<b class='me'>D. Mani</b>" }}</p>
             <p class="pub__j"><i>{{ pub.journal }}</i>{% if pub.details %}, {{ pub.details }}{% endif %} ({{ pub.year }})</p>
+            {% if jn and jn.jif %}<p class="metrics"><span class="m m--if">IF {{ jn.jif }}</span><span class="m m--q">{{ jn.quartile }}</span><span class="m m--pct">JCR top {{ 100 | minus: jn.pct | round: 1 }}%</span></p>{% endif %}
           </div>
         </div>
         {% if forloop.last %}</div>{% endif %}

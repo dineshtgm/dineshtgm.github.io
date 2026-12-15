@@ -336,3 +336,12 @@ a.cline:hover{background:var(--paper)}
 @media (max-width:760px){.ygroup{scroll-margin-top:84px}}
 .plist__title{margin-bottom:1.2rem}
 .plist .eyebrow{margin-top:0}
+
+/* ---------- journal metrics ---------- */
+.metrics{display:flex;flex-wrap:wrap;gap:.35rem;margin:.45rem 0 0}
+.metrics .m{font:700 .66rem var(--f-head);letter-spacing:.04em;padding:.2rem .55rem;border-radius:6px;white-space:nowrap}
+.m--if{background:var(--ink);color:#fff}
+.m--q{background:rgba(47,123,255,.12);color:#1d5fd6}
+.m--pct{background:rgba(106,92,255,.12);color:#4b3fd1}
+.metrics--card{padding:.45rem 1.2rem 0;margin:0}
+.plist__note{font-size:.75rem;color:var(--ink-2);margin:-.8rem 0 1.2rem}

@@ -61,7 +61,7 @@
     groups.forEach(function(g){
       var n = g.querySelectorAll(".pub:not(.is-hidden)").length, vis = g.querySelectorAll(".pub:not(.is-hidden):not(.is-capped)").length;
       g.classList.toggle("is-hidden", vis === 0);
-      g.querySelector(".ygroup__n").textContent = n;
+      
     });
     countEl.textContent = "Showing " + (capping && shown > CAP ? CAP : shown) + " of " + pubs.length + " publications";
   }
