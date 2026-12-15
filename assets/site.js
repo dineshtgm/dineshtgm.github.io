@@ -318,8 +318,12 @@
   bubble.addEventListener("click", function(e){ if (e.target.id === "qaBubbleX") return; bubble.hidden = true; open(); });
   document.getElementById("qaBubbleX").addEventListener("click", function(e){ e.stopPropagation(); bubble.hidden = true; });
   fab.addEventListener("click", function(){ bubble.hidden = true; });
-  var seen = false; try{ seen = sessionStorage.getItem("qaSeen") === "1"; sessionStorage.setItem("qaSeen","1"); }catch(e){}
-  if (!seen){
+  // drop in when the visitor arrives from outside the site or reloads the page,
+  // but not when they move between pages of this site
+  var internal = false;
+  try{ internal = !!document.referrer && new URL(document.referrer).host === location.host; }catch(e){}
+  var nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || {};
+  if (!internal || nav.type === "reload"){
     qa.classList.add("is-dropping", "is-hanging");
     setTimeout(function(){ qa.classList.remove("is-hanging"); }, 3600);   // rope pulls away after the swing
     setTimeout(showBubble, 3900);
