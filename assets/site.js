@@ -312,7 +312,17 @@
   fab.addEventListener("click", function(){ panel.hidden ? open() : close(); });
   document.getElementById("qaClose").addEventListener("click", function(){ close(); try{ sessionStorage.setItem("qaDismissed","1"); }catch(e){} });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !panel.hidden) close(); });
-  // open by itself once per visit, a few seconds after the first page loads
+  // first page of a visit: the cat drops in on a rope, then offers help
+  var bubble = document.getElementById("qaBubble");
+  function showBubble(){ if (panel.hidden) bubble.hidden = false; }
+  bubble.addEventListener("click", function(e){ if (e.target.id === "qaBubbleX") return; bubble.hidden = true; open(); });
+  document.getElementById("qaBubbleX").addEventListener("click", function(e){ e.stopPropagation(); bubble.hidden = true; });
+  fab.addEventListener("click", function(){ bubble.hidden = true; });
   var seen = false; try{ seen = sessionStorage.getItem("qaSeen") === "1"; sessionStorage.setItem("qaSeen","1"); }catch(e){}
-  if (!seen) setTimeout(function(){ if (panel.hidden) open(); }, 3500);
+  if (!seen){
+    qa.classList.add("is-dropping", "is-hanging");
+    setTimeout(function(){ qa.classList.remove("is-hanging"); }, 3600);   // rope pulls away after the swing
+    setTimeout(showBubble, 3900);
+    setTimeout(function(){ qa.classList.remove("is-dropping"); }, 4500);
+  }
 })();

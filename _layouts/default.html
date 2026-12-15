@@ -59,9 +59,34 @@
 </footer>
 <!-- ===== quick-help assistant ===== -->
 <div class="qa" id="qa" data-base="{{ '/' | relative_url }}">
-  <button class="qa__fab" id="qaFab" aria-label="Open quick help" aria-expanded="false">
-    <img src="{{ '/images/profile-sm.jpg' | relative_url }}" alt=""><span class="qa__dot"></span>
+  <button class="qa__fab qa__catbtn" id="qaFab" aria-label="Open quick help" aria-expanded="false">
+    <span class="qa__swing"><span class="qa__rope"></span>
+      <svg class="cat" viewBox="0 0 100 100" aria-hidden="true">
+        <path class="cat__tail" d="M70 86c14 2 22-8 18-18-3-7-11-6-10 0" fill="none" stroke="#e8913f" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="50" cy="80" rx="22" ry="16" fill="#f7ad62"/>
+        <ellipse cx="40" cy="95" rx="7" ry="4" fill="#f7ad62"/><ellipse cx="60" cy="95" rx="7" ry="4" fill="#f7ad62"/>
+        <path d="M26 36 29 12 45 25Z" fill="#f7ad62"/><path d="M74 36 71 12 55 25Z" fill="#f7ad62"/>
+        <path d="M30 30 31.5 18 40 25.5Z" fill="#ffb3c1"/><path d="M70 30 68.5 18 60 25.5Z" fill="#ffb3c1"/>
+        <ellipse cx="50" cy="46" rx="27" ry="23" fill="#f7ad62"/>
+        <path d="M44 25q1 5 0 8M50 24v9M56 25q-1 5 0 8" stroke="#e08a3c" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        <ellipse cx="50" cy="56" rx="13" ry="9" fill="#ffe6c9"/>
+        <g class="cat__eyes"><ellipse cx="39" cy="46" rx="4.2" ry="5.2" fill="#1d2433"/><ellipse cx="61" cy="46" rx="4.2" ry="5.2" fill="#1d2433"/><circle cx="40.6" cy="44" r="1.6" fill="#fff"/><circle cx="62.6" cy="44" r="1.6" fill="#fff"/></g>
+        <ellipse cx="31" cy="55" rx="4.5" ry="2.6" fill="#ff8fa3" opacity=".6"/><ellipse cx="69" cy="55" rx="4.5" ry="2.6" fill="#ff8fa3" opacity=".6"/>
+        <path d="M47.5 52.5h5L50 55.5Z" fill="#ff7b93"/>
+        <path d="M46 57q2 2.5 4 0q2 2.5 4 0" stroke="#7a4a2a" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+        <path d="M24 52l-9-2M24 56l-9 1M76 52l9-2M76 56l9 1" stroke="#7a4a2a" stroke-width="1.1" stroke-linecap="round" opacity=".55"/>
+        <path d="M32 66q18 7 36 0" stroke="#2f7bff" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="50" cy="70.5" r="2.6" fill="#ffd34d" stroke="#d9a400" stroke-width=".8"/>
+        <g class="cat__mail"><rect x="35" y="74" width="30" height="19" rx="2.5" fill="#fff" stroke="#bcd0ee" stroke-width="1.2"/><path d="M35.8 75 50 85l14.2-10" fill="none" stroke="#2f7bff" stroke-width="1.6" stroke-linejoin="round"/><path d="M50 87.5c-2.2-1.6-3.6-2.8-3.6-4.2 0-1 .8-1.7 1.7-1.7.8 0 1.4.4 1.9 1 .5-.6 1.1-1 1.9-1 .9 0 1.7.7 1.7 1.7 0 1.4-1.4 2.6-3.6 4.2Z" fill="#ff4d6d"/></g>
+        <ellipse cx="36" cy="83" rx="4.5" ry="3.6" fill="#f7ad62"/><ellipse cx="64" cy="83" rx="4.5" ry="3.6" fill="#f7ad62"/>
+        <circle cx="50" cy="23.5" r="2.4" fill="#a0703d"/>
+      </svg>
+    </span>
   </button>
+  <div class="qa__bubble" id="qaBubble" hidden>
+    <button class="qa__bx" id="qaBubbleX" aria-label="Dismiss">×</button>
+    <span class="qa__env">✉️</span>
+    <div><b>Welcome! Let me help you</b><span>Tap me to find papers, research or contact</span></div>
+  </div>
   <div class="qa__panel" id="qaPanel" role="dialog" aria-label="Quick help" hidden>
     <div class="qa__head">
       <img src="{{ '/images/profile-sm.jpg' | relative_url }}" alt="">
