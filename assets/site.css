@@ -37,8 +37,8 @@ em{font-style:normal;color:#1d5fd6}
 .nav.is-solid{background:rgba(6,26,58,.88);backdrop-filter:blur(12px);border-bottom-color:rgba(255,255,255,.08)}
 .nav__inner{display:flex;align-items:center;justify-content:space-between;height:66px}
 .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:#fff}
-.brand__mark--photo{border-radius:50%;padding:2px;object-fit:cover;box-sizing:border-box}
 .brand__mark{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;font:700 .8rem var(--f-head);color:#fff}
+.brand__mark--photo{border-radius:50%;padding:2px;object-fit:cover;box-sizing:border-box}
 .brand__name{font:700 1rem var(--f-head);letter-spacing:-.01em}
 .nav__links{display:flex;gap:.3rem;align-items:center}
 .nav__links a{color:#c9d6e6;text-decoration:none;font-size:.9rem;padding:.45rem .75rem;border-radius:999px;transition:.2s}
