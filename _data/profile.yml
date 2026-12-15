@@ -50,4 +50,6 @@ location: "Ansan, South Korea"
 links:
   - { name: "Google Scholar", url: "https://scholar.google.com/citations?user=B-DJoCMAAAAJ" }
   - { name: "ORCID",          url: "https://orcid.org/0000-0002-1559-2489" }
+  - { name: "Scopus",         url: "https://www.scopus.com/authid/detail.uri?authorId=57219288778" }
+  - { name: "ResearchGate",   url: "https://www.researchgate.net/profile/Dineshkumar-Mani" }
   - { name: "LinkedIn",       url: "https://www.linkedin.com/in/dineshkumar-mani-ph-d-b168bb187/" }

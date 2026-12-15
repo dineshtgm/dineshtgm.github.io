@@ -34,7 +34,7 @@ lead: "Collaborations, industry opportunities, speaking invitations."
       <div class="contactcard">
         <h3 class="cform__h contactcard__h">Find me online</h3>
         <a class="cline" href="mailto:{{ p.email }}"><span class="cline__ic">{{ site.data.icons["Email"] }}</span><span class="cline__t"><span class="cline__k">Email</span><span class="cline__v">{{ p.email }}</span></span><span class="cline__go">→</span></a>
-        {% for l in p.links %}<a class="cline" href="{{ l.url }}" target="_blank" rel="noopener"><span class="cline__ic">{{ site.data.icons[l.name] }}</span><span class="cline__t"><span class="cline__k">{{ l.name }}</span><span class="cline__v">Open profile</span></span><span class="cline__go">↗</span></a>{% endfor %}
+        {% for l in p.links %}<a class="cline" href="{{ l.url }}" target="_blank" rel="noopener"><span class="cline__ic{% if site.data.brand[l.name] %} cline__ic--brand{% endif %}">{% if site.data.brand[l.name] %}{{ site.data.brand[l.name] }}{% else %}{{ site.data.icons[l.name] }}{% endif %}</span><span class="cline__t"><span class="cline__k">{{ l.name }}</span><span class="cline__v">Open profile</span></span><span class="cline__go">↗</span></a>{% endfor %}
         <div class="cline"><span class="cline__ic">{{ site.data.icons["Location"] }}</span><span class="cline__t"><span class="cline__k">Location</span><span class="cline__v">{{ p.location }}</span></span></div>
       </div>
     </div>

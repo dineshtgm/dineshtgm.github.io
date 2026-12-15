@@ -13,7 +13,7 @@ lead: "Peer-reviewed articles and reviews on thermally conductive and EMI-shield
   <div class="wrap">
     <div class="head-row">
       <div><p class="eyebrow">Highlights</p><h2 class="h2">Selected <em>work</em></h2></div>
-      <a class="link-arrow" href="{{ p.links[0].url }}" target="_blank" rel="noopener">Google Scholar →</a>
+      <div class="plinks">{% for l in p.links %}{% assign ic = site.data.brand[l.name] %}{% if ic %}<a class="plink" href="{{ l.url }}" target="_blank" rel="noopener" title="{{ l.name }}">{{ ic }}<span>{{ l.name }}</span></a>{% endif %}{% endfor %}</div>
     </div>
     <div class="carousel" id="featCarousel">
       <button class="hl__nav hl__nav--prev car__prev" type="button" aria-label="Previous paper">‹</button>
