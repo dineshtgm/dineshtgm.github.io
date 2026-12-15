@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" font-family="Helvetica,Arial,sans-serif">
+<path d="M130 190 C 40 170 40 60 150 26 C 250 60 240 170 130 190 Z" fill="#cdeedd" stroke="#2f8f63" stroke-width="2.5"/>
+<path d="M134 186 C 140 140 150 80 150 32" fill="none" stroke="#2f8f63" stroke-width="2.5"/>
+<path d="M146 70 L178 52 M144 100 L186 82 M140 130 L184 114 M146 70 L110 56 M144 100 L98 90 M140 130 L96 122" stroke="#2f8f63" stroke-width="2"/>
+<rect x="230" y="78" width="130" height="70" rx="10" fill="#fff" stroke="#1d3557" stroke-width="2"/>
+<rect x="246" y="96" width="34" height="34" rx="4" fill="#1fb5c4" opacity=".25" stroke="#1fb5c4"/>
+<path d="M286 104 H344 M286 122 H330 M300 96 V78 M320 148 V166" stroke="#1d3557" stroke-width="2"/>
+<circle cx="344" cy="104" r="4" fill="#e8743b"/><circle cx="330" cy="122" r="4" fill="#e8743b"/>
+<text x="230" y="186" font-size="12" fill="#6b7f93">starch / cellulose based</text>
+<text x="230" y="202" font-size="12" fill="#6b7f93">biodegradable electronics</text>
+</svg>

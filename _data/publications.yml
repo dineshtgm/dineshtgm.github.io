@@ -6,6 +6,7 @@
 #   cites: number from Google Scholar (update now and then)
 #   link: paste the DOI link, e.g. https://doi.org/10.1016/j.carbon.2022.09.045
 #   featured: true  -> also shown in "Selected publications" (keep 3)
+#   art: thermal / emi / network / liquidmetal / green / energy  (picture for a featured paper)
 # Your name (D. Mani) is highlighted automatically.
 # ============================================================
 - year: 2026
@@ -18,6 +19,7 @@
   cites: 0
   link: ''
   featured: true
+  art: emi
 - year: 2026
   title: A fully starch-based platform moving beyond partial eco-friendliness for system-level biodegradable organic electronics
   authors: H. Kim, D. Mani, T. Hwang, J. Park, Y. Kim, H. Jang, S. Kim, H.S. Lee
@@ -198,6 +200,7 @@
   cites: 99
   link: ''
   featured: true
+  art: thermal
 - year: 2022
   title: Nacre-inspired nanocomposite papers of graphene fluoride integrated 3D aramid nanofibers towards heat-dissipating applications
   authors: M.C. Vu, D. Mani, T.-H. Jeong, J.-B. Kim, C.-S. Lim, H. Kang, M.A. Islam, O.-C. Lee, P.J. Park, S.-R. Kim
@@ -243,6 +246,7 @@
   cites: 78
   link: ''
   featured: true
+  art: network
 - year: 2021
   title: Intensification of thermal energy storage using copper-pentaerythritol nanocomposites for renewable energy utilization
   authors: D. Mani, M.K. Saranprabhu, K.S. Rajan

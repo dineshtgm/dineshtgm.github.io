@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" font-family="Helvetica,Arial,sans-serif">
+<defs><linearGradient id="lm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b9c4cf"/><stop offset="1" stop-color="#6f7f90"/></linearGradient></defs>
+<rect x="36" y="50" width="328" height="120" rx="14" fill="#fff" stroke="#c9d4de"/>
+<rect x="36" y="50" width="328" height="120" rx="14" fill="#1fb5c4" opacity=".07"/>
+<g fill="url(#lm)" stroke="#5b6b7c" stroke-width="1">
+<ellipse cx="90" cy="80" rx="34" ry="8"/><ellipse cx="170" cy="78" rx="30" ry="7"/><ellipse cx="300" cy="82" rx="36" ry="8"/>
+<ellipse cx="120" cy="112" rx="32" ry="7"/><ellipse cx="250" cy="110" rx="34" ry="8"/><ellipse cx="330" cy="120" rx="22" ry="6"/>
+<ellipse cx="80" cy="144" rx="28" ry="7"/><ellipse cx="190" cy="142" rx="36" ry="8"/><ellipse cx="290" cy="148" rx="30" ry="7"/>
+</g>
+<path d="M214 50 L206 72 L220 92 L208 116 L222 140 L212 170" fill="none" stroke="#e8743b" stroke-width="3" stroke-dasharray="6 5"/>
+<path d="M180 32 q30 -16 60 0" fill="none" stroke="#e8743b" stroke-width="2.5"/><path d="M234 24 L241 33 L230 36" fill="none" stroke="#e8743b" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="250" y="30" font-size="12" fill="#b8532a" font-weight="600">self-heals</text>
+<text x="36" y="196" font-size="12" fill="#6b7f93">elongated liquid-metal droplets in PU</text>
+</svg>

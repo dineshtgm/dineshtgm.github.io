@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" font-family="Helvetica,Arial,sans-serif">
+<circle cx="70" cy="58" r="22" fill="#f6b04a"/>
+<g stroke="#f6b04a" stroke-width="4" stroke-linecap="round"><path d="M70 22 V28 M70 88 V94 M34 58 H40 M100 58 H106 M45 33 L49 37 M91 79 L95 83 M45 83 L49 79 M91 37 L95 33"/></g>
+<path d="M90 80 L140 120" stroke="#f6b04a" stroke-width="2.5" stroke-dasharray="5 5"/>
+<rect x="120" y="128" width="130" height="12" rx="4" fill="#1d3557"/>
+<path d="M110 150 q 18 -8 36 0 t 36 0 t 36 0 t 36 0" fill="none" stroke="#1fb5c4" stroke-width="3"/>
+<rect x="110" y="150" width="150" height="34" fill="#1fb5c4" opacity=".12"/>
+<g fill="none" stroke="#7f95aa" stroke-width="2" stroke-linecap="round"><path d="M150 120 q-7 -12 0 -24 q7 -12 0 -24"/><path d="M185 120 q-7 -12 0 -24 q7 -12 0 -24"/><path d="M220 120 q-7 -12 0 -24 q7 -12 0 -24"/></g>
+<rect x="296" y="62" width="56" height="104" rx="10" fill="#fff" stroke="#1d3557" stroke-width="2.5"/>
+<rect x="314" y="52" width="20" height="10" rx="3" fill="#1d3557"/>
+<rect x="304" y="112" width="40" height="46" rx="5" fill="#e8743b" opacity=".85"/>
+<rect x="304" y="96" width="40" height="12" rx="4" fill="#e8743b" opacity=".35"/>
+<text x="110" y="206" font-size="12" fill="#6b7f93">solar evaporation</text>
+<text x="290" y="190" font-size="12" fill="#6b7f93">PCM storage</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" font-family="Helvetica,Arial,sans-serif">
+<defs><g id="hx"><path d="M0 -9 L8 -4.5 L8 4.5 L0 9 L-8 4.5 L-8 -4.5 Z" fill="#1fb5c4" stroke="#127f8a" stroke-width="1.5"/></g>
+<linearGradient id="v" gradientUnits="userSpaceOnUse" x1="0" y1="185" x2="0" y2="55"><stop offset="0" stop-color="#e8743b"/><stop offset="1" stop-color="#1fb5c4"/></linearGradient></defs>
+<path d="M70 60 L250 60 L300 30 L120 30 Z" fill="#fff" stroke="#c9d4de"/>
+<path d="M70 60 L70 190 L250 190 L250 60" fill="#fff" fill-opacity=".6" stroke="#c9d4de"/>
+<path d="M250 190 L300 160 L300 30" fill="none" stroke="#c9d4de"/>
+<g stroke="#1d3557" stroke-width="2" opacity=".55" fill="none">
+<path d="M100 170 L130 130 L160 160 L190 120 L220 150 M130 130 L150 90 L190 120 L210 80 M150 90 L120 70 M210 80 L240 100 L220 150 M100 170 L90 120 L130 130 M90 120 L120 70 M160 160 L150 90"/>
+</g>
+<use href="#hx" x="100" y="170"/><use href="#hx" x="130" y="130"/><use href="#hx" x="160" y="160"/><use href="#hx" x="190" y="120"/><use href="#hx" x="220" y="150"/><use href="#hx" x="150" y="90"/><use href="#hx" x="210" y="80"/><use href="#hx" x="120" y="70"/><use href="#hx" x="240" y="100"/><use href="#hx" x="90" y="120"/>
+<path d="M340 185 V58" stroke="url(#v)" stroke-width="5" stroke-linecap="round"/><path d="M330 66 L340 50 L350 66" fill="none" stroke="#1fb5c4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="322" y="44" font-size="12" fill="#40566b" font-weight="600">heat</text>
+<circle cx="40" cy="30" r="13" fill="none" stroke="#b8532a" stroke-width="2.5"/><text x="33" y="35" font-size="12" fill="#b8532a" font-weight="700">e⁻</text><path d="M31 21 L49 39" stroke="#b8532a" stroke-width="2.5"/><text x="60" y="35" font-size="11" fill="#b8532a">insulating</text>
+<text x="70" y="210" font-size="12" fill="#6b7f93">3D BN / GF network: conducts heat, not charge</text>
+</svg>
