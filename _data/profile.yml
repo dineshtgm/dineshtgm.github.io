@@ -12,7 +12,7 @@ badge: "Editor, <b>Discover Composites</b> (Springer Nature)"
 
 # Photo: upload a square photo to images/ and put its name here, e.g. "profile.jpg".
 # Leave empty to show your initials instead.
-photo: ""
+photo: "profile.jpg"
 
 # CV download: upload a PUBLIC CV (no date of birth / address / phone) to files/
 # and put its name here, e.g. "Dineshkumar_Mani_CV.pdf". Leave empty to hide the button.
