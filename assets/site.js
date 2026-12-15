@@ -261,3 +261,58 @@
       .finally(function(){b.disabled=false;});
   });
 })();
+
+/* ---------- quick-help assistant ---------- */
+(function(){
+  var qa = document.getElementById("qa"); if (!qa) return;
+  var base = qa.dataset.base.replace(/\/$/, "");
+  var fab = document.getElementById("qaFab"), panel = document.getElementById("qaPanel"), body = document.getElementById("qaBody");
+  var OPTIONS = [
+    { i:"📄", t:"Recent papers",                 a:"Here are my latest publications, newest first.",                      u:"/publications/#year-2026" },
+    { i:"⭐", t:"Selected work & highlights",     a:"These are my key papers, with journal covers and figures.",           u:"/publications/#publications" },
+    { i:"🔬", t:"Research areas",                a:"Here is an overview of my research themes and methods.",              u:"/research/" },
+    { i:"💼", t:"Experience & education",        a:"Here is my research experience, education and awards.",               u:"/experience/" },
+    { i:"📝", t:"Editorial & reviewing service", a:"Here are my editorial roles, peer reviewing and talks.",              u:"/service/" },
+    { i:"🤝", t:"Collaborate or contact me",     a:"I'd be glad to hear from you. You can send me a message here.",       u:"/contact/" }
+  ];
+  var started = false;
+  function scrollDown(){ body.scrollTop = body.scrollHeight; }
+  function say(html, me){ var d = document.createElement("div"); d.className = "qa__msg" + (me ? " qa__msg--me" : ""); d.innerHTML = html; body.appendChild(d); scrollDown(); return d; }
+  function typing(ms, then){ var t = document.createElement("div"); t.className = "qa__typing"; t.innerHTML = "<span></span><span></span><span></span>"; body.appendChild(t); scrollDown(); setTimeout(function(){ t.remove(); then(); }, ms); }
+  function menu(){
+    var w = document.createElement("div"); w.className = "qa__opts";
+    OPTIONS.forEach(function(o){
+      var b = document.createElement("button"); b.className = "qa__opt"; b.type = "button";
+      b.innerHTML = "<i>" + o.i + "</i>" + o.t;
+      b.addEventListener("click", function(){ choose(o, w); });
+      w.appendChild(b);
+    });
+    body.appendChild(w); scrollDown();
+  }
+  function choose(o, w){
+    w.remove(); say(o.t, true);
+    typing(600, function(){
+      say(o.a);
+      var a = document.createElement("a"); a.className = "qa__opt"; a.href = base + o.u; a.innerHTML = "<i>➜</i>Take me there";
+      var back = document.createElement("button"); back.className = "qa__opt"; back.type = "button"; back.innerHTML = "<i>↺</i>Something else";
+      back.addEventListener("click", function(){ box.remove(); say("Something else", true); typing(400, function(){ say("Sure, what would you like to see?"); menu(); }); });
+      var box = document.createElement("div"); box.className = "qa__opts"; box.appendChild(a); box.appendChild(back);
+      body.appendChild(box); scrollDown();
+    });
+  }
+  function start(){
+    if (started) return; started = true;
+    typing(500, function(){
+      say("Hi 👋 Thanks for visiting. I'm Dinesh, a materials scientist working on polymer composites for thermal management and EMI shielding.");
+      typing(700, function(){ say("What would you like to see?"); menu(); });
+    });
+  }
+  function open(){ panel.hidden = false; qa.classList.add("is-open"); fab.setAttribute("aria-expanded","true"); start(); }
+  function close(){ panel.hidden = true; qa.classList.remove("is-open"); fab.setAttribute("aria-expanded","false"); }
+  fab.addEventListener("click", function(){ panel.hidden ? open() : close(); });
+  document.getElementById("qaClose").addEventListener("click", function(){ close(); try{ sessionStorage.setItem("qaDismissed","1"); }catch(e){} });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !panel.hidden) close(); });
+  // open by itself once per visit, a few seconds after the first page loads
+  var seen = false; try{ seen = sessionStorage.getItem("qaSeen") === "1"; sessionStorage.setItem("qaSeen","1"); }catch(e){}
+  if (!seen) setTimeout(function(){ if (panel.hidden) open(); }, 3500);
+})();

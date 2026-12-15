@@ -57,6 +57,20 @@
     <span>Last updated {{ site.time | date: "%d %b %Y" }}</span>
   </div>
 </footer>
+<!-- ===== quick-help assistant ===== -->
+<div class="qa" id="qa" data-base="{{ '/' | relative_url }}">
+  <button class="qa__fab" id="qaFab" aria-label="Open quick help" aria-expanded="false">
+    <img src="{{ '/images/profile-sm.jpg' | relative_url }}" alt=""><span class="qa__dot"></span>
+  </button>
+  <div class="qa__panel" id="qaPanel" role="dialog" aria-label="Quick help" hidden>
+    <div class="qa__head">
+      <img src="{{ '/images/profile-sm.jpg' | relative_url }}" alt="">
+      <div><b>{{ p.name }}</b><span>Quick guide to this site</span></div>
+      <button class="qa__x" id="qaClose" aria-label="Close">×</button>
+    </div>
+    <div class="qa__body" id="qaBody"></div>
+  </div>
+</div>
 <script src="{{ '/assets/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>
