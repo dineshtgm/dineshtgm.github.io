@@ -1,0 +1,69 @@
+---
+layout: "default"
+title: "Latest badge styles"
+slug: "latest-styles"
+permalink: "/latest-styles/"
+kicker: "Preview"
+heading: "Latest publications — 5 styles"
+lead: "Temporary comparison page. Pick a number; this page will be deleted afterwards."
+sitemap: false
+---
+<style>
+.lsgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:2rem}
+.lsbox{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:1.6rem 1.6rem 1rem}
+.lsnum{font:800 .8rem var(--f-head);letter-spacing:.12em;color:#1d5fd6;text-transform:uppercase;margin:0 0 .3rem}
+.lsname{font:700 1.15rem var(--f-head);margin:0 0 1.2rem;color:var(--ink)}
+.lsbox .latest__meta{display:flex;align-items:center;gap:.45rem}
+.lsbox .latest__meta .tag,.lsbox .latest__meta .b{margin:0}
+
+/* 1 — Gradient blink */
+@keyframes v1{0%,50%{opacity:1}65%,80%{opacity:.15}100%{opacity:1}}
+.v1{display:inline-block;font:800 .62rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;padding:.22rem .6rem;border-radius:6px;color:#fff;background:var(--grad);animation:v1 1.2s steps(1,end) infinite}
+
+/* 2 — Live dot ping */
+@keyframes v2{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.8);opacity:0}}
+.v2{display:inline-flex;align-items:center;gap:.4rem;font:800 .62rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;padding:.22rem .6rem .22rem .45rem;border-radius:999px;color:#0f8a5f;background:rgba(16,185,129,.12)}
+.v2 i{position:relative;width:7px;height:7px;border-radius:50%;background:#10b981}
+.v2 i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#10b981;animation:v2 1.3s ease-out infinite}
+
+/* 3 — Shimmer sweep */
+@keyframes v3{0%{background-position:-150% 0}60%,100%{background-position:250% 0}}
+.v3{display:inline-block;font:800 .62rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;padding:.22rem .6rem;border-radius:6px;color:#fff;background:linear-gradient(110deg,#2f7bff 0%,#2f7bff 40%,#bfe6ff 50%,#6a5cff 60%,#6a5cff 100%);background-size:250% 100%;animation:v3 2.2s ease-in-out infinite;box-shadow:0 3px 10px rgba(47,123,255,.35)}
+
+/* 4 — Glow halo pulse */
+@keyframes v4{0%{box-shadow:0 0 0 0 rgba(76,194,255,.7)}70%{box-shadow:0 0 0 8px rgba(76,194,255,0)}100%{box-shadow:0 0 0 0 rgba(76,194,255,0)}}
+.v4{display:inline-block;font:800 .62rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;padding:.22rem .6rem;border-radius:999px;color:#fff;background:#1d5fd6;animation:v4 1.6s ease-out infinite}
+
+/* 5 — Only the newest blinks "NEW", others show the month-style year chip */
+@keyframes v5{0%,100%{background:#ff4d6d;transform:scale(1)}50%{background:#ff8fa3;transform:scale(1.08)}}
+.v5{display:inline-block;font:800 .62rem var(--f-head);letter-spacing:.1em;text-transform:uppercase;padding:.22rem .55rem;border-radius:6px;color:#fff;background:#ff4d6d;animation:v5 1s ease-in-out infinite}
+.v5s{display:inline-block;font:700 .62rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;padding:.22rem .55rem;border-radius:6px;color:#1d5fd6;background:rgba(76,194,255,.14)}
+</style>
+<section class="section">
+  <div class="wrap">
+    <div class="lsgrid">
+      {% assign names = "Gradient blink|Live dot ping|Shimmer sweep|Glowing halo|Red NEW on newest only" | split: "|" %}
+      {% for v in (1..5) %}
+      <div class="lsbox">
+        <p class="lsnum">Version {{ v }}</p>
+        <p class="lsname">{{ names[forloop.index0] }}</p>
+        <h3 class="side__title">Latest publications</h3>
+        <ol class="latest">
+          {% for pub in site.data.publications limit:4 %}
+          <li><span class="latest__n">{{ forloop.index }}</span><div>
+            <span class="latest__meta">{{ pub.year }}
+              {% if v == 1 %}<span class="v1">Latest</span>
+              {% elsif v == 2 %}<span class="v2"><i></i>Latest</span>
+              {% elsif v == 3 %}<span class="v3">Latest</span>
+              {% elsif v == 4 %}<span class="v4">Latest</span>
+              {% else %}{% if forloop.first %}<span class="v5">New</span>{% else %}<span class="v5s">Recent</span>{% endif %}{% endif %}
+            </span>
+            <a href="{{ pub.link }}" target="_blank" rel="noopener">{{ pub.title }}</a>
+            <span class="latest__j">{{ pub.journal }}</span></div></li>
+          {% endfor %}
+        </ol>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
