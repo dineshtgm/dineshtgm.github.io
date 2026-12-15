@@ -315,7 +315,7 @@
   // on arrival the cat peeks up from the bottom edge, jumps up, then offers help
   var bubble = document.getElementById("qaBubble");
   var bubbleTimer;
-  function hideBubble(){ bubble.classList.add("is-leaving"); setTimeout(function(){ bubble.hidden = true; bubble.classList.remove("is-leaving"); }, 500); }
+  function hideBubble(){ bubble.classList.add("is-leaving"); setTimeout(function(){ bubble.hidden = true; bubble.classList.remove("is-leaving", "from-letter"); }, 500); }
   function showBubble(){ if (!panel.hidden) return; bubble.hidden = false; clearTimeout(bubbleTimer); bubbleTimer = setTimeout(hideBubble, 10000); }
   bubble.addEventListener("click", function(e){ if (e.target.id === "qaBubbleX") return; bubble.hidden = true; open(); });
   document.getElementById("qaBubbleX").addEventListener("click", function(e){ e.stopPropagation(); bubble.hidden = true; });
@@ -329,6 +329,6 @@
     qa.classList.add("is-peeking");
     setTimeout(function(){ qa.classList.remove("is-peeking"); qa.classList.add("is-throwing"); }, 3100);   // cat throws its letter
     setTimeout(function(){ bubble.classList.add("from-letter"); showBubble(); }, 3950);               // letter opens into the bubble
-    setTimeout(function(){ qa.classList.remove("is-throwing"); bubble.classList.remove("from-letter"); }, 4600);
+    setTimeout(function(){ qa.classList.remove("is-throwing"); }, 4600);
   }
 })();
