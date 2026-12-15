@@ -327,7 +327,8 @@
   var nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || {};
   if (!internal || nav.type === "reload"){
     qa.classList.add("is-peeking");
-    setTimeout(showBubble, 3200);
-    setTimeout(function(){ qa.classList.remove("is-peeking"); }, 3300);
+    setTimeout(function(){ qa.classList.remove("is-peeking"); qa.classList.add("is-throwing"); }, 3100);   // cat throws its letter
+    setTimeout(function(){ bubble.classList.add("from-letter"); showBubble(); }, 3950);               // letter opens into the bubble
+    setTimeout(function(){ qa.classList.remove("is-throwing"); bubble.classList.remove("from-letter"); }, 4600);
   }
 })();
