@@ -1,0 +1,33 @@
+# RESEARCH AREAS: one card each.
+# art: thermal / emi / network / liquidmetal / green / energy  (the built-in drawings)
+# image: optional, put your own figure in images/ and write its name here to replace the drawing.
+- title: "Anisotropic thermal films"
+  art: thermal
+  image: ""
+  text: "Stretching, casting and self-assembly align graphene and graphene fluoride platelets into continuous heat paths, giving flexible films high in-plane thermal conductivity at low filler loading."
+  papers: "Carbon 2022 · Compos. Commun. 2024"
+- title: "Absorption-dominant EMI shielding"
+  art: emi
+  image: ""
+  text: "Janus, gradient and multilayer architectures with MXene and magnetic fillers absorb electromagnetic waves instead of reflecting them, which cuts secondary interference inside devices."
+  papers: "Compos. Part A 2024 · Mater. Today Commun. 2025"
+- title: "Insulating heat conductors"
+  art: network
+  image: ""
+  text: "3D and vertically interconnected networks of graphene fluoride and boron nitride in epoxy, PU and cellulose conduct heat without conducting electricity, for packaging and thermal interface materials."
+  papers: "Compos. Part A 2021 · Chem. Eng. J. 2026"
+- title: "Self-healing & liquid metal composites"
+  art: liquidmetal
+  image: ""
+  text: "Elongated liquid-metal droplets in self-healing polyurethane give tunable thermal conductivity and shielding that recover after damage."
+  papers: "Compos. Commun. 2023"
+- title: "Sustainable electronics"
+  art: green
+  image: ""
+  text: "Starch-based and cellulose-based platforms extend the same design rules to fully biodegradable organic electronics."
+  papers: "ACS Appl. Electron. Mater. 2026"
+- title: "Energy & photothermal materials"
+  art: energy
+  image: ""
+  text: "Nanocomposite phase-change materials for thermal energy storage, and photothermal composites for solar-driven water evaporation."
+  papers: "Renew. Energy 2021 · Sep. Purif. Technol. 2024"

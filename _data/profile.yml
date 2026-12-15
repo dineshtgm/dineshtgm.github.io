@@ -1,0 +1,51 @@
+# ============================================================
+# PROFILE: the top of the page, the bio and contact links
+# ============================================================
+name: "Dineshkumar Mani"
+title: "Ph.D."
+initials: "DM"
+kicker: "Materials Scientist · Polymer Composites"
+# The headline. Words inside <em> ... </em> get the coloured italic style.
+headline: "Polymer composites that <em>move heat</em> and <em>stop interference</em>."
+position: "Postdoctoral Researcher, Hanyang University ERICA · Ansan, South Korea"
+badge: "Editor, <b>Discover Composites</b> (Springer Nature)"
+
+# Photo: upload a square photo to images/ and put its name here, e.g. "profile.jpg".
+# Leave empty to show your initials instead.
+photo: ""
+
+# CV download: upload a PUBLIC CV (no date of birth / address / phone) to files/
+# and put its name here, e.g. "Dineshkumar_Mani_CV.pdf". Leave empty to hide the button.
+cv_pdf: ""
+
+tags:
+  - Thermal management
+  - EMI shielding
+  - MXene
+  - Graphene fluoride
+  - Boron nitride
+  - Filler alignment
+
+# Numbers in the stats row. Update citations / h-index from Google Scholar now and then.
+stats:
+  - { value: 30,   label: "Publications" }
+  - { value: 1083, label: "Citations" }
+  - { value: 19,   label: "h-index" }
+  - { value: 21,   label: "i10-index" }
+  - { value: 11,   label: "First-author papers" }
+  - { value: 60,   label: "Peer reviews", suffix: "+" }
+stats_note: "Citations, h-index and i10-index from Google Scholar, 15 Dec 2026."
+
+bio:
+  - "I design polymer composites for two problems that limit how small, fast and dense electronics can get: <b>getting heat out</b> and <b>keeping electromagnetic interference under control</b>."
+  - "My core skill is <b>controlling where fillers sit inside a polymer</b>. I align graphene, graphene fluoride, boron nitride and MXene vertically, horizontally or as 3D networks, so that a thin, flexible film gets exactly the heat path and shielding behaviour a device needs, and stays electrically insulating where that matters."
+  - "I earned my Ph.D. in Polymer Science and Engineering at Korea National University of Transportation (2025), where I received the Academic Excellence Award. I am now a postdoctoral researcher at Hanyang University ERICA, extending these design rules to biodegradable electronics and multifunctional films."
+
+callout: "<b>Open to industry R&amp;D roles</b> in thermal management, EMI shielding and advanced materials for electronics, in the U.S. and worldwide."
+
+email: "dineshtgm@gmail.com"
+location: "Ansan, South Korea"
+links:
+  - { name: "Google Scholar", url: "https://scholar.google.com/citations?user=B-DJoCMAAAAJ" }
+  - { name: "ORCID",          url: "https://orcid.org/0000-0002-1559-2489" }
+  - { name: "LinkedIn",       url: "https://www.linkedin.com/in/dineshkumar-mani-ph-d-b168bb187/" }

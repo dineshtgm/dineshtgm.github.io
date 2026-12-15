@@ -1,46 +1,31 @@
-# Putting this site online (about 20 minutes)
+# How to edit your website
 
-This folder is a complete website. Every file is already filled in with your content.
+All the content is in the **`_data`** folder. You never need to touch the HTML.
 
-## 1. Create the repository
-1. Sign in to github.com with the account you'll keep long term. It should use your personal email.
-2. Click **+ → New repository**.
-3. Name it exactly `USERNAME.github.io`, replacing USERNAME with your GitHub username. Set it to **Public** and don't add a README.
+To edit anything: open the file on github.com, click the ✏️ pencil, change the text, then click **Commit changes**. The site updates in about 1 minute.
 
-## 2. Upload the files
-GitHub's web uploader takes only 100 files at a time, and this site has about 310, so use **GitHub Desktop** (free, Windows/Mac):
-1. Install GitHub Desktop and sign in.
-2. **File → Clone repository** and pick `USERNAME.github.io`.
-3. Copy everything from this folder into the cloned folder, including the hidden `.github` folder.
-4. Type a summary such as "First version", click **Commit to main**, then **Push origin**.
+| To change...                                        | Edit this file            |
+|-----------------------------------------------------|---------------------------|
+| Name, headline, bio, photo, CV, stats, contact links | `_data/profile.yml`       |
+| News ticker                                         | `_data/news.yml`          |
+| Research cards                                      | `_data/research.yml`      |
+| Publications (add new papers at the top)            | `_data/publications.yml`  |
+| Experience & education                              | `_data/experience.yml`    |
+| Editorial, awards, mentoring, talks                 | `_data/service.yml`       |
+| Colours                                             | top of `assets/site.css`  |
 
-## 3. Turn on the website
-1. In the repository on github.com, go to **Settings → Pages**.
-2. Under **Source**, choose **GitHub Actions**.
-3. Open the **Actions** tab and wait for the green tick (2–4 minutes).
-4. Your site is live at `https://USERNAME.github.io`.
+## Adding your photo
+1. Open the `images` folder → **Add file → Upload files** → upload e.g. `profile.jpg` (square, at least 400×400).
+2. In `_data/profile.yml` set `photo: "profile.jpg"`.
 
-## 4. If you rename your GitHub account
-Open `_config.yml` and change these two lines:
-- `url : https://dineshtgm.github.io`
-- `repository : "dineshtgm/dineshtgm.github.io"`
+## Adding a CV download button
+1. Upload a **public** CV (no date of birth, home address or phone) to the `files` folder.
+2. In `_data/profile.yml` set `cv_pdf: "your-file-name.pdf"`.
 
-## 5. Before you share the link
-- [ ] Replace `images/profile.png` with your photo, keeping the same file name (a square photo works best).
-- [ ] Add 1 figure per research theme (instructions at the top of `_pages/research.md`).
-- [ ] Add DOI links to your publications: in each file in `_publications/`, uncomment the `paperurl:` line.
-- [ ] Optionally upload a PUBLIC CV (no date of birth, address or phone) as `files/cv.pdf`.
+## Adding a figure to a research card
+Upload the image to `images/`, then in `_data/research.yml` set `image: "your-image.png"` for that card.
 
-## Everyday editing (no software needed)
-Open any file on github.com, click the pencil icon, edit, then click **Commit changes**. The site updates in about 2 minutes.
-
-| To change...                 | Edit this file                  |
-|------------------------------|---------------------------------|
-| Home page text               | `_pages/about.md`               |
-| Research themes              | `_pages/research.md`            |
-| CV page                      | `_pages/cv.md`                  |
-| Sidebar (name, links, email) | `_config.yml`                   |
-| Top menu                     | `_data/navigation.yml`          |
-| Add a paper                  | copy any file in `_publications/` and edit it |
-| Add a talk                   | copy any file in `_talks/` and edit it        |
-| Colours                      | `site_theme:` in `_config.yml` (default, air, sunrise, mint, dirt, contrast) |
+## Rules for the .yml files
+- Keep the indentation (spaces) exactly as it is. Never use tabs.
+- Text containing a colon (:) must be inside "quotes".
+- If the site stops updating, open the **Actions** tab: a red ❌ means a typo in the file you last edited.

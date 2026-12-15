@@ -1,0 +1,259 @@
+---
+layout: null
+---
+{%- assign p = site.data.profile -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ p.name }}, {{ p.title }} | Thermal Management & EMI Shielding Composites</title>
+<meta name="description" content="{{ p.name }}: materials scientist designing polymer composites for thermal management and electromagnetic interference (EMI) shielding.">
+<meta property="og:title" content="{{ p.name }}, {{ p.title }}">
+<meta property="og:description" content="Polymer composites that move heat and stop interference.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='%2314c8d4'/><stop offset='1' stop-color='%23ff8a3d'/></linearGradient></defs><rect width='64' height='64' rx='14' fill='url(%23g)'/><text x='32' y='42' font-size='26' font-family='Arial' font-weight='700' text-anchor='middle' fill='%2307111f'>DM</text></svg>">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a href="#home" class="brand"><span class="brand__mark">{{ p.initials }}</span><span class="brand__name">{{ p.name }}</span></a>
+    <button class="nav__toggle" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="nav__links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#service">Service</a>
+      <a href="#contact">Contact</a>
+      {% if p.cv_pdf != "" %}<a class="nav__cv" href="{{ '/files/' | append: p.cv_pdf | relative_url }}" target="_blank" rel="noopener">CV (PDF)</a>{% endif %}
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="home">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap hero__grid">
+    <div class="hero__text reveal">
+      <p class="kicker">{{ p.kicker }}</p>
+      <h1 class="hero__name">{{ p.name }}</h1>
+      <p class="hero__headline">{{ p.headline }}</p>
+      <p class="hero__pos">{{ p.position }}</p>
+      {% if p.badge != "" %}<p class="badge"><span class="badge__star">★</span><span>{{ p.badge }}</span></p>{% endif %}
+      <div class="hero__btns">
+        <a class="btn btn--grad" href="#research">Explore research</a>
+        {% if p.cv_pdf != "" %}<a class="btn btn--ghost" href="{{ '/files/' | append: p.cv_pdf | relative_url }}" target="_blank" rel="noopener">↓ Download CV</a>{% endif %}
+        <a class="btn btn--ghost" href="mailto:{{ p.email }}">Contact me</a>
+      </div>
+    </div>
+    <div class="hero__card reveal">
+      <div class="avatar">
+        {% if p.photo != "" %}<img src="{{ '/images/' | append: p.photo | relative_url }}" alt="Photo of {{ p.name }}">{% else %}<span class="avatar__initials">{{ p.initials }}</span>{% endif %}
+      </div>
+      <div class="chips">{% for t in p.tags %}<span class="chip">{{ t }}</span>{% endfor %}</div>
+      <div class="hero__links">{% for l in p.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a>{% endfor %}</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      {% for s in p.stats %}<div class="stat"><span class="stat__num" data-count="{{ s.value }}" data-suffix="{{ s.suffix }}">{{ s.value }}{{ s.suffix }}</span><span class="stat__lbl">{{ s.label }}</span></div>{% endfor %}
+    </div>
+    <p class="stats__note">{{ p.stats_note }}</p>
+  </div>
+</section>
+
+<!-- ===================== NEWS TICKER ===================== -->
+<div class="ticker" aria-label="News">
+  <span class="ticker__label">News</span>
+  <div class="ticker__track"><div class="ticker__move">
+    {% for n in site.data.news %}<span class="ticker__item"><b>{{ n.date }}</b> {{ n.text }}</span>{% endfor %}
+    {% for n in site.data.news %}<span class="ticker__item" aria-hidden="true"><b>{{ n.date }}</b> {{ n.text }}</span>{% endfor %}
+  </div></div>
+</div>
+
+<main>
+<!-- ===================== ABOUT ===================== -->
+<section class="section" id="about">
+  <div class="wrap about">
+    <div class="about__bio reveal">
+      <p class="eyebrow">About</p>
+      <h2 class="h2">Controlling <em>where fillers sit</em> to control how materials behave.</h2>
+      {% for para in p.bio %}<p>{{ para }}</p>{% endfor %}
+      <div class="callout">{{ p.callout }}</div>
+    </div>
+    <aside class="about__side reveal">
+      <h3 class="side__title">Latest publications</h3>
+      <ol class="latest">
+        {% for pub in site.data.publications limit:4 %}
+        <li><span class="latest__n">{{ forloop.index }}</span><div>
+          <span class="latest__meta">{{ pub.year }}{% if forloop.first %} <span class="tag tag--new">Latest</span>{% endif %}{% if pub.first_author %} <span class="tag">First author</span>{% endif %}</span>
+          <a href="{% if pub.link != '' %}{{ pub.link }}{% else %}https://scholar.google.com/scholar?q={{ pub.title | url_encode }}{% endif %}" target="_blank" rel="noopener">{{ pub.title }}</a>
+          <span class="latest__j">{{ pub.journal }}</span></div></li>
+        {% endfor %}
+      </ol>
+      <a class="link-arrow" href="#publications">All publications →</a>
+    </aside>
+  </div>
+</section>
+
+<!-- ===================== RESEARCH ===================== -->
+<section class="section section--tint" id="research">
+  <div class="wrap">
+    <p class="eyebrow">Research</p>
+    <h2 class="h2">Six directions, one idea: <em>structure decides function.</em></h2>
+    <div class="rgrid">
+      {% for r in site.data.research %}
+      <article class="rcard reveal">
+        <div class="rcard__art rcard__art--{{ r.art }}">
+          {% if r.image != "" %}<img src="{{ '/images/' | append: r.image | relative_url }}" alt="{{ r.title }}">
+          {% else %}{% case r.art %}
+          {% when "thermal" %}<svg viewBox="0 0 300 150"><defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#14c8d4"/></linearGradient></defs><rect x="20" y="58" width="260" height="34" rx="6" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.15)"/>{% for i in (0..9) %}<rect x="{{ i | times: 25 | plus: 28 }}" y="70" width="20" height="5" rx="2" fill="#cfe9ff" opacity=".9"/>{% endfor %}<path d="M30 40 H270" stroke="url(#hg)" stroke-width="4" stroke-linecap="round"/><path d="M262 33 L272 40 L262 47" fill="none" stroke="#14c8d4" stroke-width="4" stroke-linecap="round"/><text x="30" y="125" fill="#9fb3c8" font-size="11" font-family="Inter">aligned platelets → in-plane heat path</text></svg>
+          {% when "emi" %}<svg viewBox="0 0 300 150"><path d="M10 75 q12 -28 24 0 t24 0 t24 0 t24 0" fill="none" stroke="#14c8d4" stroke-width="3"/><rect x="118" y="25" width="16" height="100" rx="4" fill="#ff8a3d" opacity=".9"/><rect x="138" y="25" width="16" height="100" rx="4" fill="#c4562a" opacity=".9"/><rect x="158" y="25" width="16" height="100" rx="4" fill="#7a3a26" opacity=".9"/><path d="M182 75 q8 -8 16 0 t16 0 t16 0" fill="none" stroke="#14c8d4" stroke-width="2" opacity=".5"/><circle cx="262" cy="75" r="4" fill="#14c8d4" opacity=".35"/><text x="10" y="140" fill="#9fb3c8" font-size="11" font-family="Inter">gradient layers absorb the wave</text></svg>
+          {% when "network" %}<svg viewBox="0 0 300 150">{% assign pts = "40,40|90,30|140,50|190,35|240,45|60,90|110,100|160,85|210,105|260,90|85,130|185,128" | split: "|" %}<g stroke="#14c8d4" stroke-width="2" opacity=".7"><path d="M40 40 L90 30 L140 50 L190 35 L240 45 M40 40 L60 90 L110 100 L160 85 L210 105 L260 90 M90 30 L110 100 M140 50 L160 85 M190 35 L210 105 M240 45 L260 90 M60 90 L85 130 L185 128 L210 105 M110 100 L85 130 M160 85 L185 128"/></g>{% for pt in pts %}{% assign c = pt | split: "," %}<rect x="{{ c[0] | minus: 7 }}" y="{{ c[1] | minus: 3 }}" width="14" height="6" rx="2" fill="#ff8a3d"/>{% endfor %}</svg>
+          {% when "liquidmetal" %}<svg viewBox="0 0 300 150"><rect x="20" y="30" width="260" height="90" rx="14" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.15)"/>{% assign ds = "60,60|110,90|160,55|210,85|250,60|90,50|190,100" | split: "|" %}{% for d in ds %}{% assign c = d | split: "," %}<ellipse cx="{{ c[0] }}" cy="{{ c[1] }}" rx="22" ry="7" fill="#d9e2ec" opacity=".85"/><ellipse cx="{{ c[0] | minus: 6 }}" cy="{{ c[1] | minus: 2 }}" rx="8" ry="2" fill="#fff"/>{% endfor %}<path d="M140 30 l6 18 l-8 10 l7 16" stroke="#ff8a3d" stroke-width="3" fill="none" stroke-dasharray="4 4"/></svg>
+          {% when "green" %}<svg viewBox="0 0 300 150"><path d="M150 125 C 80 115 70 50 150 22 C 230 50 220 115 150 125 Z" fill="#1f7a5a" opacity=".85"/><path d="M150 125 V 30" stroke="#a8e6c7" stroke-width="3"/>{% for i in (0..3) %}<path d="M150 {{ i | times: 20 | plus: 50 }} l{{ 30 | minus: i }} -14 M150 {{ i | times: 20 | plus: 50 }} l-{{ 30 | minus: i }} -14" stroke="#a8e6c7" stroke-width="2"/>{% endfor %}<rect x="215" y="85" width="60" height="38" rx="6" fill="none" stroke="#14c8d4" stroke-width="2"/><path d="M225 104 h40 M235 94 v20 M255 94 v20" stroke="#14c8d4" stroke-width="2"/></svg>
+          {% when "energy" %}<svg viewBox="0 0 300 150"><circle cx="70" cy="60" r="26" fill="#ffb347"/>{% for i in (0..7) %}<rect x="68" y="18" width="4" height="12" rx="2" fill="#ffb347" transform="rotate({{ i | times: 45 }} 70 60)"/>{% endfor %}<path d="M120 110 q 30 -20 60 0 t 60 0" fill="none" stroke="#14c8d4" stroke-width="3"/><path d="M150 95 q -6 -14 0 -26 M175 92 q -6 -14 0 -26 M200 95 q -6 -14 0 -26" stroke="#cfe9ff" stroke-width="2" fill="none" opacity=".8"/><rect x="230" y="40" width="40" height="60" rx="6" fill="none" stroke="#ff8a3d" stroke-width="3"/><rect x="243" y="32" width="14" height="8" rx="2" fill="#ff8a3d"/><rect x="236" y="66" width="28" height="28" rx="3" fill="#ff8a3d" opacity=".7"/></svg>
+          {% endcase %}{% endif %}
+        </div>
+        <div class="rcard__body">
+          <h3>{{ r.title }}</h3>
+          <p>{{ r.text }}</p>
+          <p class="rcard__papers">{{ r.papers }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SELECTED PUBLICATIONS ===================== -->
+<section class="section" id="publications">
+  <div class="wrap">
+    <div class="head-row">
+      <div><p class="eyebrow">Publications</p><h2 class="h2">Selected <em>work</em></h2></div>
+      <a class="link-arrow" href="{{ p.links[0].url }}" target="_blank" rel="noopener">Google Scholar →</a>
+    </div>
+    <div class="feat">
+      {% assign fi = 0 %}
+      {% for pub in site.data.publications %}{% if pub.featured %}{% assign fi = fi | plus: 1 %}
+      <article class="fcard reveal">
+        <div class="fcard__cover fcard__cover--{{ fi }}">
+          <span class="fcard__journal">{{ pub.journal }}</span>
+          <span class="fcard__year">{{ pub.year }}</span>
+        </div>
+        <div class="fcard__body">
+          <div class="tags">{% if pub.first_author %}<span class="tag">First author</span>{% endif %}{% if pub.cites > 0 %}<span class="tag tag--cite">Cited by {{ pub.cites }}</span>{% endif %}</div>
+          <h3><a href="{% if pub.link != '' %}{{ pub.link }}{% else %}https://scholar.google.com/scholar?q={{ pub.title | url_encode }}{% endif %}" target="_blank" rel="noopener">{{ pub.title }}</a></h3>
+          <p class="fcard__auth">{{ pub.authors | replace: "D. Mani", "<b class='me'>D. Mani</b>" }}</p>
+        </div>
+      </article>
+      {% endif %}{% endfor %}
+    </div>
+
+    <!-- full list -->
+    <div class="plist">
+      <div class="plist__bar">
+        <input type="search" id="pubSearch" placeholder="Search by title, author or journal…" aria-label="Search publications">
+        <div class="filters" role="group" aria-label="Filter publications">
+          <button class="filter is-on" data-f="all">All</button>
+          <button class="filter" data-f="first">First author</button>
+          <button class="filter" data-f="co">Co-authored</button>
+          <button class="filter" data-f="review">Reviews</button>
+        </div>
+      </div>
+      <p class="plist__count" id="pubCount"></p>
+      {% assign prev = "" %}
+      {% for pub in site.data.publications %}
+        {% capture y %}{{ pub.year }}{% endcapture %}
+        {% if y != prev %}{% unless forloop.first %}</div>{% endunless %}<div class="ygroup" data-year="{{ y }}"><h3 class="ygroup__h"><span class="dot"></span>{{ y }} <span class="ygroup__n"></span></h3>{% assign prev = y %}{% endif %}
+        <div class="pub" data-first="{{ pub.first_author }}" data-type="{{ pub.type }}">
+          <a class="pub__t" href="{% if pub.link != '' %}{{ pub.link }}{% else %}https://scholar.google.com/scholar?q={{ pub.title | url_encode }}{% endif %}" target="_blank" rel="noopener">{{ pub.title }}</a>
+          <p class="pub__a">{{ pub.authors | replace: "D. Mani", "<b class='me'>D. Mani</b>" }}</p>
+          <p class="pub__j"><i>{{ pub.journal }}</i>{% if pub.details %}, {{ pub.details }}{% endif %} ({{ pub.year }})
+            {% if pub.first_author %}<span class="tag">First author</span>{% endif %}{% if pub.type == "review" %}<span class="tag tag--rev">Review</span>{% endif %}{% if pub.cites > 0 %}<span class="tag tag--cite">Cited by {{ pub.cites }}</span>{% endif %}</p>
+        </div>
+        {% if forloop.last %}</div>{% endif %}
+      {% endfor %}
+      <button class="btn btn--dark" id="pubMore">Show all publications</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXPERIENCE ===================== -->
+<section class="section section--tint" id="experience">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">Experience &amp; Education</p>
+      <h2 class="h2">The <em>path</em> so far</h2>
+      <ol class="timeline">
+        {% for e in site.data.experience %}
+        <li class="reveal"><span class="timeline__when">{{ e.period }}</span><h3>{{ e.role }}</h3><p class="timeline__where">{{ e.place }}</p>{% if e.note != "" %}<p class="timeline__note">{{ e.note }}</p>{% endif %}</li>
+        {% endfor %}
+      </ol>
+    </div>
+    <div>
+      <p class="eyebrow">Mentoring</p>
+      {% assign m = site.data.service.mentoring %}
+      <div class="mentor reveal">
+        <div class="mentor__big"><span class="mentor__num">{{ m.total }}</span><span class="mentor__lbl">{{ m.label }}</span></div>
+        <div class="mentor__groups">{% for g in m.groups %}<div class="mentor__g"><span class="mentor__gl">{{ g.label }}</span><span class="mentor__gn">{{ g.value }}</span><span class="mentor__gnote">{{ g.note }}</span></div>{% endfor %}</div>
+      </div>
+      <p class="muted">{{ m.note }}</p>
+
+      <p class="eyebrow" style="margin-top:2.2rem">Talks &amp; Presentations</p>
+      <ul class="talks">
+        {% for t in site.data.service.talks %}<li><span class="yr">{{ t.year }}</span><div><span class="talks__t">{{ t.title }}</span>{% if t.award != "" %} <span class="tag tag--award">{{ t.award }}</span>{% endif %}<span class="talks__v">{{ t.venue }}</span></div></li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SERVICE ===================== -->
+<section class="section" id="service">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">Editorial &amp; Peer Review</p>
+      <h2 class="h2">Service to the <em>field</em></h2>
+      <ul class="srv">{% for s in site.data.service.editorial %}<li class="reveal"><span class="yr">{{ s.year }}</span><span>{{ s.text }}{% if s.tag != "" %} <span class="tag">{{ s.tag }}</span>{% endif %}</span></li>{% endfor %}</ul>
+    </div>
+    <div>
+      <p class="eyebrow">Honours</p>
+      <h2 class="h2">Awards &amp; <em>recognition</em></h2>
+      <ul class="srv">{% for s in site.data.service.honours %}<li class="reveal"><span class="yr">{{ s.year }}</span><span>{{ s.text }}</span></li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="contact" id="contact">
+  <div class="wrap contact__inner">
+    <div>
+      <p class="kicker">Contact</p>
+      <h2 class="contact__h">Let's talk about <em>heat, waves</em> and materials.</h2>
+      <p class="contact__p">{{ p.callout }}</p>
+    </div>
+    <div class="contact__btns">
+      <a class="btn btn--grad" href="mailto:{{ p.email }}">✉ {{ p.email }}</a>
+      {% for l in p.links %}<a class="btn btn--ghost" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a>{% endfor %}
+      <p class="contact__loc">📍 {{ p.location }}</p>
+    </div>
+  </div>
+  <footer class="wrap foot">
+    <span>© {{ site.time | date: "%Y" }} {{ p.name }}</span>
+    <span>Last updated {{ site.time | date: "%d %b %Y" }}</span>
+    <a href="#home">↑ Top</a>
+  </footer>
+</section>
+
+<script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+</body>
+</html>
