@@ -14,6 +14,21 @@ lead: "Collaborations, industry opportunities, speaking invitations."
       <p class="eyebrow">Get in touch</p>
       <h2 class="h2">Let's talk about <em>heat, waves</em> and materials</h2>
       <div class="callout">{{ p.callout }}</div>
+      <form class="cform" id="cform" action="https://api.web3forms.com/submit" method="POST">
+        <h3 class="cform__h">Send me a message</h3>
+        <input type="hidden" name="access_key" value="{{ p.form_key }}">
+        <input type="hidden" name="subject" value="New message from dineshtgm.github.io">
+        <input type="hidden" name="from_name" value="Website contact form">
+        <input type="checkbox" name="botcheck" class="cform__trap" tabindex="-1" autocomplete="off">
+        <div class="cform__row">
+          <label>Name<input type="text" name="name" required autocomplete="name"></label>
+          <label>Email<input type="email" name="email" required autocomplete="email"></label>
+        </div>
+        <label>Subject<input type="text" name="topic" placeholder="Collaboration, job opportunity, invitation…"></label>
+        <label>Message<textarea name="message" rows="6" required></textarea></label>
+        <button class="btn btn--grad cform__btn" type="submit">Send message</button>
+        <p class="cform__status" id="cformStatus" role="status"></p>
+      </form>
     </div>
     <div class="contactcard">
       <a class="cline" href="mailto:{{ p.email }}"><span class="cline__k">Email</span><span class="cline__v">{{ p.email }}</span></a>

@@ -44,6 +44,8 @@ bio:
 callout: "<b>Open to industry R&amp;D roles</b> in thermal management, EMI shielding and advanced materials for electronics, in the U.S. and worldwide."
 
 email: "dineshtgm@gmail.com"
+# Web3Forms access key for the contact form (public by design; messages go to the email above)
+form_key: "2781ff85-8a79-4efd-ad75-b84460ba59af"
 location: "Ansan, South Korea"
 links:
   - { name: "Google Scholar", url: "https://scholar.google.com/citations?user=B-DJoCMAAAAJ" }

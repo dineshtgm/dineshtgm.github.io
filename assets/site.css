@@ -346,3 +346,17 @@ a.cline:hover{background:var(--paper)}
 .m--pct{background:rgba(106,92,255,.12);color:#4b3fd1}
 .metrics--card{padding:.45rem 1.2rem 0;margin:0}
 .plist__note{font-size:.75rem;color:var(--ink-2);margin:-.8rem 0 1.2rem}
+
+/* ---------- contact form ---------- */
+.cform{margin-top:2rem;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:1.6rem;display:grid;gap:1rem}
+.cform__h{font:700 1.15rem var(--f-head);margin:0;color:var(--ink)}
+.cform__row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.cform label{display:grid;gap:.35rem;font:600 .8rem var(--f-head);color:var(--ink)}
+.cform input,.cform textarea{font:400 .95rem var(--f-body,inherit);padding:.7rem .85rem;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box;resize:vertical}
+.cform input:focus,.cform textarea:focus{outline:none;border-color:#2f7bff;box-shadow:0 0 0 3px rgba(47,123,255,.15)}
+.cform__trap{display:none}
+.cform__btn{justify-self:start;border:0;cursor:pointer}
+.cform__btn[disabled]{opacity:.6;cursor:wait}
+.cform__status{margin:0;font-size:.9rem;min-height:1.2em}
+.cform__status.ok{color:#0f8a5f}.cform__status.err{color:#c2333a}
+@media (max-width:600px){.cform__row{grid-template-columns:1fr}}

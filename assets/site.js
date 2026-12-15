@@ -235,3 +235,23 @@
     }).observe(cv);
   }
 })();
+
+/* contact form (Web3Forms) */
+(function(){
+  var f=document.getElementById("cform"); if(!f) return;
+  var st=document.getElementById("cformStatus"), b=f.querySelector("button[type=submit]");
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var d=new FormData(f), t=d.get("topic");
+    if(t) d.set("subject","Website: "+t);
+    b.disabled=true; st.className="cform__status"; st.textContent="Sending…";
+    fetch(f.action,{method:"POST",body:d,headers:{Accept:"application/json"}})
+      .then(function(r){return r.json();})
+      .then(function(r){
+        if(r.success){f.reset(); st.className="cform__status ok"; st.textContent="Thank you! Your message has been sent. I'll reply soon.";}
+        else throw new Error(r.message||"Error");
+      })
+      .catch(function(){st.className="cform__status err"; st.innerHTML="Sorry, the message could not be sent. Please email me directly at <a href=\"mailto:"+(f.dataset.mail||"dineshtgm@gmail.com")+"\">dineshtgm@gmail.com</a>.";})
+      .finally(function(){b.disabled=false;});
+  });
+})();
