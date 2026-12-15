@@ -71,6 +71,8 @@ html[data-theme="dark"] .author__name { color: #fff; }
     background: linear-gradient(90deg, $c-teal, $c-orange);
   }
 }
+/* publication titles are h2 too: keep them plain */
+.archive .archive__item-title { padding-bottom: 0; margin-top: 0; &:after { display: none; } }
 html[data-theme="dark"] .page__content h2,
 html[data-theme="dark"] .archive h2 { color: #fff; }
 .archive h2 + hr { display: none; }
