@@ -65,6 +65,12 @@ lead: "Peer-reviewed articles and reviews on thermally conductive and EMI-shield
     <!-- full list -->
     <div class="plist">
       <p class="eyebrow">All publications</p>
+      {% assign years = site.data.publications | map: "year" | uniq %}
+      <nav class="years" aria-label="Jump to year">
+        <span class="years__lab">Jump to year</span>
+        {% for yr in years %}{% assign cnt = 0 %}{% for pp in site.data.publications %}{% if pp.year == yr %}{% assign cnt = cnt | plus: 1 %}{% endif %}{% endfor %}
+        <a class="years__btn" href="#year-{{ yr }}" data-year="{{ yr }}">{{ yr }}<span>{{ cnt }}</span></a>{% endfor %}
+      </nav>
       <div class="plist__bar">
         <input type="search" id="pubSearch" placeholder="Search by title, author or journal…" aria-label="Search publications">
         <div class="filters" role="group" aria-label="Filter publications">
@@ -78,7 +84,7 @@ lead: "Peer-reviewed articles and reviews on thermally conductive and EMI-shield
       {% assign prev = "" %}
       {% for pub in site.data.publications %}
         {% capture y %}{{ pub.year }}{% endcapture %}
-        {% if y != prev %}{% unless forloop.first %}</div>{% endunless %}<div class="ygroup" data-year="{{ y }}"><h3 class="ygroup__h"><span class="dot"></span>{{ y }} <span class="ygroup__n"></span></h3>{% assign prev = y %}{% endif %}
+        {% if y != prev %}{% unless forloop.first %}</div>{% endunless %}<div class="ygroup" id="year-{{ y }}" data-year="{{ y }}"><h3 class="ygroup__h"><span class="dot"></span>{{ y }} <span class="ygroup__n"></span></h3>{% assign prev = y %}{% endif %}
         {% assign jn = site.data.journals[pub.journal] %}
         <div class="pub" data-first="{{ pub.first_author }}" data-type="{{ pub.type }}">
           <div class="jtile{% if jn and jn.cover != "" %} jtile--img{% endif %}"{% if jn and jn.cover != "" %} style="background:#fff"{% else %} style="background:{% if jn %}{{ jn.color }}{% else %}#55606b{% endif %}"{% endif %}>

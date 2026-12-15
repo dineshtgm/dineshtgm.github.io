@@ -74,6 +74,23 @@
     });
   });
   apply();
+
+  /* jump to a year: clear filters if they hide it, scroll, briefly highlight */
+  document.querySelectorAll(".years__btn").forEach(function(a){
+    a.addEventListener("click", function(e){
+      e.preventDefault();
+      var g = document.getElementById("year-" + a.dataset.year); if (!g) return;
+      if (g.classList.contains("is-hidden") || g.querySelector(".pub.is-capped")){
+        q.value = ""; mode = "all"; if (more) expanded = true;
+        document.querySelectorAll(".filter").forEach(function(x){ x.classList.toggle("is-on", x.dataset.f === "all"); });
+        apply();
+      }
+      document.querySelectorAll(".years__btn").forEach(function(x){ x.classList.toggle("is-on", x === a); });
+      g.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      history.replaceState(null, "", "#year-" + a.dataset.year);
+      g.classList.add("is-flash"); setTimeout(function(){ g.classList.remove("is-flash"); }, 1600);
+    });
+  });
   })();
 
   /* ---- Selected work carousel: 3 visible, moves one card at a time ---- */
