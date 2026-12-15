@@ -74,31 +74,96 @@
   });
   apply();
 
-  /* ---- hero particle network (teal = waves, orange = heat) ---- */
+  /* ---- hero background: filler alignment + heat flow + EM wave absorption ----
+     Flakes start randomly oriented and rotate into in-plane alignment (like
+     stretching / casting), heat pulses travel along the aligned flakes
+     (orange = hot, teal = cool), and EM waves enter from the left and fade
+     out as they are absorbed. */
   var cv = document.getElementById("net");
-  if (!cv || reduce) return;
-  var ctx = cv.getContext("2d"), W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), pts = [], running = true;
+  if (!cv) return;
+  var ctx = cv.getContext("2d"), W, H, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var flakes = [], pulses = [], t0 = performance.now(), running = true, CYCLE = 14000;
+  function rnd(a, b){ return a + Math.random() * (b - a); }
   function size(){
     var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-    var n = Math.min(90, Math.round(W * H / 14000)); pts = [];
-    for (var i = 0; i < n; i++) pts.push({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35, c: Math.random() < .25 ? "255,138,61" : (Math.random() < .5 ? "20,200,212" : "139,124,246")});
-  }
-  function frame(){
-    if (!running) return;
-    ctx.clearRect(0,0,W,H);
-    for (var i = 0; i < pts.length; i++){
-      var p = pts[i]; p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
-      for (var j = i+1; j < pts.length; j++){
-        var q2 = pts[j], dx = p.x-q2.x, dy = p.y-q2.y, d = dx*dx+dy*dy;
-        if (d < 15000){ ctx.strokeStyle = "rgba(120,170,210," + (0.16*(1-d/15000)) + ")"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q2.x,q2.y); ctx.stroke(); }
-      }
-      ctx.fillStyle = "rgba(" + p.c + ",.85)"; ctx.beginPath(); ctx.arc(p.x,p.y,1.8,0,6.283); ctx.fill();
+    var rows = Math.max(5, Math.round(H / 70)), n = Math.min(110, Math.round(W * H / 9000));
+    flakes = [];
+    for (var i = 0; i < n; i++){
+      var row = i % rows;
+      flakes.push({
+        x: rnd(0, W), y: (row + .5) * H / rows + rnd(-14, 14),
+        len: rnd(16, 34), th: rnd(3, 5), a0: rnd(-Math.PI/2, Math.PI/2),
+        drift: rnd(.05, .18), wob: rnd(0, 6.28), hex: Math.random() < .35
+      });
     }
-    requestAnimationFrame(frame);
+    pulses = [];
+    for (var k = 0; k < Math.round(rows * 3); k++) pulses.push({ row: k % rows, x: rnd(-W, W), v: rnd(.9, 1.8), rows: rows });
   }
-  size(); frame();
-  window.addEventListener("resize", size);
-  new IntersectionObserver(function(es){ var v = es[0].isIntersecting; if (v && !running){ running = true; frame(); } else if (!v) running = false; }).observe(cv);
+  function ease(x){ return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; }
+  // alignment order: 0 = random, 1 = fully aligned. Rises, holds, relaxes.
+  function order(ms){
+    var p = (ms % CYCLE) / CYCLE;
+    if (p < .35) return ease(p / .35);
+    if (p < .8) return 1;
+    return 1 - ease((p - .8) / .2) * .85;
+  }
+  function draw(now){
+    var ms = now - t0, S = reduce ? 1 : order(ms);
+    ctx.clearRect(0, 0, W, H);
+
+    // 1) EM waves: enter left, attenuate to the right (absorption)
+    var waves = [ {y:.22, c:"20,200,212", k:.018, sp:.0016}, {y:.55, c:"139,124,246", k:.014, sp:.0012}, {y:.84, c:"20,200,212", k:.022, sp:.0019} ];
+    waves.forEach(function(w){
+      ctx.beginPath();
+      for (var x = 0; x <= W; x += 6){
+        var att = Math.exp(-3.2 * x / W);                 // absorbed through the "material"
+        var y = w.y * H + Math.sin(x * w.k - ms * w.sp) * 26 * att;
+        x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      var g = ctx.createLinearGradient(0, 0, W, 0);
+      g.addColorStop(0, "rgba(" + w.c + ",.55)"); g.addColorStop(.6, "rgba(" + w.c + ",.12)"); g.addColorStop(1, "rgba(" + w.c + ",0)");
+      ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.stroke();
+    });
+
+    // 2) filler flakes rotating into alignment
+    for (var i = 0; i < flakes.length; i++){
+      var f = flakes[i];
+      if (!reduce){ f.x += f.drift; if (f.x - f.len > W) f.x = -f.len; }
+      var ang = f.a0 * (1 - S) + Math.sin(ms * .0006 + f.wob) * .05 * (1 - S * .7);
+      ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(ang);
+      ctx.fillStyle = "rgba(170,195,225," + (.18 + .22 * S) + ")";
+      if (f.hex){
+        var r = f.th * 2.2; ctx.beginPath();
+        for (var h = 0; h < 6; h++){ var q = h * Math.PI / 3; ctx[h ? "lineTo" : "moveTo"](Math.cos(q) * r * 1.6, Math.sin(q) * r * .55); }
+        ctx.closePath(); ctx.fill();
+      } else {
+        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-f.len/2, -f.th/2, f.len, f.th, f.th/2) : ctx.rect(-f.len/2, -f.th/2, f.len, f.th); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // 3) heat pulses: only run fast once flakes are aligned (percolating path)
+    for (var j = 0; j < pulses.length; j++){
+      var p = pulses[j], rowY = (p.row + .5) * H / p.rows;
+      if (!reduce) p.x += p.v * (.25 + 2.2 * S);
+      if (p.x > W + 20){ p.x = rnd(-120, -20); p.v = rnd(.9, 1.8); }
+      var fx = Math.max(0, Math.min(1, p.x / W));
+      var col = "rgba(" + Math.round(255 - 235 * fx) + "," + Math.round(138 + 62 * fx) + "," + Math.round(61 + 151 * fx) + ",";
+      var y = rowY + Math.sin(p.x * .03 + j) * 6 * (1 - S);
+      var grd = ctx.createRadialGradient(p.x, y, 0, p.x, y, 14);
+      grd.addColorStop(0, col + (.35 + .5 * S) + ")"); grd.addColorStop(1, col + "0)");
+      ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(p.x, y, 14, 0, 6.283); ctx.fill();
+      ctx.fillStyle = col + "1)"; ctx.beginPath(); ctx.arc(p.x, y, 2, 0, 6.283); ctx.fill();
+    }
+    if (running && !reduce) requestAnimationFrame(draw);
+  }
+  size(); requestAnimationFrame(draw);
+  window.addEventListener("resize", function(){ size(); if (reduce) requestAnimationFrame(draw); });
+  if ("IntersectionObserver" in window && !reduce){
+    new IntersectionObserver(function(es){
+      var v = es[0].isIntersecting;
+      if (v && !running){ running = true; requestAnimationFrame(draw); } else if (!v) running = false;
+    }).observe(cv);
+  }
 })();
