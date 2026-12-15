@@ -26,7 +26,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;font-family:var(--f-body);color:var(--ink);background:var(--paper);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"cv11","ss01"}
 a{color:inherit}
 img{max-width:100%;display:block}
-.wrap{width:min(1180px,92vw);margin:0 auto}
+.wrap{width:min(1440px,90vw);margin:0 auto}
 em{font-style:normal;color:#1d5fd6}
 
 /* ---------- progress bar ---------- */
