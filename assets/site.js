@@ -76,23 +76,65 @@
   apply();
   })();
 
-  /* ---- figure lightbox ---- */
+  /* ---- figure strip: auto-scroll + arrows; lightbox with prev/next ---- */
+  var hl = document.querySelector(".hl");
+  if (hl){
+    var track = hl.querySelector(".hl__track");
+    var items = Array.prototype.slice.call(hl.querySelectorAll(".hl__item"));
+    var half = function(){ return track.scrollWidth / 2; };
+    var paused = false, resumeAt = 0, last = 0, SPEED = 0.035; // px per ms
+    function wrap(){ var h = half(); if (hl.scrollLeft >= h) hl.scrollLeft -= h; else if (hl.scrollLeft < 1) hl.scrollLeft += h; }
+    function tick(t){
+      var dt = last ? Math.min(t - last, 50) : 0; last = t;
+      if (!reduce && !paused && t > resumeAt){ hl.scrollLeft += SPEED * dt; if (hl.scrollLeft >= half()) hl.scrollLeft -= half(); }
+      requestAnimationFrame(tick);
+    }
+    hl.scrollLeft = 1; requestAnimationFrame(tick);
+    hl.addEventListener("mouseenter", function(){ paused = true; });
+    hl.addEventListener("mouseleave", function(){ paused = false; });
+    hl.addEventListener("touchstart", function(){ resumeAt = performance.now() + 4000; }, {passive:true});
+    function step(dir){
+      wrap();
+      if (dir < 0 && hl.scrollLeft < items[0].offsetWidth + 20) hl.scrollLeft += half();
+      var x = hl.scrollLeft, target = null, mid = items[0].offsetLeft;
+      var lefts = items.map(function(it){ return it.offsetLeft - mid; });
+      if (dir > 0){ for (var i = 0; i < lefts.length; i++) if (lefts[i] > x + 5){ target = lefts[i]; break; } }
+      else { for (var k = lefts.length - 1; k >= 0; k--) if (lefts[k] < x - 5){ target = lefts[k]; break; } }
+      if (target === null) target = x + dir * items[0].offsetWidth;
+      resumeAt = performance.now() + 5000;            // hold still a moment after a click
+      hl.scrollTo({ left: target, behavior: reduce ? "auto" : "smooth" });
+    }
+    document.querySelector(".hl__nav--prev").addEventListener("click", function(){ step(-1); });
+    document.querySelector(".hl__nav--next").addEventListener("click", function(){ step(1); });
+  }
+
   var lb = document.getElementById("lightbox");
   if (lb){
     var lbImg = lb.querySelector("img"), lbCap = lb.querySelector(".lightbox__cap"), lbLinks = lb.querySelector(".lightbox__links");
-    document.querySelectorAll(".hl__btn").forEach(function(b){
-      b.addEventListener("click", function(){ lbImg.src = b.dataset.full; lbImg.alt = b.dataset.cap; lbCap.textContent = b.dataset.cap;
-        lbLinks.innerHTML = "";
-        (b.dataset.papers || "").split(";;").filter(Boolean).forEach(function(x){
-          var p = x.split("|"), a = document.createElement("a");
-          a.href = p[1]; a.target = "_blank"; a.rel = "noopener"; a.className = "btn btn--grad"; a.textContent = "Read the paper: " + p[0] + " ↗";
-          lbLinks.appendChild(a);
-        });
-        lb.hidden = false; });
-    });
+    var btns = Array.prototype.slice.call(document.querySelectorAll(".hl__btn"));
+    var n = btns.length / 2, cur = 0;                 // strip content is duplicated for looping
+    function show(i){
+      cur = (i + n) % n; var b = btns[cur];
+      lbImg.src = b.dataset.full; lbImg.alt = b.dataset.cap; lbCap.textContent = b.dataset.cap + "  (" + (cur + 1) + " / " + n + ")";
+      lbLinks.innerHTML = "";
+      (b.dataset.papers || "").split(";;").filter(Boolean).forEach(function(x){
+        var p = x.split("|"), a = document.createElement("a");
+        a.href = p[1]; a.target = "_blank"; a.rel = "noopener"; a.className = "btn btn--grad"; a.textContent = "Read the paper: " + p[0] + " ↗";
+        lbLinks.appendChild(a);
+      });
+      lb.hidden = false;
+    }
+    btns.forEach(function(b, i){ b.addEventListener("click", function(){ show(i % n); }); });
     function closeLb(){ lb.hidden = true; lbImg.src = ""; }
-    lb.addEventListener("click", function(e){ if (e.target !== lbImg && !e.target.closest(".lightbox__links a")) closeLb(); });
-    document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !lb.hidden) closeLb(); });
+    lb.querySelector(".lb__nav--prev").addEventListener("click", function(e){ e.stopPropagation(); show(cur - 1); });
+    lb.querySelector(".lb__nav--next").addEventListener("click", function(e){ e.stopPropagation(); show(cur + 1); });
+    lb.addEventListener("click", function(e){ if (e.target !== lbImg && !e.target.closest(".lightbox__links a") && !e.target.closest(".lb__nav")) closeLb(); });
+    document.addEventListener("keydown", function(e){
+      if (lb.hidden) return;
+      if (e.key === "Escape") closeLb();
+      else if (e.key === "ArrowLeft") show(cur - 1);
+      else if (e.key === "ArrowRight") show(cur + 1);
+    });
   }
 
   /* ---- hero background: filler alignment + heat flow + EM wave absorption ----
