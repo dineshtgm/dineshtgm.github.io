@@ -190,7 +190,8 @@
   function draw(t){
     ctx.clearRect(0, 0, W, H);
     var ang = t * SPIN, ca = Math.cos(ang), sa = Math.sin(ang);
-    var cx = W > 900 ? W * 0.68 : W * 0.5, sx = Math.min(W * 0.34, 520), sy = H * 0.5;
+    // same scale on both axes so the network never looks squeezed; short headers just show a window of it
+    var cx = W > 900 ? W * 0.68 : W * 0.5, sx = Math.min(W * 0.32, 460), sy = sx;
     var P = nodes.map(function(n){
       var x = n[0]*ca - n[2]*sa, z = n[0]*sa + n[2]*ca, f = 1.6 / (2.6 + z);
       return [cx + x * sx * f, H * 0.5 + n[1] * sy * f, z, n[3]];
