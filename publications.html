@@ -22,8 +22,8 @@ lead: "Peer-reviewed articles and reviews on thermally conductive and EMI-shield
         <div class="feat car__track">
       {% for pub in site.data.publications %}{% if pub.featured %}{% assign jn = site.data.journals[pub.journal] %}
       <article class="fcard">
-        {% if pub.figure %}<div class="fcard__cover"><img class="fcard__fig" src="{{ '/images/featured/' | append: pub.figure | relative_url }}" alt="Figure: {{ pub.title | escape }}" loading="lazy"></div>
-        {% elsif jn and jn.cover != "" %}<div class="fcard__cover fcard__cover--journal"><img src="{{ '/images/covers/' | append: jn.cover | relative_url }}" alt="{{ pub.journal }} cover" loading="lazy"></div>
+        {% if jn and jn.cover != "" %}<div class="fcard__cover fcard__cover--journal"><img src="{{ '/images/covers/' | append: jn.cover | relative_url }}" alt="{{ pub.journal }} cover" loading="lazy"></div>
+        {% elsif pub.figure %}<div class="fcard__cover"><img class="fcard__fig" src="{{ '/images/featured/' | append: pub.figure | relative_url }}" alt="Figure: {{ pub.title | escape }}" loading="lazy"></div>
         {% else %}<div class="fcard__cover"><img src="{{ '/assets/art/network.svg' | relative_url }}" alt="" loading="lazy"></div>{% endif %}
         <div class="fcard__meta"><span class="fcard__journal">{{ pub.journal }}</span><span class="fcard__year">{{ pub.year }}</span></div>
         <div class="fcard__body">

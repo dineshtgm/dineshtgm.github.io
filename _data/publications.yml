@@ -6,8 +6,7 @@
 #   cites: number from Google Scholar (update now and then)
 #   link: paste the DOI link, e.g. https://doi.org/10.1016/j.carbon.2022.09.045
 #   featured: true  -> also shown in the "Selected work" carousel
-#   figure: image in images/featured/ shown on its carousel card (e.g. a graphical abstract);
-#           without one, the card shows the journal cover
+#   (carousel cards show the journal cover from _data/journals.yml)
 # Your name (D. Mani) is highlighted automatically.
 # ============================================================
 - year: 2026
