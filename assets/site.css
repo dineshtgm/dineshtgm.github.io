@@ -264,13 +264,14 @@ em{font-style:normal;color:#1d5fd6}
 .sitefoot__links{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center}
 .sitefoot__links a{color:#d6e2ee;text-decoration:none;font-size:.88rem;border-bottom:1px solid rgba(255,255,255,.15)}
 .sitefoot__links a:hover{color:#fff;border-bottom-color:var(--orange)}
-.contactpg{display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:start}
+.contactpg{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:stretch;margin-top:2.2rem}
+.contacthead{max-width:760px}
 .contactcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
-.cline{display:flex;justify-content:space-between;gap:1rem;padding:1.05rem 1.4rem;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s}
+.cline{flex:1;display:flex;align-items:center;gap:1rem;padding:.9rem 1.4rem;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s}
 .cline:last-child{border-bottom:0}
 a.cline:hover{background:var(--paper)}
 .cline__k{font:700 .78rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:#1d5fd6}
-.cline__v{font-size:.92rem;color:var(--ink);text-align:right}
+.cline__v{font-size:.95rem;color:var(--ink)}
 .plist .eyebrow{margin-top:1rem}
 @media (max-width:1000px){.explore{grid-template-columns:1fr 1fr}.contactpg{grid-template-columns:1fr}}
 @media (max-width:760px){.explore{grid-template-columns:1fr}.phead{padding:110px 0 48px}}
@@ -360,3 +361,15 @@ a.cline:hover{background:var(--paper)}
 .cform__status{margin:0;font-size:.9rem;min-height:1.2em}
 .cform__status.ok{color:#0f8a5f}.cform__status.err{color:#c2333a}
 @media (max-width:600px){.cform__row{grid-template-columns:1fr}}
+
+.contactcard{display:flex;flex-direction:column}
+.contactcard__h{padding:1.6rem 1.4rem .6rem}
+.cline__ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(76,194,255,.16),rgba(106,92,255,.16));color:#1d5fd6;transition:background .2s,color .2s}
+.cline__ic svg{width:22px;height:22px}
+.cline__t{display:grid;gap:.15rem;flex:1;min-width:0}
+.cline__t .cline__v{overflow-wrap:anywhere}
+.cline__go{color:#8aa0c0;font-size:1.05rem;transition:transform .2s,color .2s}
+a.cline:hover .cline__ic{background:var(--grad);color:#fff}
+a.cline:hover .cline__go{color:#1d5fd6;transform:translateX(3px)}
+.cform{margin-top:0}
+.cform__grow{flex:1}

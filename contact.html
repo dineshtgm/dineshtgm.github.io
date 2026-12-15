@@ -9,11 +9,13 @@ lead: "Collaborations, industry opportunities, speaking invitations."
 ---
 {%- assign p = site.data.profile -%}
 <section class="section" id="contact">
-  <div class="wrap contactpg">
-    <div>
+  <div class="wrap">
+    <div class="contacthead">
       <p class="eyebrow">Get in touch</p>
       <h2 class="h2">Let's talk about <em>heat, waves</em> and materials</h2>
       <div class="callout">{{ p.callout }}</div>
+    </div>
+    <div class="contactpg">
       <form class="cform" id="cform" action="https://api.web3forms.com/submit" method="POST">
         <h3 class="cform__h">Send me a message</h3>
         <input type="hidden" name="access_key" value="{{ p.form_key }}">
@@ -25,15 +27,16 @@ lead: "Collaborations, industry opportunities, speaking invitations."
           <label>Email<input type="email" name="email" required autocomplete="email"></label>
         </div>
         <label>Subject<input type="text" name="topic" placeholder="Collaboration, job opportunity, invitation…"></label>
-        <label>Message<textarea name="message" rows="6" required></textarea></label>
+        <label class="cform__grow">Message<textarea name="message" rows="6" required></textarea></label>
         <button class="btn btn--grad cform__btn" type="submit">Send message</button>
         <p class="cform__status" id="cformStatus" role="status"></p>
       </form>
-    </div>
-    <div class="contactcard">
-      <a class="cline" href="mailto:{{ p.email }}"><span class="cline__k">Email</span><span class="cline__v">{{ p.email }}</span></a>
-      {% for l in p.links %}<a class="cline" href="{{ l.url }}" target="_blank" rel="noopener"><span class="cline__k">{{ l.name }}</span><span class="cline__v">Open profile →</span></a>{% endfor %}
-      <div class="cline"><span class="cline__k">Location</span><span class="cline__v">{{ p.location }}</span></div>
+      <div class="contactcard">
+        <h3 class="cform__h contactcard__h">Find me online</h3>
+        <a class="cline" href="mailto:{{ p.email }}"><span class="cline__ic">{{ site.data.icons["Email"] }}</span><span class="cline__t"><span class="cline__k">Email</span><span class="cline__v">{{ p.email }}</span></span><span class="cline__go">→</span></a>
+        {% for l in p.links %}<a class="cline" href="{{ l.url }}" target="_blank" rel="noopener"><span class="cline__ic">{{ site.data.icons[l.name] }}</span><span class="cline__t"><span class="cline__k">{{ l.name }}</span><span class="cline__v">Open profile</span></span><span class="cline__go">↗</span></a>{% endfor %}
+        <div class="cline"><span class="cline__ic">{{ site.data.icons["Location"] }}</span><span class="cline__t"><span class="cline__k">Location</span><span class="cline__v">{{ p.location }}</span></span></div>
+      </div>
     </div>
   </div>
 </section>
