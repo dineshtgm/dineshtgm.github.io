@@ -10,6 +10,18 @@
 # Your name (D. Mani) is highlighted automatically.
 # ============================================================
 - year: 2026
+  title: 'Design rules for key factors governing two-dimensional MXenes (Mn+1XnTx) in photovoltaic performance: from etching chemistry to programmable interfacial engineering'
+  authors: M. Rostami, H. Jang, D. Mani, V. Magdum, D. Tsogbayar, M. Abdi-Jalebi, H.S. Lee, et al.
+  journal: Progress in Materials Science
+  details: "164, 101781"
+  first_author: false
+  type: review
+  cites: 1
+  new: true
+  link: https://doi.org/10.1016/j.pmatsci.2026.101781
+  featured: true
+
+- year: 2026
   title: Delamination-free boron nitride/MXene multilayer films via triple-coordination interfacial bridging for thermal management and electromagnetic interference shielding
   authors: D. Mani, T. Hwang, Y. Kim, H. Jang, J. Seo, S. Kim, S. Oh, M. Yasir, S.-R. Kim, et al.
   journal: Chemical Engineering Journal
@@ -17,6 +29,7 @@
   first_author: true
   type: article
   cites: 0
+  new: true
   link: https://doi.org/10.1016/j.cej.2026.181744
   featured: true
 
@@ -29,17 +42,6 @@
   cites: 0
   details: "8(6), 2596–2604"
   link: https://doi.org/10.1021/acsaelm.6c00095
-- year: 2026
-  title: 'Design rules for key factors governing two-dimensional MXenes (Mn+1XnTx) in photovoltaic performance: from etching chemistry to programmable interfacial engineering'
-  authors: M. Rostami, H. Jang, D. Mani, V. Magdum, D. Tsogbayar, M. Abdi-Jalebi, H.S. Lee, et al.
-  journal: Progress in Materials Science
-  details: "164, 101781"
-  first_author: false
-  type: review
-  cites: 1
-  link: https://doi.org/10.1016/j.pmatsci.2026.101781
-  featured: true
-
 - year: 2026
   title: 'Photocatalysis-driven gas and chemical sensors: from fundamental mechanisms to advanced materials and emerging applications'
   authors: V. Magdum, D. Mani, J. Park, H.S. Lee
