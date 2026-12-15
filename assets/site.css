@@ -383,7 +383,8 @@ a.cline:hover .cline__go{color:#1d5fd6;transform:translateX(3px)}
 a.cline:hover .cline__ic--brand{background:#fff;border-color:#b9c9e2}
 @media (max-width:760px){.plinks{justify-content:flex-start}}
 
-/* blinking "Latest" badge */
-@keyframes blinkNew{0%,55%{opacity:1;box-shadow:0 0 0 0 rgba(47,123,255,.55)}70%{opacity:.25;box-shadow:0 0 0 6px rgba(47,123,255,0)}100%{opacity:1;box-shadow:0 0 0 0 rgba(47,123,255,0)}}
-.tag--blink{animation:blinkNew 1.4s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.tag--blink{animation:none}}
+/* "New" badge on the newest paper, "Recent" on the others */
+@keyframes hotPulse{0%,100%{background:#ff4d6d;transform:scale(1)}50%{background:#ff8fa3;transform:scale(1.08)}}
+.tag--hot{background:#ff4d6d;color:#fff;letter-spacing:.1em;animation:hotPulse 1s ease-in-out infinite}
+.tag--recent{background:rgba(76,194,255,.14);color:#1d5fd6}
+@media (prefers-reduced-motion:reduce){.tag--hot{animation:none}}

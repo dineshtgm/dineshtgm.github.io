@@ -57,7 +57,7 @@ layout: default
       <ol class="latest">
         {% for pub in site.data.publications limit:4 %}
         <li><span class="latest__n">{{ forloop.index }}</span><div>
-          <span class="latest__meta">{{ pub.year }} <span class="tag tag--new tag--blink">Latest</span></span>
+          <span class="latest__meta">{{ pub.year }} {% if forloop.first %}<span class="tag tag--hot">New</span>{% else %}<span class="tag tag--recent">Recent</span>{% endif %}</span>
           <a href="{% if pub.link != '' %}{{ pub.link }}{% else %}https://scholar.google.com/scholar?q={{ pub.title | url_encode }}{% endif %}" target="_blank" rel="noopener">{{ pub.title }}</a>
           <span class="latest__j">{{ pub.journal }}</span></div></li>
         {% endfor %}
