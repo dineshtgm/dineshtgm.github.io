@@ -323,8 +323,8 @@ a.cline:hover{background:var(--paper)}
 
 /* ---------- jump-to-year ---------- */
 .years{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.2rem 0 1.4rem}
-.years__lab{font:700 .7rem var(--f-head);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-right:.4rem}
-.years__btn{display:inline-flex;align-items:center;padding:.5rem 1.1rem;border-radius:999px;background:#fff;border:1px solid var(--line);font:700 .88rem var(--f-head);color:var(--ink);text-decoration:none;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.years__lab{font:700 .82rem var(--f-head);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin-right:.6rem}
+.years__btn{display:inline-flex;align-items:center;padding:.55rem 1.2rem;border-radius:999px;background:#fff;border:1px solid var(--line);font:700 .95rem var(--f-head);color:var(--ink);text-decoration:none;transition:background .2s,color .2s,border-color .2s,transform .2s}
 .years__btn span{font:700 .68rem var(--f-head);background:var(--paper-2);color:var(--ink-2);border-radius:999px;padding:.05rem .45rem}
 .years__btn:hover{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-2px)}
 .years__btn:hover span{background:rgba(255,255,255,.18);color:#fff}
@@ -334,3 +334,5 @@ a.cline:hover{background:var(--paper)}
 .ygroup.is-flash .ygroup__h{color:#1d5fd6}
 .ygroup.is-flash .pub{box-shadow:0 0 0 2px rgba(47,123,255,.35)}
 @media (max-width:760px){.ygroup{scroll-margin-top:84px}}
+.plist__title{margin-bottom:1.2rem}
+.plist .eyebrow{margin-top:0}
