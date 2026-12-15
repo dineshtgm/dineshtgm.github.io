@@ -175,4 +175,6 @@ html[data-theme="dark"] .archive__item-title a { color: #fff; }
   border-top: 4px solid transparent;
   border-image: linear-gradient(90deg, $c-teal, $c-orange) 1;
   a { color: #fff !important; }
+  position: relative !important; /* sit after the content instead of covering it */
+  bottom: auto !important;
 }
