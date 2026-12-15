@@ -11,21 +11,21 @@
 "ACS Applied Electronic Materials":                      { abbr: "ACS AEM",     color: "#1f4e79", cover: "acs-aem.jpg" }
 "ACS Applied Materials & Interfaces":                    { abbr: "ACS AMI",     color: "#1f4e79", cover: "acs-ami.jpg" }
 "ACS Applied Nano Materials":                            { abbr: "ACS ANM",     color: "#2b5d8a", cover: "acs-anm.jpg" }
-"Advanced Composites and Hybrid Materials":              { abbr: "ACHM",        color: "#6b3fa0", cover: "" }
+"Advanced Composites and Hybrid Materials":              { abbr: "ACHM",        color: "#6b3fa0", cover: "achm.jpg" }
 "Carbon":                                                { abbr: "Carbon",      color: "#26323d", cover: "carbon.jpg" }
 "Chemical Engineering Journal":                          { abbr: "Chem. Eng. J.", color: "#0f6d74", cover: "chem-eng-j.jpg" }
 "Colloids and Surfaces A":                               { abbr: "Colloids A",  color: "#3d7a4a", cover: "colloids-a.jpg" }
 "Composites Communications":                             { abbr: "Compos. Commun.", color: "#a2481e", cover: "compos-commun.jpg" }
 "Composites Part A: Applied Science and Manufacturing":  { abbr: "Compos. Part A", color: "#c2571f", cover: "compos-part-a.jpg" }
-"Inorganic Chemistry Communications":                    { abbr: "Inorg. Chem. Commun.", color: "#55606b", cover: "" }
+"Inorganic Chemistry Communications":                    { abbr: "Inorg. Chem. Commun.", color: "#55606b", cover: "inorg-chem-commun.jpg" }
 "Journal of Materials Chemistry C":                      { abbr: "J. Mater. Chem. C", color: "#7a1f3d", cover: "jmcc.jpg" }
 "Journal of Materials Science & Technology":             { abbr: "JMST",        color: "#3a4f8a", cover: "jmst.jpg" }
-"Journal of Nanoscience and Nanotechnology":             { abbr: "J. Nanosci. Nanotech.", color: "#55606b", cover: "" }
+"Journal of Nanoscience and Nanotechnology":             { abbr: "J. Nanosci. Nanotech.", color: "#55606b", cover: "jnn.jpg" }
 "Materials Today Communications":                        { abbr: "Mater. Today Commun.", color: "#c2410c", cover: "mater-today-commun.jpg" }
 "Nanoscale":                                             { abbr: "Nanoscale",   color: "#8a1f2f", cover: "nanoscale.jpg" }
 "Polymer Composites":                                    { abbr: "Polym. Compos.", color: "#1d6a8a", cover: "polym-compos.jpg" }
 "Progress in Materials Science":                         { abbr: "Prog. Mater. Sci.", color: "#2d3a8c", cover: "prog-mater-sci.jpg" }
 "Renewable Energy":                                      { abbr: "Renew. Energy", color: "#2f7d32", cover: "renew-energy.jpg" }
-"Research Journal of Pharmaceutical, Biological and Chemical Sciences": { abbr: "RJPBCS", color: "#55606b", cover: "" }
-"Separation and Purification Technology":                { abbr: "Sep. Purif. Technol.", color: "#13707f", cover: "" }
-"Synthetic Metals":                                      { abbr: "Synth. Met.", color: "#4a4f57", cover: "" }
+"Research Journal of Pharmaceutical, Biological and Chemical Sciences": { abbr: "RJPBCS", color: "#55606b", cover: "rjpbcs.jpg" }
+"Separation and Purification Technology":                { abbr: "Sep. Purif. Technol.", color: "#13707f", cover: "sep-purif-technol.jpg" }
+"Synthetic Metals":                                      { abbr: "Synth. Met.", color: "#4a4f57", cover: "synth-met.jpg" }
