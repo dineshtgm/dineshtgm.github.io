@@ -150,7 +150,7 @@ em{font-style:normal;color:#d9662a}
 .fcard h3 a{text-decoration:none}
 .fcard h3 a:hover{color:#c46a24}
 .fcard__auth{font-size:.78rem;color:var(--ink-2);margin:auto 0 0}
-.me{color:var(--ink);background:linear-gradient(transparent 60%,rgba(255,138,61,.3) 60%)}
+.me{color:var(--ink);font-weight:700;background:none}
 
 /* ---------- publication list ---------- */
 .plist__bar{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;position:sticky;top:66px;background:var(--paper);padding:1rem 0;z-index:5}
