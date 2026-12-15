@@ -49,11 +49,17 @@ lead: "Peer-reviewed articles and reviews on thermally conductive and EMI-shield
       {% for pub in site.data.publications %}
         {% capture y %}{{ pub.year }}{% endcapture %}
         {% if y != prev %}{% unless forloop.first %}</div>{% endunless %}<div class="ygroup" data-year="{{ y }}"><h3 class="ygroup__h"><span class="dot"></span>{{ y }} <span class="ygroup__n"></span></h3>{% assign prev = y %}{% endif %}
+        {% assign jn = site.data.journals[pub.journal] %}
         <div class="pub" data-first="{{ pub.first_author }}" data-type="{{ pub.type }}">
-          <a class="pub__t" href="{% if pub.link != '' %}{{ pub.link }}{% else %}https://scholar.google.com/scholar?q={{ pub.title | url_encode }}{% endif %}" target="_blank" rel="noopener">{{ pub.title }}</a>
-          <p class="pub__a">{{ pub.authors | replace: "D. Mani", "<b class='me'>D. Mani</b>" }}</p>
-          <p class="pub__j"><i>{{ pub.journal }}</i>{% if pub.details %}, {{ pub.details }}{% endif %} ({{ pub.year }})
-            {% if pub.first_author %}<span class="tag">First author</span>{% endif %}{% if pub.type == "review" %}<span class="tag tag--rev">Review</span>{% endif %}{% if pub.cites > 0 %}<span class="tag tag--cite">Cited by {{ pub.cites }}</span>{% endif %}</p>
+          <div class="jtile{% if jn and jn.cover != "" %} jtile--img{% endif %}"{% if jn and jn.cover != "" %} style="background:#fff"{% else %} style="background:{% if jn %}{{ jn.color }}{% else %}#55606b{% endif %}"{% endif %}>
+            {% if jn and jn.cover != "" %}<img src="{{ '/images/covers/' | append: jn.cover | relative_url }}" alt="{{ pub.journal }} cover" loading="lazy">
+            {% else %}<span class="jtile__abbr">{% if jn %}{{ jn.abbr }}{% else %}{{ pub.journal | truncate: 22 }}{% endif %}</span><span class="jtile__yr">{{ pub.year }}</span>{% endif %}
+          </div>
+          <div class="pub__body">
+            <a class="pub__t" href="{% if pub.link != '' %}{{ pub.link }}{% else %}https://scholar.google.com/scholar?q={{ pub.title | url_encode }}{% endif %}" target="_blank" rel="noopener">{{ pub.title }}</a>
+            <p class="pub__a">{{ pub.authors | replace: "D. Mani", "<b class='me'>D. Mani</b>" }}</p>
+            <p class="pub__j"><i>{{ pub.journal }}</i>{% if pub.details %}, {{ pub.details }}{% endif %} ({{ pub.year }})</p>
+          </div>
         </div>
         {% if forloop.last %}</div>{% endif %}
       {% endfor %}

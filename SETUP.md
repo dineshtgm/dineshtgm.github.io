@@ -10,6 +10,7 @@ To edit anything: open the file on github.com, click the ✏️ pencil, change t
 | News ticker                                         | `_data/news.yml`          |
 | Research cards                                      | `_data/research.yml`      |
 | Publications (add new papers at the top)            | `_data/publications.yml`  |
+| Journal tiles / cover images                        | `_data/journals.yml` + `images/covers/` |
 | Experience & education                              | `_data/experience.yml`    |
 | Editorial, awards, mentoring, talks                 | `_data/service.yml`       |
 | Top menu                                            | `_data/navigation.yml`    |
