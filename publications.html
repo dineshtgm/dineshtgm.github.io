@@ -20,7 +20,7 @@ lead: "Peer-reviewed articles and reviews on thermally conductive and EMI-shield
       {% for pub in site.data.publications %}{% if pub.featured %}{% assign fi = fi | plus: 1 %}
       <article class="fcard reveal">
         <div class="fcard__cover">
-          <img src="{{ '/assets/art/' | append: pub.art | append: '.svg' | relative_url }}" alt="" loading="lazy">
+          {% if pub.figure %}<img class="fcard__fig" src="{{ '/images/featured/' | append: pub.figure | relative_url }}" alt="Figure: {{ pub.title | escape }}" loading="lazy">{% else %}<img src="{{ '/assets/art/' | append: pub.art | append: '.svg' | relative_url }}" alt="" loading="lazy">{% endif %}
         </div>
         <div class="fcard__meta"><span class="fcard__journal">{{ pub.journal }}</span><span class="fcard__year">{{ pub.year }}</span></div>
         <div class="fcard__body">

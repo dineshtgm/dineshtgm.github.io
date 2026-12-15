@@ -6,7 +6,8 @@
 #   cites: number from Google Scholar (update now and then)
 #   link: paste the DOI link, e.g. https://doi.org/10.1016/j.carbon.2022.09.045
 #   featured: true  -> also shown in "Selected publications" (keep 3)
-#   art: thermal / emi / network / liquidmetal / green / energy  (picture for a featured paper)
+#   figure: image in images/featured/ shown on a featured card (e.g. a graphical abstract)
+#   art: thermal / emi / network / liquidmetal / green / energy  (drawing used if there is no figure)
 # Your name (D. Mani) is highlighted automatically.
 # ============================================================
 - year: 2026
@@ -20,6 +21,7 @@
   link: https://doi.org/10.1016/j.cej.2026.181744
   featured: true
   art: emi
+  figure: cej-2026-cover.jpg
 - year: 2026
   title: A fully starch-based platform moving beyond partial eco-friendliness for system-level biodegradable organic electronics
   authors: H. Kim, D. Mani, T. Hwang, J. Park, Y. Kim, H. Jang, S. Kim, H.S. Lee
@@ -201,6 +203,7 @@
   link: https://doi.org/10.1016/j.carbon.2022.09.047
   featured: true
   art: thermal
+  figure: carbon-2022-stretching.jpg
 - year: 2022
   title: Nacre-inspired nanocomposite papers of graphene fluoride integrated 3D aramid nanofibers towards heat-dissipating applications
   authors: M.C. Vu, D. Mani, T.-H. Jeong, J.-B. Kim, C.-S. Lim, H. Kang, M.A. Islam, O.-C. Lee, P.J. Park, S.-R. Kim
@@ -247,6 +250,7 @@
   link: https://doi.org/10.1016/j.compositesa.2021.106585
   featured: true
   art: network
+  figure: compa-2021-3d-gf-epoxy.jpg
 - year: 2021
   title: Intensification of thermal energy storage using copper-pentaerythritol nanocomposites for renewable energy utilization
   authors: D. Mani, M.K. Saranprabhu, K.S. Rajan

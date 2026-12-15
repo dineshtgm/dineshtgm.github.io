@@ -303,3 +303,4 @@ a.cline:hover{background:var(--paper)}
 .lb__nav{top:50%;transform:translateY(-50%);background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#fff;width:56px;height:56px}
 .lb__nav--prev{left:2vw}.lb__nav--next{right:2vw}
 @media (max-width:760px){.hl__nav{width:40px;height:40px;font-size:1.6rem}.hl__nav--prev{left:2px}.hl__nav--next{right:2px}.lb__nav{width:44px;height:44px;top:auto;bottom:3vh;transform:none}}
+.fcard__cover:has(.fcard__fig){background:#fff}
