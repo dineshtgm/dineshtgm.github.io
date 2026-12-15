@@ -48,9 +48,10 @@ layout: default
   <div class="wrap about">
     <div class="about__bio reveal">
       <p class="eyebrow">About</p>
-      <h2 class="h2">Engineering <em>filler architecture</em> to govern heat transport and electromagnetic response</h2>
-      {% for para in p.bio %}<p>{{ para }}</p>{% endfor %}
-      <div class="callout">{{ p.callout }}</div>
+      <h2 class="h2 about__h">Engineering <em>filler architecture</em> in polymer matrices to govern thermal transport and electromagnetic wave interference</h2>
+      {% assign steps = "Problem|Method|Trajectory" | split: "|" %}
+      {% for para in p.bio %}<div class="astep"><div class="astep__n">0{{ forloop.index }}</div><div><h4 class="astep__h">{{ steps[forloop.index0] }}</h4><p>{{ para }}</p></div></div>{% endfor %}
+      <div class="acta"><p>{{ p.callout }}</p><a class="btn btn--grad" href="{{ '/contact/' | relative_url }}">Get in touch</a></div>
     </div>
     <aside class="about__side reveal">
       <h3 class="side__title">Latest publications</h3>
