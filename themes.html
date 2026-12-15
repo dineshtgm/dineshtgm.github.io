@@ -1,0 +1,79 @@
+---
+layout: null
+permalink: /themes/
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Colour themes (temporary preview)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#dfe5ec;font-family:Inter,sans-serif;color:#0e1b2c}
+header{padding:26px 4vw 6px}header h1{font:800 1.4rem "Plus Jakarta Sans";margin:0}header p{margin:.3rem 0 0;color:#4a5a6e}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;padding:20px 4vw 60px}
+.t{border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(14,27,44,.14);background:var(--paper)}
+.lab{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;background:#fff;font:600 .88rem Inter;border-bottom:1px solid #e3e8ee}
+.lab b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--grad);color:#fff;margin-right:.5rem;font-weight:800}
+.sw{display:flex;gap:5px}.sw i{width:18px;height:18px;border-radius:5px;display:block;border:1px solid rgba(0,0,0,.08)}
+.hero{background:var(--hero);color:var(--hero-text);padding:22px 22px 18px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(500px 220px at 90% 0%,var(--glow),transparent 60%);pointer-events:none}
+.nav{display:flex;justify-content:space-between;font-size:.72rem;opacity:.85;margin-bottom:14px;position:relative;z-index:1}
+.nav span.on{background:var(--chip);padding:.15rem .55rem;border-radius:99px}
+.k{font:700 .62rem "Plus Jakarta Sans";letter-spacing:.2em;text-transform:uppercase;color:var(--accent1);margin:0 0 .4rem;position:relative;z-index:1}
+.name{font:800 2.1rem/1.05 "Plus Jakarta Sans";letter-spacing:-.03em;margin:0 0 .5rem;color:var(--name);position:relative;z-index:1}
+.hl{font:600 1.05rem/1.4 "Plus Jakarta Sans";margin:0 0 .9rem;position:relative;z-index:1}
+.hl em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btns{display:flex;gap:.5rem;position:relative;z-index:1}
+.b1{background:var(--grad);color:var(--btn-text);font:700 .75rem "Plus Jakarta Sans";padding:.5rem .95rem;border-radius:99px}
+.b2{border:1px solid var(--line-hero);font:700 .75rem "Plus Jakarta Sans";padding:.5rem .95rem;border-radius:99px}
+.stats{display:flex;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid var(--line-hero);position:relative;z-index:1}
+.stats div{text-align:center}.stats b{display:block;font:800 1.35rem "Plus Jakarta Sans";background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{font-size:.62rem;opacity:.75}
+.body{padding:18px 22px 22px;background:var(--paper)}
+.eb{font:700 .62rem "Plus Jakarta Sans";letter-spacing:.2em;text-transform:uppercase;color:var(--accent2);margin:0 0 .3rem}
+.h2{font:800 1.35rem/1.2 "Plus Jakarta Sans";letter-spacing:-.02em;margin:0 0 .8rem;color:var(--ink)}.h2 em{font-style:normal;color:var(--accent2)}
+.card{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.cov{flex:none;width:46px;height:62px;border-radius:4px;background:var(--grad)}
+.j{font:700 .58rem "Plus Jakarta Sans";letter-spacing:.1em;text-transform:uppercase;color:var(--accent2)}
+.ct{font:700 .82rem/1.35 "Plus Jakarta Sans";margin:.2rem 0;color:var(--ink)}
+.tags span{display:inline-block;font:700 .55rem "Plus Jakarta Sans";letter-spacing:.06em;text-transform:uppercase;padding:.15rem .45rem;border-radius:5px;margin-right:.3rem}
+.tg1{background:var(--tag1bg);color:var(--tag1)}.tg2{background:var(--tag2bg);color:var(--tag2)}
+.au{font-size:.7rem;color:#4a5a6e;margin:.25rem 0 0}.au b{color:var(--ink)}
+.link{display:inline-block;margin-top:.8rem;font:700 .75rem "Plus Jakarta Sans";color:var(--ink);border-bottom:2px solid var(--accent2)}
+/* ---------------- themes ---------------- */
+.A{--hero:#07111f;--hero-text:#e6eef7;--name:#fff;--glow:rgba(139,124,246,.25);--accent1:#14c8d4;--accent2:#d9662a;--grad:linear-gradient(100deg,#14c8d4,#5fa8ff 45%,#ff8a3d);--btn-text:#07111f;--chip:rgba(20,200,212,.18);--line-hero:rgba(255,255,255,.2);--paper:#f5f7fb;--ink:#0e1b2c;--line:#dbe2ea;--tag1bg:rgba(20,200,212,.12);--tag1:#0b7f88;--tag2bg:rgba(255,138,61,.14);--tag2:#b4561a}
+.B{--hero:#061a3a;--hero-text:#dbe8ff;--name:#fff;--glow:rgba(56,132,255,.35);--accent1:#4cc2ff;--accent2:#1d5fd6;--grad:linear-gradient(100deg,#4cc2ff,#2f7bff 60%,#6a5cff);--btn-text:#fff;--chip:rgba(76,194,255,.18);--line-hero:rgba(255,255,255,.2);--paper:#f4f7fc;--ink:#0b1a33;--line:#d8e1ee;--tag1bg:rgba(47,123,255,.12);--tag1:#1d5fd6;--tag2bg:rgba(106,92,255,.12);--tag2:#4b3fd1}
+.C{--hero:#0f1c18;--hero-text:#dcefe6;--name:#fff;--glow:rgba(32,201,151,.25);--accent1:#3ddc97;--accent2:#118a62;--grad:linear-gradient(100deg,#3ddc97,#20c4c9 60%,#4c9aff);--btn-text:#062018;--chip:rgba(61,220,151,.16);--line-hero:rgba(255,255,255,.18);--paper:#f4f8f6;--ink:#0f1c18;--line:#d6e4dd;--tag1bg:rgba(17,138,98,.12);--tag1:#0d7352;--tag2bg:rgba(32,196,201,.13);--tag2:#0f7f83}
+.D{--hero:#140b2b;--hero-text:#eae2ff;--name:#fff;--glow:rgba(236,72,153,.28);--accent1:#c084fc;--accent2:#a21caf;--grad:linear-gradient(100deg,#8b5cf6,#d946ef 55%,#fb7185);--btn-text:#fff;--chip:rgba(192,132,252,.2);--line-hero:rgba(255,255,255,.2);--paper:#f8f5fc;--ink:#1a1030;--line:#e4dcf0;--tag1bg:rgba(139,92,246,.12);--tag1:#6d3fd8;--tag2bg:rgba(217,70,239,.12);--tag2:#a21caf}
+.E{--hero:#1a1714;--hero-text:#f1e9dd;--name:#fff;--glow:rgba(245,158,11,.25);--accent1:#f5b342;--accent2:#b45309;--grad:linear-gradient(100deg,#fbbf24,#f59e0b 50%,#ea580c);--btn-text:#1a1714;--chip:rgba(245,179,66,.18);--line-hero:rgba(255,255,255,.18);--paper:#faf7f2;--ink:#1f1a14;--line:#e8dfd2;--tag1bg:rgba(245,158,11,.14);--tag1:#92400e;--tag2bg:rgba(234,88,12,.12);--tag2:#b4410a}
+.F{--hero:linear-gradient(135deg,#ffffff,#eef3f9);--hero-text:#33445a;--name:#0b1a33;--glow:rgba(20,200,212,.18);--accent1:#0b8a94;--accent2:#d9662a;--grad:linear-gradient(100deg,#0fa3b1,#2f7bff 50%,#e8743b);--btn-text:#fff;--chip:rgba(15,163,177,.14);--line-hero:rgba(11,26,51,.15);--paper:#ffffff;--ink:#0b1a33;--line:#e2e8f0;--tag1bg:rgba(15,163,177,.12);--tag1:#0b7f88;--tag2bg:rgba(232,116,59,.13);--tag2:#b4561a}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>Colour themes for your website</h1><p>Temporary preview page. Pick a letter (A–F) and I'll apply it to every page.</p></header>
+<div class="grid">
+{% assign th = "A|Current: Navy · Teal → Orange|Heat + EM waves;B|Deep Blue · Electric Blue|Corporate tech;C|Forest · Emerald → Teal|Sustainable materials;D|Midnight · Violet → Magenta|Bold, creative;E|Charcoal · Amber → Orange|Warm, thermal;F|Light · Teal / Blue / Orange|Bright, minimal" | split: ";" %}
+{% for t in th %}{% assign x = t | split: "|" %}
+<section class="t {{ x[0] }}">
+  <div class="lab"><span><b>{{ x[0] }}</b>{{ x[1] }}</span><span style="color:#6b7a8c;font-weight:500">{{ x[2] }}</span></div>
+  <div class="hero">
+    <div class="nav"><span>DM · Dineshkumar Mani</span><span><span class="on">Home</span> &nbsp;Research &nbsp;Publications &nbsp;Contact</span></div>
+    <p class="k">Materials Scientist · Polymer Composites</p>
+    <h2 class="name">Dineshkumar Mani</h2>
+    <p class="hl">Polymer composites that <em>move heat</em><br>and <em>stop interference</em>.</p>
+    <div class="btns"><span class="b1">Explore research</span><span class="b2">Contact me</span></div>
+    <div class="stats"><div><b>30</b><span>Publications</span></div><div><b>1,083</b><span>Citations</span></div><div><b>19</b><span>h-index</span></div><div><b>60+</b><span>Peer reviews</span></div></div>
+  </div>
+  <div class="body">
+    <p class="eb">About</p>
+    <h3 class="h2">Controlling <em>where fillers sit</em> to control how a material behaves</h3>
+    <div class="card"><span class="cov"></span><div>
+      <span class="j">Carbon · 2022</span>
+      <p class="ct">Stretching induced alignment of graphene nanoplatelets in PU films for superior thermal conductivity and EMI shielding</p>
+      <div class="tags"><span class="tg1">First author</span><span class="tg2">Cited by 99</span></div>
+      <p class="au"><b>D. Mani</b>, M.C. Vu, C.-S. Lim, J.-B. Kim, T.-H. Jeong, S.-R. Kim</p></div></div>
+    <span class="link">All publications →</span>
+  </div>
+</section>
+{% endfor %}
+</div></body></html>
