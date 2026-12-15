@@ -1,0 +1,46 @@
+---
+layout: "default"
+title: "About fonts"
+slug: "font-styles"
+permalink: "/font-styles/"
+kicker: "Preview"
+heading: "Version 4 — 5 font pairings"
+lead: "Temporary comparison page. Pick a number; this page will be deleted afterwards."
+sitemap: false
+---
+{%- assign p = site.data.profile -%}
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+.dsec{padding:56px 0;border-bottom:1px dashed var(--line)}
+.dlab{font:800 .8rem "Plus Jakarta Sans",sans-serif;letter-spacing:.12em;color:#1d5fd6;text-transform:uppercase;margin:0 0 .2rem}
+.dname{font:600 1.05rem "Plus Jakarta Sans",sans-serif;margin:0 0 1.8rem;color:var(--ink-2)}
+.dcol{max-width:780px}
+.d4{font-family:var(--f-body)}
+.d4 .h2{font-family:var(--f-head)}
+.d4 .step{display:grid;grid-template-columns:64px 1fr;gap:1rem;padding:1.2rem 0;border-top:1px solid var(--line)}
+.d4 .step:first-of-type{border-top:0}
+.d4 .num{font:800 2rem/1 var(--f-head);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.d4 h4{font:700 .78rem var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:#1d5fd6;margin:.2rem 0 .4rem}
+.d4 .step p{margin:0;color:#33435e;line-height:1.75}
+.d4 .callout{margin-top:1.4rem}
+.f1{--f-head:"Manrope",sans-serif;--f-body:"Manrope",sans-serif}
+.f2{--f-head:"IBM Plex Sans",sans-serif;--f-body:"IBM Plex Sans",sans-serif}
+.f3{--f-head:"Source Serif 4",Georgia,serif;--f-body:"Source Sans 3",sans-serif}
+.f4{--f-head:"Space Grotesk",sans-serif;--f-body:"DM Sans",sans-serif}
+.f5{--f-head:"Fraunces",Georgia,serif;--f-body:"Inter",sans-serif}
+.f3 .h2,.f5 .h2{letter-spacing:-.01em}
+</style>
+<div class="wrap">
+{% assign names = "Manrope — modern, clean, friendly (headings and text)|IBM Plex Sans — engineering / technical, as used by IBM|Source Serif 4 + Source Sans 3 — academic, journal-like|Space Grotesk + DM Sans — contemporary tech / startup|Fraunces + Inter — elegant serif headings, crisp text" | split: "|" %}
+{% for v in (1..5) %}
+<section class="dsec"><p class="dlab">Font {{ v }}</p><p class="dname">{{ names[forloop.index0] }}</p>
+<div class="dcol d4 f{{ v }}">
+  <p class="eyebrow">About</p>
+  <h2 class="h2">Engineering <em>filler architecture</em> to govern heat transport and electromagnetic response</h2>
+  <div class="step"><div class="num">01</div><div><h4>Problem</h4><p>{{ p.bio[0] }}</p></div></div>
+  <div class="step"><div class="num">02</div><div><h4>Method</h4><p>{{ p.bio[1] }}</p></div></div>
+  <div class="step"><div class="num">03</div><div><h4>Trajectory</h4><p>{{ p.bio[2] }}</p></div></div>
+  <div class="callout">{{ p.callout }}</div>
+</div></section>
+{% endfor %}
+</div>
