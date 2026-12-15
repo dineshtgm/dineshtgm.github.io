@@ -1,0 +1,38 @@
+---
+layout: "default"
+title: "Experience"
+slug: "experience"
+permalink: "/experience/"
+kicker: "Experience"
+heading: "Experience, mentoring & talks"
+lead: "From chemical engineering in India to polymer composites research in Korea."
+---
+{%- assign p = site.data.profile -%}
+<!-- ===================== EXPERIENCE ===================== -->
+<section class="section section--tint" id="experience">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">Experience &amp; Education</p>
+      <ol class="timeline">
+        {% for e in site.data.experience %}
+        <li class="reveal"><span class="timeline__when">{{ e.period }}</span><h3>{{ e.role }}</h3><p class="timeline__where">{{ e.place }}</p>{% if e.note != "" %}<p class="timeline__note">{{ e.note }}</p>{% endif %}</li>
+        {% endfor %}
+      </ol>
+    </div>
+    <div>
+      <p class="eyebrow">Mentoring</p>
+      {% assign m = site.data.service.mentoring %}
+      <div class="mentor reveal">
+        <div class="mentor__big"><span class="mentor__num">{{ m.total }}</span><span class="mentor__lbl">{{ m.label }}</span></div>
+        <div class="mentor__groups">{% for g in m.groups %}<div class="mentor__g"><span class="mentor__gl">{{ g.label }}</span><span class="mentor__gn">{{ g.value }}</span><span class="mentor__gnote">{{ g.note }}</span></div>{% endfor %}</div>
+      </div>
+      <p class="muted">{{ m.note }}</p>
+
+      <p class="eyebrow" style="margin-top:2.2rem">Talks &amp; Presentations</p>
+      <ul class="talks">
+        {% for t in site.data.service.talks %}<li><span class="yr">{{ t.year }}</span><div><span class="talks__t">{{ t.title }}</span>{% if t.award != "" %} <span class="tag tag--award">{{ t.award }}</span>{% endif %}<span class="talks__v">{{ t.venue }}</span></div></li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+

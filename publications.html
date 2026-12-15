@@ -1,0 +1,63 @@
+---
+layout: "default"
+title: "Publications"
+slug: "publications"
+permalink: "/publications/"
+kicker: "Publications"
+heading: "Publications"
+lead: "Peer-reviewed articles and reviews on thermally conductive and EMI-shielding polymer composites. Search by keyword or filter by authorship."
+---
+{%- assign p = site.data.profile -%}
+<!-- ===================== SELECTED PUBLICATIONS ===================== -->
+<section class="section" id="publications">
+  <div class="wrap">
+    <div class="head-row">
+      <div><p class="eyebrow">Highlights</p><h2 class="h2">Selected <em>work</em></h2></div>
+      <a class="link-arrow" href="{{ p.links[0].url }}" target="_blank" rel="noopener">Google Scholar →</a>
+    </div>
+    <div class="feat">
+      {% assign fi = 0 %}
+      {% for pub in site.data.publications %}{% if pub.featured %}{% assign fi = fi | plus: 1 %}
+      <article class="fcard reveal">
+        <div class="fcard__cover">
+          <img src="{{ '/assets/art/' | append: pub.art | append: '.svg' | relative_url }}" alt="" loading="lazy">
+        </div>
+        <div class="fcard__meta"><span class="fcard__journal">{{ pub.journal }}</span><span class="fcard__year">{{ pub.year }}</span></div>
+        <div class="fcard__body">
+          <div class="tags">{% if pub.first_author %}<span class="tag">First author</span>{% endif %}{% if pub.cites > 0 %}<span class="tag tag--cite">Cited by {{ pub.cites }}</span>{% endif %}</div>
+          <h3><a href="{% if pub.link != '' %}{{ pub.link }}{% else %}https://scholar.google.com/scholar?q={{ pub.title | url_encode }}{% endif %}" target="_blank" rel="noopener">{{ pub.title }}</a></h3>
+          <p class="fcard__auth">{{ pub.authors | replace: "D. Mani", "<b class='me'>D. Mani</b>" }}</p>
+        </div>
+      </article>
+      {% endif %}{% endfor %}
+    </div>
+
+    <!-- full list -->
+    <div class="plist">
+      <p class="eyebrow">All publications</p>
+      <div class="plist__bar">
+        <input type="search" id="pubSearch" placeholder="Search by title, author or journal…" aria-label="Search publications">
+        <div class="filters" role="group" aria-label="Filter publications">
+          <button class="filter is-on" data-f="all">All</button>
+          <button class="filter" data-f="first">First author</button>
+          <button class="filter" data-f="co">Co-authored</button>
+          <button class="filter" data-f="review">Reviews</button>
+        </div>
+      </div>
+      <p class="plist__count" id="pubCount"></p>
+      {% assign prev = "" %}
+      {% for pub in site.data.publications %}
+        {% capture y %}{{ pub.year }}{% endcapture %}
+        {% if y != prev %}{% unless forloop.first %}</div>{% endunless %}<div class="ygroup" data-year="{{ y }}"><h3 class="ygroup__h"><span class="dot"></span>{{ y }} <span class="ygroup__n"></span></h3>{% assign prev = y %}{% endif %}
+        <div class="pub" data-first="{{ pub.first_author }}" data-type="{{ pub.type }}">
+          <a class="pub__t" href="{% if pub.link != '' %}{{ pub.link }}{% else %}https://scholar.google.com/scholar?q={{ pub.title | url_encode }}{% endif %}" target="_blank" rel="noopener">{{ pub.title }}</a>
+          <p class="pub__a">{{ pub.authors | replace: "D. Mani", "<b class='me'>D. Mani</b>" }}</p>
+          <p class="pub__j"><i>{{ pub.journal }}</i>{% if pub.details %}, {{ pub.details }}{% endif %} ({{ pub.year }})
+            {% if pub.first_author %}<span class="tag">First author</span>{% endif %}{% if pub.type == "review" %}<span class="tag tag--rev">Review</span>{% endif %}{% if pub.cites > 0 %}<span class="tag tag--cite">Cited by {{ pub.cites }}</span>{% endif %}</p>
+        </div>
+        {% if forloop.last %}</div>{% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+

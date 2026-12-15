@@ -1,0 +1,25 @@
+---
+layout: "default"
+title: "Service"
+slug: "service"
+permalink: "/service/"
+kicker: "Service & Honours"
+heading: "Service to the field & recognition"
+lead: "Editorial roles, peer review and awards."
+---
+{%- assign p = site.data.profile -%}
+<!-- ===================== SERVICE ===================== -->
+<section class="section" id="service">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">Editorial &amp; Peer Review</p>
+      
+      <ul class="srv">{% for s in site.data.service.editorial %}<li class="reveal"><span class="yr">{{ s.year }}</span><span>{{ s.text }}{% if s.tag != "" %} <span class="tag">{{ s.tag }}</span>{% endif %}</span></li>{% endfor %}</ul>
+    </div>
+    <div>
+      <p class="eyebrow">Honours</p>
+      
+      <ul class="srv">{% for s in site.data.service.honours %}<li class="reveal"><span class="yr">{{ s.year }}</span><span>{{ s.text }}</span></li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>

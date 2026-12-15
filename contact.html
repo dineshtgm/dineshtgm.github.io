@@ -1,0 +1,24 @@
+---
+layout: "default"
+title: "Contact"
+slug: "contact"
+permalink: "/contact/"
+kicker: "Contact"
+heading: "Contact"
+lead: "Collaborations, industry opportunities, speaking invitations."
+---
+{%- assign p = site.data.profile -%}
+<section class="section" id="contact">
+  <div class="wrap contactpg">
+    <div>
+      <p class="eyebrow">Get in touch</p>
+      <h2 class="h2">Let's talk about <em>heat, waves</em> and materials</h2>
+      <div class="callout">{{ p.callout }}</div>
+    </div>
+    <div class="contactcard">
+      <a class="cline" href="mailto:{{ p.email }}"><span class="cline__k">Email</span><span class="cline__v">{{ p.email }}</span></a>
+      {% for l in p.links %}<a class="cline" href="{{ l.url }}" target="_blank" rel="noopener"><span class="cline__k">{{ l.name }}</span><span class="cline__v">Open profile →</span></a>{% endfor %}
+      <div class="cline"><span class="cline__k">Location</span><span class="cline__v">{{ p.location }}</span></div>
+    </div>
+  </div>
+</section>

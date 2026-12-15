@@ -1,46 +1,10 @@
 ---
-layout: null
+layout: default
 ---
 {%- assign p = site.data.profile -%}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ p.name }}, {{ p.title }} | Thermal Management & EMI Shielding Composites</title>
-<meta name="description" content="{{ p.name }}: materials scientist designing polymer composites for thermal management and electromagnetic interference (EMI) shielding.">
-<meta property="og:title" content="{{ p.name }}, {{ p.title }}">
-<meta property="og:description" content="Polymer composites that move heat and stop interference.">
-<meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@1,8..60,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='%2314c8d4'/><stop offset='1' stop-color='%23ff8a3d'/></linearGradient></defs><rect width='64' height='64' rx='14' fill='url(%23g)'/><text x='32' y='42' font-size='26' font-family='Arial' font-weight='700' text-anchor='middle' fill='%2307111f'>DM</text></svg>">
-</head>
-<body>
-<div class="progress" id="progress"></div>
-
-<!-- ===================== NAV ===================== -->
-<header class="nav" id="nav">
-  <div class="wrap nav__inner">
-    <a href="#home" class="brand"><span class="brand__mark">{{ p.initials }}</span><span class="brand__name">{{ p.name }}</span></a>
-    <button class="nav__toggle" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
-    <nav class="nav__links" id="navLinks">
-      <a href="#about">About</a>
-      <a href="#research">Research</a>
-      <a href="#publications">Publications</a>
-      <a href="#experience">Experience</a>
-      <a href="#service">Service</a>
-      <a href="#contact">Contact</a>
-      {% if p.cv_pdf != "" %}<a class="nav__cv" href="{{ '/files/' | append: p.cv_pdf | relative_url }}" target="_blank" rel="noopener">CV (PDF)</a>{% endif %}
-    </nav>
-  </div>
-</header>
-
 <!-- ===================== HERO ===================== -->
 <section class="hero" id="home">
-  <canvas id="net" aria-hidden="true"></canvas>
+  <canvas class="net" aria-hidden="true"></canvas>
   <div class="wrap hero__grid">
     <div class="hero__text reveal">
       <p class="kicker">{{ p.kicker }}</p>
@@ -49,7 +13,7 @@ layout: null
       <p class="hero__pos">{{ p.position }}</p>
       {% if p.badge != "" %}<p class="badge"><span class="badge__star">★</span><span>{{ p.badge }}</span></p>{% endif %}
       <div class="hero__btns">
-        <a class="btn btn--grad" href="#research">Explore research</a>
+        <a class="btn btn--grad" href="{{ '/research/' | relative_url }}">Explore research</a>
         {% if p.cv_pdf != "" %}<a class="btn btn--ghost" href="{{ '/files/' | append: p.cv_pdf | relative_url }}" target="_blank" rel="noopener">↓ Download CV</a>{% endif %}
         <a class="btn btn--ghost" href="mailto:{{ p.email }}">Contact me</a>
       </div>
@@ -79,7 +43,6 @@ layout: null
   </div></div>
 </div>
 
-<main>
 <!-- ===================== ABOUT ===================== -->
 <section class="section" id="about">
   <div class="wrap about">
@@ -99,154 +62,21 @@ layout: null
           <span class="latest__j">{{ pub.journal }}</span></div></li>
         {% endfor %}
       </ol>
-      <a class="link-arrow" href="#publications">All publications →</a>
+      <a class="link-arrow" href="{{ '/publications/' | relative_url }}">All publications →</a>
     </aside>
   </div>
 </section>
 
-<!-- ===================== RESEARCH ===================== -->
-<section class="section section--tint" id="research">
+
+<!-- ===================== EXPLORE ===================== -->
+<section class="section section--tint">
   <div class="wrap">
-    <p class="eyebrow">Research</p>
-    <h2 class="h2">One idea across six directions: <em>structure decides function</em></h2>
-    <div class="rgrid">
-      {% for r in site.data.research %}
-      <article class="rcard reveal">
-        <div class="rcard__art rcard__art--{{ r.art }}">
-          {% if r.image != "" %}<img src="{{ '/images/' | append: r.image | relative_url }}" alt="{{ r.title }}">
-          {% else %}<img src="{{ '/assets/art/' | append: r.art | append: '.svg' | relative_url }}" alt="Schematic: {{ r.title }}" loading="lazy">{% endif %}
-        </div>
-        <div class="rcard__body">
-          <h3>{{ r.title }}</h3>
-          <p>{{ r.text }}</p>
-          <p class="rcard__papers">{{ r.papers }}</p>
-        </div>
-      </article>
-      {% endfor %}
+    <p class="eyebrow">Explore</p>
+    <h2 class="h2">More about my <em>work</em></h2>
+    <div class="explore">
+      <a class="xcard" href="{{ '/research/' | relative_url }}"><img src="{{ '/assets/art/thermal.svg' | relative_url }}" alt=""><span class="xcard__t">Research</span><span class="xcard__d">Six directions in thermal and EMI composites</span><span class="xcard__go">→</span></a>
+      <a class="xcard" href="{{ '/publications/' | relative_url }}"><img src="{{ '/assets/art/network.svg' | relative_url }}" alt=""><span class="xcard__t">Publications</span><span class="xcard__d">{{ site.data.publications | size }} papers, searchable and filterable</span><span class="xcard__go">→</span></a>
+      <a class="xcard" href="{{ '/experience/' | relative_url }}"><img src="{{ '/assets/art/energy.svg' | relative_url }}" alt=""><span class="xcard__t">Experience</span><span class="xcard__d">Education, mentoring and talks</span><span class="xcard__go">→</span></a>
     </div>
   </div>
 </section>
-
-<!-- ===================== SELECTED PUBLICATIONS ===================== -->
-<section class="section" id="publications">
-  <div class="wrap">
-    <div class="head-row">
-      <div><p class="eyebrow">Publications</p><h2 class="h2">Selected <em>work</em></h2></div>
-      <a class="link-arrow" href="{{ p.links[0].url }}" target="_blank" rel="noopener">Google Scholar →</a>
-    </div>
-    <div class="feat">
-      {% assign fi = 0 %}
-      {% for pub in site.data.publications %}{% if pub.featured %}{% assign fi = fi | plus: 1 %}
-      <article class="fcard reveal">
-        <div class="fcard__cover">
-          <img src="{{ '/assets/art/' | append: pub.art | append: '.svg' | relative_url }}" alt="" loading="lazy">
-        </div>
-        <div class="fcard__meta"><span class="fcard__journal">{{ pub.journal }}</span><span class="fcard__year">{{ pub.year }}</span></div>
-        <div class="fcard__body">
-          <div class="tags">{% if pub.first_author %}<span class="tag">First author</span>{% endif %}{% if pub.cites > 0 %}<span class="tag tag--cite">Cited by {{ pub.cites }}</span>{% endif %}</div>
-          <h3><a href="{% if pub.link != '' %}{{ pub.link }}{% else %}https://scholar.google.com/scholar?q={{ pub.title | url_encode }}{% endif %}" target="_blank" rel="noopener">{{ pub.title }}</a></h3>
-          <p class="fcard__auth">{{ pub.authors | replace: "D. Mani", "<b class='me'>D. Mani</b>" }}</p>
-        </div>
-      </article>
-      {% endif %}{% endfor %}
-    </div>
-
-    <!-- full list -->
-    <div class="plist">
-      <div class="plist__bar">
-        <input type="search" id="pubSearch" placeholder="Search by title, author or journal…" aria-label="Search publications">
-        <div class="filters" role="group" aria-label="Filter publications">
-          <button class="filter is-on" data-f="all">All</button>
-          <button class="filter" data-f="first">First author</button>
-          <button class="filter" data-f="co">Co-authored</button>
-          <button class="filter" data-f="review">Reviews</button>
-        </div>
-      </div>
-      <p class="plist__count" id="pubCount"></p>
-      {% assign prev = "" %}
-      {% for pub in site.data.publications %}
-        {% capture y %}{{ pub.year }}{% endcapture %}
-        {% if y != prev %}{% unless forloop.first %}</div>{% endunless %}<div class="ygroup" data-year="{{ y }}"><h3 class="ygroup__h"><span class="dot"></span>{{ y }} <span class="ygroup__n"></span></h3>{% assign prev = y %}{% endif %}
-        <div class="pub" data-first="{{ pub.first_author }}" data-type="{{ pub.type }}">
-          <a class="pub__t" href="{% if pub.link != '' %}{{ pub.link }}{% else %}https://scholar.google.com/scholar?q={{ pub.title | url_encode }}{% endif %}" target="_blank" rel="noopener">{{ pub.title }}</a>
-          <p class="pub__a">{{ pub.authors | replace: "D. Mani", "<b class='me'>D. Mani</b>" }}</p>
-          <p class="pub__j"><i>{{ pub.journal }}</i>{% if pub.details %}, {{ pub.details }}{% endif %} ({{ pub.year }})
-            {% if pub.first_author %}<span class="tag">First author</span>{% endif %}{% if pub.type == "review" %}<span class="tag tag--rev">Review</span>{% endif %}{% if pub.cites > 0 %}<span class="tag tag--cite">Cited by {{ pub.cites }}</span>{% endif %}</p>
-        </div>
-        {% if forloop.last %}</div>{% endif %}
-      {% endfor %}
-      <button class="btn btn--dark" id="pubMore">Show all publications</button>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== EXPERIENCE ===================== -->
-<section class="section section--tint" id="experience">
-  <div class="wrap two">
-    <div>
-      <p class="eyebrow">Experience &amp; Education</p>
-      <h2 class="h2">The <em>path</em> so far</h2>
-      <ol class="timeline">
-        {% for e in site.data.experience %}
-        <li class="reveal"><span class="timeline__when">{{ e.period }}</span><h3>{{ e.role }}</h3><p class="timeline__where">{{ e.place }}</p>{% if e.note != "" %}<p class="timeline__note">{{ e.note }}</p>{% endif %}</li>
-        {% endfor %}
-      </ol>
-    </div>
-    <div>
-      <p class="eyebrow">Mentoring</p>
-      {% assign m = site.data.service.mentoring %}
-      <div class="mentor reveal">
-        <div class="mentor__big"><span class="mentor__num">{{ m.total }}</span><span class="mentor__lbl">{{ m.label }}</span></div>
-        <div class="mentor__groups">{% for g in m.groups %}<div class="mentor__g"><span class="mentor__gl">{{ g.label }}</span><span class="mentor__gn">{{ g.value }}</span><span class="mentor__gnote">{{ g.note }}</span></div>{% endfor %}</div>
-      </div>
-      <p class="muted">{{ m.note }}</p>
-
-      <p class="eyebrow" style="margin-top:2.2rem">Talks &amp; Presentations</p>
-      <ul class="talks">
-        {% for t in site.data.service.talks %}<li><span class="yr">{{ t.year }}</span><div><span class="talks__t">{{ t.title }}</span>{% if t.award != "" %} <span class="tag tag--award">{{ t.award }}</span>{% endif %}<span class="talks__v">{{ t.venue }}</span></div></li>{% endfor %}
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== SERVICE ===================== -->
-<section class="section" id="service">
-  <div class="wrap two">
-    <div>
-      <p class="eyebrow">Editorial &amp; Peer Review</p>
-      <h2 class="h2">Service to the <em>field</em></h2>
-      <ul class="srv">{% for s in site.data.service.editorial %}<li class="reveal"><span class="yr">{{ s.year }}</span><span>{{ s.text }}{% if s.tag != "" %} <span class="tag">{{ s.tag }}</span>{% endif %}</span></li>{% endfor %}</ul>
-    </div>
-    <div>
-      <p class="eyebrow">Honours</p>
-      <h2 class="h2">Awards &amp; <em>recognition</em></h2>
-      <ul class="srv">{% for s in site.data.service.honours %}<li class="reveal"><span class="yr">{{ s.year }}</span><span>{{ s.text }}</span></li>{% endfor %}</ul>
-    </div>
-  </div>
-</section>
-</main>
-
-<!-- ===================== CONTACT ===================== -->
-<section class="contact" id="contact">
-  <div class="wrap contact__inner">
-    <div>
-      <p class="kicker">Contact</p>
-      <h2 class="contact__h">Let's talk about <em>heat, waves</em> and materials.</h2>
-      <p class="contact__p">{{ p.callout }}</p>
-    </div>
-    <div class="contact__btns">
-      <a class="btn btn--grad" href="mailto:{{ p.email }}">✉ {{ p.email }}</a>
-      {% for l in p.links %}<a class="btn btn--ghost" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a>{% endfor %}
-      <p class="contact__loc">📍 {{ p.location }}</p>
-    </div>
-  </div>
-  <footer class="wrap foot">
-    <span>© {{ site.time | date: "%Y" }} {{ p.name }}</span>
-    <span>Last updated {{ site.time | date: "%d %b %Y" }}</span>
-    <a href="#home">↑ Top</a>
-  </footer>
-</section>
-
-<script src="{{ '/assets/site.js' | relative_url }}" defer></script>
-</body>
-</html>

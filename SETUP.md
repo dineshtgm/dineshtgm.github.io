@@ -12,7 +12,10 @@ To edit anything: open the file on github.com, click the ✏️ pencil, change t
 | Publications (add new papers at the top)            | `_data/publications.yml`  |
 | Experience & education                              | `_data/experience.yml`    |
 | Editorial, awards, mentoring, talks                 | `_data/service.yml`       |
+| Top menu                                            | `_data/navigation.yml`    |
+| Page titles / intro text under the title            | the top lines of `research.html`, `publications.html`, etc. |
 | Colours                                             | top of `assets/site.css`  |
+| Animation speed                                     | `CYCLE` in `assets/site.js` |
 
 ## Adding your photo
 1. Open the `images` folder → **Add file → Upload files** → upload e.g. `profile.jpg` (square, at least 400×400).

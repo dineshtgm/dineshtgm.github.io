@@ -1,0 +1,31 @@
+---
+layout: "default"
+title: "Research"
+slug: "research"
+permalink: "/research/"
+kicker: "Research"
+heading: "One idea, six directions: structure decides function"
+lead: "I control where fillers sit inside a polymer, aligned, layered or networked, to decide how heat and electromagnetic waves move through it."
+---
+{%- assign p = site.data.profile -%}
+<!-- ===================== RESEARCH ===================== -->
+<section class="section section--tint" id="research">
+  <div class="wrap">
+    <div class="rgrid">
+      {% for r in site.data.research %}
+      <article class="rcard reveal">
+        <div class="rcard__art rcard__art--{{ r.art }}">
+          {% if r.image != "" %}<img src="{{ '/images/' | append: r.image | relative_url }}" alt="{{ r.title }}">
+          {% else %}<img src="{{ '/assets/art/' | append: r.art | append: '.svg' | relative_url }}" alt="Schematic: {{ r.title }}" loading="lazy">{% endif %}
+        </div>
+        <div class="rcard__body">
+          <h3>{{ r.title }}</h3>
+          <p>{{ r.text }}</p>
+          <p class="rcard__papers">{{ r.papers }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+

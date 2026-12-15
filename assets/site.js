@@ -40,10 +40,12 @@
   });
 
   /* ---- publication search & filters ---- */
+  var q = document.getElementById("pubSearch");
+  if (q) (function(){
   var pubs = Array.prototype.slice.call(document.querySelectorAll(".pub"));
   var groups = Array.prototype.slice.call(document.querySelectorAll(".ygroup"));
-  var q = document.getElementById("pubSearch"), countEl = document.getElementById("pubCount"), mode = "all";
-  var more = document.getElementById("pubMore"), CAP = 10, expanded = false;
+  var countEl = document.getElementById("pubCount"), mode = "all";
+  var more = document.getElementById("pubMore"), CAP = 10, expanded = !more;
   pubs.forEach(function(p){ p._txt = p.textContent.toLowerCase(); });
   function apply(){
     var s = (q.value || "").trim().toLowerCase(), shown = 0;
@@ -55,8 +57,7 @@
     });
     var capping = !expanded && !s && mode === "all", k = 0;
     pubs.forEach(function(p){ var cap = false; if (!p.classList.contains("is-hidden")) { k++; cap = capping && k > CAP; } p.classList.toggle("is-capped", cap); });
-    more.hidden = !capping || shown <= CAP;
-    more.textContent = "Show all " + shown + " publications";
+    if (more){ more.hidden = !capping || shown <= CAP; more.textContent = "Show all " + shown + " publications"; }
     groups.forEach(function(g){
       var n = g.querySelectorAll(".pub:not(.is-hidden)").length, vis = g.querySelectorAll(".pub:not(.is-hidden):not(.is-capped)").length;
       g.classList.toggle("is-hidden", vis === 0);
@@ -64,7 +65,7 @@
     });
     countEl.textContent = "Showing " + (capping && shown > CAP ? CAP : shown) + " of " + pubs.length + " publications";
   }
-  more.addEventListener("click", function(){ expanded = true; apply(); });
+  if (more) more.addEventListener("click", function(){ expanded = true; apply(); });
   q.addEventListener("input", apply);
   document.querySelectorAll(".filter").forEach(function(b){
     b.addEventListener("click", function(){
@@ -73,32 +74,33 @@
     });
   });
   apply();
+  })();
 
   /* ---- hero background: filler alignment + heat flow + EM wave absorption ----
      Flakes start randomly oriented and rotate into in-plane alignment (like
      stretching / casting), heat pulses travel along the aligned flakes
      (orange = hot, teal = cool), and EM waves enter from the left and fade
      out as they are absorbed. */
-  var cv = document.getElementById("net");
+  var cv = document.querySelector(".net");
   if (!cv) return;
   var ctx = cv.getContext("2d"), W, H, dpr = Math.min(window.devicePixelRatio || 1, 2);
-  var flakes = [], pulses = [], t0 = performance.now(), running = true, CYCLE = 14000;
+  var flakes = [], pulses = [], t0 = performance.now(), running = true, CYCLE = 20000;
   function rnd(a, b){ return a + Math.random() * (b - a); }
   function size(){
     var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-    var rows = Math.max(5, Math.round(H / 70)), n = Math.min(110, Math.round(W * H / 9000));
+    var rows = Math.max(3, Math.round(H / 80)), n = Math.min(55, Math.round(W * H / 18000));
     flakes = [];
     for (var i = 0; i < n; i++){
       var row = i % rows;
       flakes.push({
         x: rnd(0, W), y: (row + .5) * H / rows + rnd(-14, 14),
         len: rnd(16, 34), th: rnd(3, 5), a0: rnd(-Math.PI/2, Math.PI/2),
-        drift: rnd(.05, .18), wob: rnd(0, 6.28), hex: Math.random() < .35
+        drift: rnd(.03, .1), wob: rnd(0, 6.28), hex: Math.random() < .35
       });
     }
     pulses = [];
-    for (var k = 0; k < Math.round(rows * 3); k++) pulses.push({ row: k % rows, x: rnd(-W, W), v: rnd(.9, 1.8), rows: rows });
+    for (var k = 0; k < Math.round(rows * 1.2); k++) pulses.push({ row: k % rows, x: rnd(-W, W), v: rnd(.5, 1), rows: rows });
   }
   function ease(x){ return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; }
   // alignment order: 0 = random, 1 = fully aligned. Rises, holds, relaxes.
@@ -118,12 +120,12 @@
       ctx.beginPath();
       for (var x = 0; x <= W; x += 6){
         var att = Math.exp(-3.2 * x / W);                 // absorbed through the "material"
-        var y = w.y * H + Math.sin(x * w.k - ms * w.sp) * 26 * att;
+        var y = w.y * H + Math.sin(x * w.k - ms * w.sp) * 18 * att;
         x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
       }
       var g = ctx.createLinearGradient(0, 0, W, 0);
-      g.addColorStop(0, "rgba(" + w.c + ",.55)"); g.addColorStop(.6, "rgba(" + w.c + ",.12)"); g.addColorStop(1, "rgba(" + w.c + ",0)");
-      ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.stroke();
+      g.addColorStop(0, "rgba(" + w.c + ",.28)"); g.addColorStop(.6, "rgba(" + w.c + ",.06)"); g.addColorStop(1, "rgba(" + w.c + ",0)");
+      ctx.strokeStyle = g; ctx.lineWidth = 1.2; ctx.stroke();
     });
 
     // 2) filler flakes rotating into alignment
@@ -132,7 +134,7 @@
       if (!reduce){ f.x += f.drift; if (f.x - f.len > W) f.x = -f.len; }
       var ang = f.a0 * (1 - S) + Math.sin(ms * .0006 + f.wob) * .05 * (1 - S * .7);
       ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(ang);
-      ctx.fillStyle = "rgba(170,195,225," + (.18 + .22 * S) + ")";
+      ctx.fillStyle = "rgba(170,195,225," + (.08 + .1 * S) + ")";
       if (f.hex){
         var r = f.th * 2.2; ctx.beginPath();
         for (var h = 0; h < 6; h++){ var q = h * Math.PI / 3; ctx[h ? "lineTo" : "moveTo"](Math.cos(q) * r * 1.6, Math.sin(q) * r * .55); }
@@ -146,15 +148,15 @@
     // 3) heat pulses: only run fast once flakes are aligned (percolating path)
     for (var j = 0; j < pulses.length; j++){
       var p = pulses[j], rowY = (p.row + .5) * H / p.rows;
-      if (!reduce) p.x += p.v * (.25 + 2.2 * S);
-      if (p.x > W + 20){ p.x = rnd(-120, -20); p.v = rnd(.9, 1.8); }
+      if (!reduce) p.x += p.v * (.2 + 1.1 * S);
+      if (p.x > W + 20){ p.x = rnd(-160, -20); p.v = rnd(.5, 1); }
       var fx = Math.max(0, Math.min(1, p.x / W));
       var col = "rgba(" + Math.round(255 - 235 * fx) + "," + Math.round(138 + 62 * fx) + "," + Math.round(61 + 151 * fx) + ",";
       var y = rowY + Math.sin(p.x * .03 + j) * 6 * (1 - S);
-      var grd = ctx.createRadialGradient(p.x, y, 0, p.x, y, 14);
-      grd.addColorStop(0, col + (.35 + .5 * S) + ")"); grd.addColorStop(1, col + "0)");
-      ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(p.x, y, 14, 0, 6.283); ctx.fill();
-      ctx.fillStyle = col + "1)"; ctx.beginPath(); ctx.arc(p.x, y, 2, 0, 6.283); ctx.fill();
+      var grd = ctx.createRadialGradient(p.x, y, 0, p.x, y, 9);
+      grd.addColorStop(0, col + (.12 + .22 * S) + ")"); grd.addColorStop(1, col + "0)");
+      ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(p.x, y, 9, 0, 6.283); ctx.fill();
+      ctx.fillStyle = col + ".55)"; ctx.beginPath(); ctx.arc(p.x, y, 1.4, 0, 6.283); ctx.fill();
     }
     if (running && !reduce) requestAnimationFrame(draw);
   }

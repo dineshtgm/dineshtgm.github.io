@@ -1,0 +1,7 @@
+# Top menu. Order here = order on the site.
+- { title: "Home",         url: "/" }
+- { title: "Research",     url: "/research/" }
+- { title: "Publications", url: "/publications/" }
+- { title: "Experience",   url: "/experience/" }
+- { title: "Service",      url: "/service/" }
+- { title: "Contact",      url: "/contact/" }
