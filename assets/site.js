@@ -167,92 +167,49 @@
     });
   }
 
-  /* ---- hero background: filler alignment + heat flow + EM wave absorption ----
-     Flakes start randomly oriented and rotate into in-plane alignment (like
-     stretching / casting), heat pulses travel along the aligned flakes
-     (orange = hot, teal = cool), and EM waves enter from the left and fade
-     out as they are absorbed. */
+  /* ---- hero background: rotating 3D thermally conductive network ----
+     Nodes = filler particles, bonds = conductive pathways. The network turns
+     slowly in 3D; nodes pulse from indigo to electric blue like heat passing. */
   var cv = document.querySelector(".net");
   if (!cv) return;
   var ctx = cv.getContext("2d"), W, H, dpr = Math.min(window.devicePixelRatio || 1, 2);
-  var flakes = [], pulses = [], t0 = performance.now(), running = true, CYCLE = 20000;
+  var nodes = [], bonds = [], running = true, SPIN = 0.00015;       // radians per ms
   function rnd(a, b){ return a + Math.random() * (b - a); }
-  function size(){
+  function build(){
     var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-    var rows = Math.max(3, Math.round(H / 80)), n = Math.min(55, Math.round(W * H / 18000));
-    flakes = [];
-    for (var i = 0; i < n; i++){
-      var row = i % rows;
-      flakes.push({
-        x: rnd(0, W), y: (row + .5) * H / rows + rnd(-14, 14),
-        len: rnd(16, 34), th: rnd(3, 5), a0: rnd(-Math.PI/2, Math.PI/2),
-        drift: rnd(.03, .1), wob: rnd(0, 6.28), hex: Math.random() < .35
-      });
+    var n = Math.round(Math.min(90, Math.max(40, W * H / 9000)));
+    nodes = []; bonds = [];
+    for (var i = 0; i < n; i++) nodes.push([rnd(-1,1), rnd(-1,1), rnd(-1,1), rnd(0,6.28)]);
+    for (var a = 0; a < n; a++) for (var b = a + 1; b < n; b++){
+      var d = Math.hypot(nodes[a][0]-nodes[b][0], nodes[a][1]-nodes[b][1], nodes[a][2]-nodes[b][2]);
+      if (d < 0.5) bonds.push([a, b]);
     }
-    pulses = [];
-    for (var k = 0; k < Math.round(rows * 1.2); k++) pulses.push({ row: k % rows, x: rnd(-W, W), v: rnd(.5, 1), rows: rows });
   }
-  function ease(x){ return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; }
-  // alignment order: 0 = random, 1 = fully aligned. Rises, holds, relaxes.
-  function order(ms){
-    var p = (ms % CYCLE) / CYCLE;
-    if (p < .35) return ease(p / .35);
-    if (p < .8) return 1;
-    return 1 - ease((p - .8) / .2) * .85;
-  }
-  function draw(now){
-    var ms = now - t0, S = reduce ? 1 : order(ms);
+  function col(t, a){ return "rgba(" + Math.round(106 - 30*t) + "," + Math.round(92 + 102*t) + ",255," + a + ")"; }
+  function draw(t){
     ctx.clearRect(0, 0, W, H);
-
-    // 1) EM waves: enter left, attenuate to the right (absorption)
-    var waves = [ {y:.22, c:"76,194,255", k:.018, sp:.0016}, {y:.55, c:"106,92,255", k:.014, sp:.0012}, {y:.84, c:"76,194,255", k:.022, sp:.0019} ];
-    waves.forEach(function(w){
-      ctx.beginPath();
-      for (var x = 0; x <= W; x += 6){
-        var att = Math.exp(-3.2 * x / W);                 // absorbed through the "material"
-        var y = w.y * H + Math.sin(x * w.k - ms * w.sp) * 18 * att;
-        x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
-      }
-      var g = ctx.createLinearGradient(0, 0, W, 0);
-      g.addColorStop(0, "rgba(" + w.c + ",.28)"); g.addColorStop(.6, "rgba(" + w.c + ",.06)"); g.addColorStop(1, "rgba(" + w.c + ",0)");
-      ctx.strokeStyle = g; ctx.lineWidth = 1.2; ctx.stroke();
+    var ang = t * SPIN, ca = Math.cos(ang), sa = Math.sin(ang);
+    var cx = W > 900 ? W * 0.68 : W * 0.5, sx = Math.min(W * 0.34, 520), sy = H * 0.5;
+    var P = nodes.map(function(n){
+      var x = n[0]*ca - n[2]*sa, z = n[0]*sa + n[2]*ca, f = 1.6 / (2.6 + z);
+      return [cx + x * sx * f, H * 0.5 + n[1] * sy * f, z, n[3]];
     });
-
-    // 2) filler flakes rotating into alignment
-    for (var i = 0; i < flakes.length; i++){
-      var f = flakes[i];
-      if (!reduce){ f.x += f.drift; if (f.x - f.len > W) f.x = -f.len; }
-      var ang = f.a0 * (1 - S) + Math.sin(ms * .0006 + f.wob) * .05 * (1 - S * .7);
-      ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(ang);
-      ctx.fillStyle = "rgba(170,195,225," + (.08 + .1 * S) + ")";
-      if (f.hex){
-        var r = f.th * 2.2; ctx.beginPath();
-        for (var h = 0; h < 6; h++){ var q = h * Math.PI / 3; ctx[h ? "lineTo" : "moveTo"](Math.cos(q) * r * 1.6, Math.sin(q) * r * .55); }
-        ctx.closePath(); ctx.fill();
-      } else {
-        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-f.len/2, -f.th/2, f.len, f.th, f.th/2) : ctx.rect(-f.len/2, -f.th/2, f.len, f.th); ctx.fill();
-      }
-      ctx.restore();
+    ctx.lineWidth = 1;
+    for (var k = 0; k < bonds.length; k++){
+      var p = P[bonds[k][0]], q = P[bonds[k][1]], depth = 1 - (p[2] + q[2] + 2) / 4;
+      ctx.strokeStyle = "rgba(76,194,255," + (0.05 + 0.09 * depth) + ")";
+      ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
     }
-
-    // 3) heat pulses: only run fast once flakes are aligned (percolating path)
-    for (var j = 0; j < pulses.length; j++){
-      var p = pulses[j], rowY = (p.row + .5) * H / p.rows;
-      if (!reduce) p.x += p.v * (.2 + 1.1 * S);
-      if (p.x > W + 20){ p.x = rnd(-160, -20); p.v = rnd(.5, 1); }
-      var fx = Math.max(0, Math.min(1, p.x / W));
-      var col = "rgba(" + Math.round(106 - 30 * fx) + "," + Math.round(92 + 102 * fx) + ",255,";   // indigo (hot) -> electric blue (cool)
-      var y = rowY + Math.sin(p.x * .03 + j) * 6 * (1 - S);
-      var grd = ctx.createRadialGradient(p.x, y, 0, p.x, y, 9);
-      grd.addColorStop(0, col + (.12 + .22 * S) + ")"); grd.addColorStop(1, col + "0)");
-      ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(p.x, y, 9, 0, 6.283); ctx.fill();
-      ctx.fillStyle = col + ".55)"; ctx.beginPath(); ctx.arc(p.x, y, 1.4, 0, 6.283); ctx.fill();
+    for (var i = 0; i < P.length; i++){
+      var pt = P[i], pulse = 0.5 + 0.5 * Math.sin(t * 0.0015 + pt[3]), near = 1 - (pt[2] + 1) / 2;
+      ctx.fillStyle = col(pulse, 0.25 + 0.3 * near);
+      ctx.beginPath(); ctx.arc(pt[0], pt[1], 1.6 + 1.2 * near, 0, 6.283); ctx.fill();
     }
     if (running && !reduce) requestAnimationFrame(draw);
   }
-  size(); requestAnimationFrame(draw);
-  window.addEventListener("resize", function(){ size(); if (reduce) requestAnimationFrame(draw); });
+  build(); requestAnimationFrame(draw);
+  window.addEventListener("resize", function(){ build(); if (reduce) requestAnimationFrame(draw); });
   if ("IntersectionObserver" in window && !reduce){
     new IntersectionObserver(function(es){
       var v = es[0].isIntersecting;

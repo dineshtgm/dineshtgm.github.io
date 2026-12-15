@@ -16,7 +16,7 @@ To edit anything: open the file on github.com, click the ✏️ pencil, change t
 | Top menu                                            | `_data/navigation.yml`    |
 | Page titles / intro text under the title            | the top lines of `research.html`, `publications.html`, etc. |
 | Colours                                             | top of `assets/site.css`  |
-| Animation speed                                     | `CYCLE` in `assets/site.js` |
+| Animation speed                                     | `SPIN` in `assets/site.js` |
 
 ## Adding your photo
 1. Open the `images` folder → **Add file → Upload files** → upload e.g. `profile.jpg` (square, at least 400×400).
