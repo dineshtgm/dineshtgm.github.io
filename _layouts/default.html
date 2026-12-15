@@ -19,7 +19,7 @@
 <div class="progress" id="progress"></div>
 <header class="nav" id="nav">
   <div class="wrap nav__inner">
-    <a href="{{ '/' | relative_url }}" class="brand"><span class="brand__mark">{{ p.initials }}</span><span class="brand__name">{{ p.name }}</span></a>
+    <a href="{{ '/' | relative_url }}" class="brand">{% if p.photo != "" %}<img class="brand__mark brand__mark--photo" src="{{ '/images/profile-sm.jpg' | relative_url }}" alt="">{% else %}<span class="brand__mark">{{ p.initials }}</span>{% endif %}<span class="brand__name">{{ p.name }}</span></a>
     <button class="nav__toggle" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
     <nav class="nav__links" id="navLinks">
       {% for item in site.data.navigation %}<a href="{{ item.url | relative_url }}"{% if page.url == item.url %} class="is-active" aria-current="page"{% endif %}>{{ item.title }}</a>
@@ -44,7 +44,7 @@
 <footer class="sitefoot">
   <div class="wrap sitefoot__inner">
     <div>
-      <a href="{{ '/' | relative_url }}" class="brand"><span class="brand__mark">{{ p.initials }}</span><span class="brand__name">{{ p.name }}</span></a>
+      <a href="{{ '/' | relative_url }}" class="brand">{% if p.photo != "" %}<img class="brand__mark brand__mark--photo" src="{{ '/images/profile-sm.jpg' | relative_url }}" alt="">{% else %}<span class="brand__mark">{{ p.initials }}</span>{% endif %}<span class="brand__name">{{ p.name }}</span></a>
       <p class="sitefoot__tag">Polymer composites for thermal management &amp; EMI shielding</p>
     </div>
     <div class="sitefoot__links">
