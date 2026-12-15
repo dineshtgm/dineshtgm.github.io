@@ -79,12 +79,19 @@
   /* ---- figure lightbox ---- */
   var lb = document.getElementById("lightbox");
   if (lb){
-    var lbImg = lb.querySelector("img"), lbCap = lb.querySelector(".lightbox__cap");
+    var lbImg = lb.querySelector("img"), lbCap = lb.querySelector(".lightbox__cap"), lbLinks = lb.querySelector(".lightbox__links");
     document.querySelectorAll(".hl__btn").forEach(function(b){
-      b.addEventListener("click", function(){ lbImg.src = b.dataset.full; lbImg.alt = b.dataset.cap; lbCap.textContent = b.dataset.cap; lb.hidden = false; });
+      b.addEventListener("click", function(){ lbImg.src = b.dataset.full; lbImg.alt = b.dataset.cap; lbCap.textContent = b.dataset.cap;
+        lbLinks.innerHTML = "";
+        (b.dataset.papers || "").split(";;").filter(Boolean).forEach(function(x){
+          var p = x.split("|"), a = document.createElement("a");
+          a.href = p[1]; a.target = "_blank"; a.rel = "noopener"; a.className = "btn btn--grad"; a.textContent = "Read the paper: " + p[0] + " ↗";
+          lbLinks.appendChild(a);
+        });
+        lb.hidden = false; });
     });
     function closeLb(){ lb.hidden = true; lbImg.src = ""; }
-    lb.addEventListener("click", function(e){ if (e.target !== lbImg) closeLb(); });
+    lb.addEventListener("click", function(e){ if (e.target !== lbImg && !e.target.closest(".lightbox__links a")) closeLb(); });
     document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !lb.hidden) closeLb(); });
   }
 

@@ -1,16 +1,28 @@
-# Scrolling figure strip on the Publications page (from Manis_Research_Map.pptx, slides 5-11).
-# Add a figure: upload it to images/highlights/ and add a line here.
-- image: slide-05.jpg
-  caption: 'Why it matters: heat and electromagnetic interference cause electronic devices to fail'
+# Scrolling figure strip on the Publications page (from Manis_Research_Map.pptx).
+# To add a figure: upload it to images/highlights/ and copy one block below.
+#   papers: the paper(s) the figure comes from; shown as buttons when the figure is opened.
 - image: slide-06.jpg
-  caption: 3D interconnected graphene-coated PU foam epoxy composite (Compos. Part A, 2021)
+  caption: "3D interconnected graphene-coated PU foam epoxy composite"
+  papers:
+    - { label: "Composites Part A (2021)", url: "https://doi.org/10.1016/j.compositesa.2021.106585" }
 - image: slide-07.jpg
-  caption: Janus PU film with aligned graphene fluoride and liquid metal (Compos. Part A, 2024)
+  caption: "Janus PU film with aligned graphene fluoride and liquid metal"
+  papers:
+    - { label: "Composites Part A (2024)", url: "https://doi.org/10.1016/j.compositesa.2024.108179" }
 - image: slide-08.jpg
-  caption: PU films with self-assembled graphene fluoride (Compos. Commun., 2024)
+  caption: "PU films with self-assembled graphene fluoride"
+  papers:
+    - { label: "Composites Communications (2024)", url: "https://doi.org/10.1016/j.coco.2024.101853" }
 - image: slide-09.jpg
-  caption: MXene/GF/CNF gradient film for thermal management and EMI shielding (Mater. Today Commun., 2025)
+  caption: "MXene/GF/CNF gradient film for thermal management and EMI shielding"
+  papers:
+    - { label: "Materials Today Communications (2025)", url: "https://doi.org/10.1016/j.mtcomm.2025.112043" }
 - image: slide-10.jpg
-  caption: Nacre-inspired GF/3D aramid nanofiber composite (Chem. Eng. J., 2022)
+  caption: "Nacre-inspired GF / 3D aramid nanofiber composite papers"
+  papers:
+    - { label: "Chemical Engineering Journal (2022)", url: "https://doi.org/10.1016/j.cej.2021.132182" }
 - image: slide-11.jpg
-  caption: Stretching-induced filler alignment in PU composites (Carbon 2022; Compos. Commun. 2023)
+  caption: "Stretching-induced filler alignment in PU composites"
+  papers:
+    - { label: "Carbon (2022)", url: "https://doi.org/10.1016/j.carbon.2022.09.047" }
+    - { label: "Composites Communications (2023)", url: "https://doi.org/10.1016/j.coco.2023.101735" }

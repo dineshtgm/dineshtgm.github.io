@@ -294,3 +294,6 @@ a.cline:hover{background:var(--paper)}
 .lightbox__x{position:absolute;top:18px;right:22px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:1.6rem;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.hl__track{animation:none}.hl{overflow-x:auto}}
 @media (max-width:760px){.hl__item img{height:180px}}
+.lightbox__links{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:1rem}
+.hl__item figcaption a{color:#c46a24;font-weight:600;text-decoration:none;white-space:nowrap}
+.hl__item figcaption a:hover{text-decoration:underline}
