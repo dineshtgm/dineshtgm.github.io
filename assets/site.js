@@ -129,11 +129,17 @@
     var track = hl.querySelector(".hl__track");
     var items = Array.prototype.slice.call(hl.querySelectorAll(".hl__item"));
     var half = function(){ return track.scrollWidth / 2; };
-    var paused = false, resumeAt = 0, last = 0, SPEED = 0.035; // px per ms
+    var paused = false, resumeAt = 0, last = 0, pos = 1, SPEED = 0.035; // px per ms
     function wrap(){ var h = half(); if (hl.scrollLeft >= h) hl.scrollLeft -= h; else if (hl.scrollLeft < 1) hl.scrollLeft += h; }
     function tick(t){
       var dt = last ? Math.min(t - last, 50) : 0; last = t;
-      if (!reduce && !paused && t > resumeAt){ hl.scrollLeft += SPEED * dt; if (hl.scrollLeft >= half()) hl.scrollLeft -= half(); }
+      if (!reduce && !paused && t > resumeAt){
+        // keep our own fractional position: scrollLeft rounds to whole pixels on many screens,
+        // so adding <1 px per frame directly would never move the strip
+        if (Math.abs(hl.scrollLeft - pos) > 2) pos = hl.scrollLeft;   // user scrolled or clicked an arrow
+        pos += SPEED * dt; if (pos >= half()) pos -= half();
+        hl.scrollLeft = pos;
+      }
       requestAnimationFrame(tick);
     }
     hl.scrollLeft = 1; requestAnimationFrame(tick);
