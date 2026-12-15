@@ -30,10 +30,11 @@ tags:
 stats:
   - { value: 30,   label: "Publications", suffix: "+" }
   - { value: 1083, label: "Citations", suffix: "+" }
+  - { value: 270,  label: "Cumulative IF", suffix: "+" }
   - { value: 19,   label: "h-index" }
   - { value: 21,   label: "i10-index" }
   - { value: 60,   label: "Peer reviews", suffix: "+" }
-stats_note: "Citations, h-index and i10-index from Google Scholar, 15 Dec 2026."
+stats_note: "Citations, h-index and i10-index from Google Scholar, 15 Dec 2026. Cumulative IF: sum of JCR 2025 impact factors of all indexed papers."
 
 bio:
   - "I design polymer composites for two problems that limit how small, fast and dense electronics can get: <b>getting heat out</b> and <b>keeping electromagnetic interference under control</b>."
