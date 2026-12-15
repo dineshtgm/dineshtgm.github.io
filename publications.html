@@ -32,6 +32,24 @@ lead: "Peer-reviewed articles and reviews on thermally conductive and EMI-shield
       {% endif %}{% endfor %}
     </div>
 
+    <!-- scrolling figure strip -->
+    <div class="hl" aria-label="Research figures">
+      <div class="hl__track">
+        {% for round in (1..2) %}{% for h in site.data.highlights %}
+        <figure class="hl__item"{% if round == 2 %} aria-hidden="true"{% endif %}>
+          <button class="hl__btn" type="button" data-full="{{ '/images/highlights/' | append: h.image | relative_url }}" data-cap="{{ h.caption | escape }}"{% if round == 2 %} tabindex="-1"{% endif %}>
+            <img src="{{ '/images/highlights/' | append: h.image | relative_url }}" alt="{{ h.caption | escape }}" loading="lazy">
+          </button>
+          <figcaption>{{ h.caption }}</figcaption>
+        </figure>
+        {% endfor %}{% endfor %}
+      </div>
+    </div>
+    <div class="lightbox" id="lightbox" hidden>
+      <button class="lightbox__x" type="button" aria-label="Close">×</button>
+      <img alt=""><p class="lightbox__cap"></p>
+    </div>
+
     <!-- full list -->
     <div class="plist">
       <p class="eyebrow">All publications</p>

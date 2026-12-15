@@ -1,0 +1,16 @@
+# Scrolling figure strip on the Publications page (from Manis_Research_Map.pptx, slides 5-11).
+# Add a figure: upload it to images/highlights/ and add a line here.
+- image: slide-05.jpg
+  caption: 'Why it matters: heat and electromagnetic interference cause electronic devices to fail'
+- image: slide-06.jpg
+  caption: 3D interconnected graphene-coated PU foam epoxy composite (Compos. Part A, 2021)
+- image: slide-07.jpg
+  caption: Janus PU film with aligned graphene fluoride and liquid metal (Compos. Part A, 2024)
+- image: slide-08.jpg
+  caption: PU films with self-assembled graphene fluoride (Compos. Commun., 2024)
+- image: slide-09.jpg
+  caption: MXene/GF/CNF gradient film for thermal management and EMI shielding (Mater. Today Commun., 2025)
+- image: slide-10.jpg
+  caption: Nacre-inspired GF/3D aramid nanofiber composite (Chem. Eng. J., 2022)
+- image: slide-11.jpg
+  caption: Stretching-induced filler alignment in PU composites (Carbon 2022; Compos. Commun. 2023)

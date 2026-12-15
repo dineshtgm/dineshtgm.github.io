@@ -76,6 +76,18 @@
   apply();
   })();
 
+  /* ---- figure lightbox ---- */
+  var lb = document.getElementById("lightbox");
+  if (lb){
+    var lbImg = lb.querySelector("img"), lbCap = lb.querySelector(".lightbox__cap");
+    document.querySelectorAll(".hl__btn").forEach(function(b){
+      b.addEventListener("click", function(){ lbImg.src = b.dataset.full; lbImg.alt = b.dataset.cap; lbCap.textContent = b.dataset.cap; lb.hidden = false; });
+    });
+    function closeLb(){ lb.hidden = true; lbImg.src = ""; }
+    lb.addEventListener("click", function(e){ if (e.target !== lbImg) closeLb(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !lb.hidden) closeLb(); });
+  }
+
   /* ---- hero background: filler alignment + heat flow + EM wave absorption ----
      Flakes start randomly oriented and rotate into in-plane alignment (like
      stretching / casting), heat pulses travel along the aligned flakes
