@@ -433,21 +433,15 @@ a.cline:hover .cline__ic--brand{background:#fff;border-color:#b9c9e2}
 @media (prefers-reduced-motion:reduce){.qa__dot::after,.qa__panel,.qa__msg{animation:none}}
 
 /* ---------- hanging cat ---------- */
+.qa__swing{display:block;width:100%;height:100%}
 .qa__catbtn{width:84px;height:84px;padding:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
 .qa__catbtn:hover{transform:none}
 .qa__catbtn:hover .cat{transform:translateY(-3px) rotate(-3deg)}
-.qa__swing{position:relative;display:block;width:100%;height:100%;transform-origin:50% -100vh}
-.qa__rope{position:absolute;left:50%;bottom:calc(100% - 22px);width:2.5px;margin-left:-1.25px;height:100vh;background:repeating-linear-gradient(180deg,#b88655 0 6px,#8c5e34 6px 9px);border-radius:2px;transform-origin:50% 0;transition:transform .7s ease-in,opacity .7s}
-.qa:not(.is-hanging) .qa__rope{transform:scaleY(0);opacity:0}
 .cat{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 10px rgba(6,26,58,.25));transition:transform .25s}
 .cat__eyes{transform-origin:50% 46%;animation:catBlink 4.5s infinite}
 @keyframes catBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 .cat__tail{transform-origin:70px 86px;animation:catTail 2.4s ease-in-out infinite}
 @keyframes catTail{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
-.qa.is-dropping .qa__catbtn{animation:catDrop 1.8s cubic-bezier(.3,.7,.4,1) both}
-@keyframes catDrop{0%{transform:translateY(-105vh)}70%{transform:translateY(14px)}85%{transform:translateY(-6px)}100%{transform:translateY(0)}}
-.qa.is-dropping .qa__swing{animation:catSwing 2.6s 1.4s ease-in-out both}
-@keyframes catSwing{0%{transform:rotate(0)}20%{transform:rotate(1.6deg)}45%{transform:rotate(-1.1deg)}70%{transform:rotate(.6deg)}100%{transform:rotate(0)}}
 .qa__dot{display:none}
 .qa__bubble{position:absolute;right:92px;bottom:30px;width:max-content;max-width:min(250px,calc(100vw - 130px));display:flex;gap:.6rem;align-items:center;padding:.75rem 1.9rem .75rem .85rem;background:#fff;border-radius:16px 16px 4px 16px;box-shadow:0 14px 34px rgba(6,26,58,.22);cursor:pointer;animation:bubbleIn .45s cubic-bezier(.2,1.4,.4,1) both}
 .qa__bubble[hidden]{display:none}
@@ -460,4 +454,7 @@ a.cline:hover .cline__ic--brand{background:#fff;border-color:#b9c9e2}
 .qa.is-open .qa__bubble{display:none}
 .qa__panel{bottom:96px}
 @media (max-width:600px){.qa__catbtn{width:70px;height:70px}.qa__bubble{right:76px;bottom:22px}.qa__panel{bottom:82px}}
-@media (prefers-reduced-motion:reduce){.qa.is-dropping .qa__catbtn,.qa.is-dropping .qa__swing,.cat__eyes,.cat__tail,.qa__env{animation:none}.qa__rope{display:none}}
+@media (prefers-reduced-motion:reduce){.qa.is-peeking .qa__catbtn,.cat__eyes,.cat__tail,.qa__env{animation:none}}
+/* peek-a-boo entrance */
+.qa.is-peeking .qa__catbtn{animation:catPeek 3s ease-in-out both}
+@keyframes catPeek{0%{transform:translateY(130px)}18%{transform:translateY(52px)}30%{transform:translateY(52px) rotate(-10deg)}42%{transform:translateY(52px) rotate(10deg)}54%{transform:translateY(52px) rotate(0)}62%{transform:translateY(130px)}72%{transform:translateY(-40px)}84%{transform:translateY(6px)}92%{transform:translateY(-6px)}100%{transform:translateY(0)}}
