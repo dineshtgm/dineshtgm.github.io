@@ -68,8 +68,7 @@ lead: "Peer-reviewed articles and reviews on thermally conductive and EMI-shield
       {% assign years = site.data.publications | map: "year" | uniq %}
       <nav class="years" aria-label="Jump to year">
         <span class="years__lab">Jump to year</span>
-        {% for yr in years %}{% assign cnt = 0 %}{% for pp in site.data.publications %}{% if pp.year == yr %}{% assign cnt = cnt | plus: 1 %}{% endif %}{% endfor %}
-        <a class="years__btn" href="#year-{{ yr }}" data-year="{{ yr }}">{{ yr }}<span>{{ cnt }}</span></a>{% endfor %}
+        {% for yr in years %}<a class="years__btn" href="#year-{{ yr }}" data-year="{{ yr }}">{{ yr }}</a>{% endfor %}
       </nav>
       <div class="plist__bar">
         <input type="search" id="pubSearch" placeholder="Search by title, author or journal…" aria-label="Search publications">
