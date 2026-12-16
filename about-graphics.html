@@ -1,0 +1,211 @@
+---
+layout: "default"
+title: "About graphics"
+slug: "about-graphics"
+permalink: "/about-graphics/"
+kicker: "Preview"
+heading: "About section — 5 animated graphic styles"
+lead: "Temporary comparison page. Pick a number; this page will be deleted afterwards."
+sitemap: false
+---
+{%- assign p = site.data.profile -%}
+<style>
+.gsec{padding:56px 0;border-bottom:1px dashed var(--line)}
+.glab{font:800 .8rem var(--f-head);letter-spacing:.12em;color:#1d5fd6;text-transform:uppercase;margin:0}
+.gname{font:700 1.2rem var(--f-head);margin:.2rem 0 .3rem}
+.gdesc{color:var(--ink-2);max-width:80ch;margin:0 0 1.6rem}
+.gcol{max-width:1100px}
+.gstep{display:grid;grid-template-columns:64px 1fr 260px;gap:1.4rem;align-items:center;padding:1.3rem 0;border-top:1px solid var(--line)}
+.gstep:first-child{border-top:0}
+.gstep p{margin:0;color:#33435e;line-height:1.75}
+.gfx{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 6px 18px rgba(11,26,51,.06)}
+.gfx svg,.gfx canvas{display:block;width:100%;height:auto}
+@media (max-width:860px){.gstep{grid-template-columns:46px 1fr}.gfx{grid-column:2;max-width:320px}}
+</style>
+<div class="wrap"><section class="gsec"><p class="glab">Version 1</p><p class="gname">Chip thermal map</p><p class="gdesc">A processor heats up red with a rising thermometer and EMI noise; then aligned filler columns carry heat to the sink while EM waves fade inside; finally a timeline lights up.</p><div class="gcol"><div class="gstep"><div class="astep__n">01</div><div><h4 class="astep__h">Problem</h4><p>{{ p.bio[0] }}</p></div><div class="gfx"><svg viewBox="0 0 240 160"><defs>
+<linearGradient id="a1g" x1="0" x2="1"><stop offset="0" stop-color="#4cc2ff"/><stop offset=".55" stop-color="#2f7bff"/><stop offset="1" stop-color="#6a5cff"/></linearGradient>
+<radialGradient id="a1hot"><stop offset="0" stop-color="#ff4d4d" stop-opacity=".85"/><stop offset=".6" stop-color="#ff9f43" stop-opacity=".35"/><stop offset="1" stop-color="#ff9f43" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="10" y="20" width="220" height="130" rx="12" fill="#0b2346"/>
+<g stroke="#2c4f7f" stroke-width="2"><path d="M78 52v-10M78 118v10"/><path d="M90 52v-10M90 118v10"/><path d="M102 52v-10M102 118v10"/><path d="M114 52v-10M114 118v10"/><path d="M126 52v-10M126 118v10"/><path d="M138 52v-10M138 118v10"/><path d="M62 64h-10M146 64h10"/><path d="M62 76h-10M146 76h10"/><path d="M62 88h-10M146 88h10"/><path d="M62 100h-10M146 100h10"/></g>
+<circle cx="104" cy="85" r="10" fill="url(#a1hot)"><animate attributeName="r" values="10;62;62;10" keyTimes="0;.6;.85;1" dur="5s" repeatCount="indefinite"/></circle>
+<rect x="62" y="52" width="84" height="66" rx="8" stroke="#9cc8ff" stroke-width="1.5">
+  <animate attributeName="fill" values="#2f7bff;#ff9f43;#ff3b3b;#ff3b3b;#2f7bff" keyTimes="0;.4;.6;.85;1" dur="5s" repeatCount="indefinite"/></rect>
+<text x="104" y="90" text-anchor="middle" fill="#fff" font-size="12" font-family="Manrope,sans-serif" font-weight="700">CPU</text>
+<g fill="none" stroke="#ff9f43" stroke-width="2.4" stroke-linecap="round">
+<path d="M86 44q5-6 0-12t0-12" opacity="0"><animate attributeName="opacity" values="0;0;.9;0" keyTimes="0;.35;.6;1" dur="5s" begin="0.0s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 8;0 -14" dur="1.2s" repeatCount="indefinite"/></path><path d="M104 44q5-6 0-12t0-12" opacity="0"><animate attributeName="opacity" values="0;0;.9;0" keyTimes="0;.35;.6;1" dur="5s" begin="0.25s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 8;0 -14" dur="1.2s" repeatCount="indefinite"/></path><path d="M122 44q5-6 0-12t0-12" opacity="0"><animate attributeName="opacity" values="0;0;.9;0" keyTimes="0;.35;.6;1" dur="5s" begin="0.5s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 8;0 -14" dur="1.2s" repeatCount="indefinite"/></path></g>
+<rect x="190" y="34" width="14" height="96" rx="7" fill="#1b3a66" stroke="#5c86c0"/>
+<rect x="194" y="120" width="6" height="6" rx="3" fill="#ff3b3b"><animate attributeName="y" values="120;44;44;120" keyTimes="0;.6;.85;1" dur="5s" repeatCount="indefinite"/><animate attributeName="height" values="6;82;82;6" keyTimes="0;.6;.85;1" dur="5s" repeatCount="indefinite"/></rect>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;0;1;0;0" keyTimes="0;.55;.62;.69;.76;.85;1" dur="5s" repeatCount="indefinite"/>
+<path d="M30 40l12-21 12 21z" fill="#ffd34d"/><text x="42" y="37" text-anchor="middle" font-size="12" fill="#0b2346" font-family="Manrope,sans-serif" font-weight="700">!</text></g>
+<path d="M22 132q6-10 12 0t12 0 12 0 12 0" fill="none" stroke="#c76bff" stroke-width="2" stroke-dasharray="4 4"><animate attributeName="stroke-dashoffset" values="0;-16" dur=".6s" repeatCount="indefinite"/></path>
+<text x="22" y="148" font-size="9" fill="#c9a6ff" font-family="Manrope,sans-serif" font-weight="700">EMI</text>
+</svg></div></div><div class="gstep"><div class="astep__n">02</div><div><h4 class="astep__h">Method</h4><p>{{ p.bio[1] }}</p></div><div class="gfx"><svg viewBox="0 0 240 160"><defs>
+<linearGradient id="a1g" x1="0" x2="1"><stop offset="0" stop-color="#4cc2ff"/><stop offset=".55" stop-color="#2f7bff"/><stop offset="1" stop-color="#6a5cff"/></linearGradient>
+<radialGradient id="a1hot"><stop offset="0" stop-color="#ff4d4d" stop-opacity=".85"/><stop offset=".6" stop-color="#ff9f43" stop-opacity=".35"/><stop offset="1" stop-color="#ff9f43" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="10" y="8" width="220" height="146" rx="12" fill="#eef4fd"/>
+<rect x="74" y="18" width="92" height="30" rx="6" fill="#2f7bff"><animate attributeName="fill" values="#2f7bff;#4cc2ff;#2f7bff" dur="3s" repeatCount="indefinite"/></rect>
+<text x="120" y="38" text-anchor="middle" fill="#fff" font-size="11" font-family="Manrope,sans-serif" font-weight="700">CPU · cool</text>
+<rect x="40" y="54" width="160" height="58" rx="6" fill="#fff" stroke="#bcd0ee"/>
+<g stroke="url(#a1g)" stroke-width="4" stroke-linecap="round"><path d="M56 60v46"/><path d="M72 60v46"/><path d="M88 60v46"/><path d="M104 60v46"/><path d="M120 60v46"/><path d="M136 60v46"/><path d="M152 60v46"/><path d="M168 60v46"/><path d="M184 60v46"/></g>
+<g fill="#ff6b4a"><circle r="3.2"><animateMotion path="M56 46V120" dur="1.6s" begin="0.0s" repeatCount="indefinite"/><animate attributeName="fill" values="#ff4d4d;#ffb020;#4cc2ff" dur="1.6s" begin="0.0s" repeatCount="indefinite"/></circle><circle r="3.2"><animateMotion path="M72 46V120" dur="1.6s" begin="0.5s" repeatCount="indefinite"/><animate attributeName="fill" values="#ff4d4d;#ffb020;#4cc2ff" dur="1.6s" begin="0.5s" repeatCount="indefinite"/></circle><circle r="3.2"><animateMotion path="M88 46V120" dur="1.6s" begin="1.0s" repeatCount="indefinite"/><animate attributeName="fill" values="#ff4d4d;#ffb020;#4cc2ff" dur="1.6s" begin="1.0s" repeatCount="indefinite"/></circle><circle r="3.2"><animateMotion path="M104 46V120" dur="1.6s" begin="0.0s" repeatCount="indefinite"/><animate attributeName="fill" values="#ff4d4d;#ffb020;#4cc2ff" dur="1.6s" begin="0.0s" repeatCount="indefinite"/></circle><circle r="3.2"><animateMotion path="M120 46V120" dur="1.6s" begin="0.5s" repeatCount="indefinite"/><animate attributeName="fill" values="#ff4d4d;#ffb020;#4cc2ff" dur="1.6s" begin="0.5s" repeatCount="indefinite"/></circle><circle r="3.2"><animateMotion path="M136 46V120" dur="1.6s" begin="1.0s" repeatCount="indefinite"/><animate attributeName="fill" values="#ff4d4d;#ffb020;#4cc2ff" dur="1.6s" begin="1.0s" repeatCount="indefinite"/></circle><circle r="3.2"><animateMotion path="M152 46V120" dur="1.6s" begin="0.0s" repeatCount="indefinite"/><animate attributeName="fill" values="#ff4d4d;#ffb020;#4cc2ff" dur="1.6s" begin="0.0s" repeatCount="indefinite"/></circle><circle r="3.2"><animateMotion path="M168 46V120" dur="1.6s" begin="0.5s" repeatCount="indefinite"/><animate attributeName="fill" values="#ff4d4d;#ffb020;#4cc2ff" dur="1.6s" begin="0.5s" repeatCount="indefinite"/></circle><circle r="3.2"><animateMotion path="M184 46V120" dur="1.6s" begin="1.0s" repeatCount="indefinite"/><animate attributeName="fill" values="#ff4d4d;#ffb020;#4cc2ff" dur="1.6s" begin="1.0s" repeatCount="indefinite"/></circle></g>
+<g fill="#8aa0c0"><rect x="46" y="118" width="8" height="26" rx="2"/><rect x="60" y="118" width="8" height="26" rx="2"/><rect x="74" y="118" width="8" height="26" rx="2"/><rect x="88" y="118" width="8" height="26" rx="2"/><rect x="102" y="118" width="8" height="26" rx="2"/><rect x="116" y="118" width="8" height="26" rx="2"/><rect x="130" y="118" width="8" height="26" rx="2"/><rect x="144" y="118" width="8" height="26" rx="2"/><rect x="158" y="118" width="8" height="26" rx="2"/><rect x="172" y="118" width="8" height="26" rx="2"/><rect x="186" y="118" width="8" height="26" rx="2"/></g>
+<text x="200" y="152" text-anchor="end" font-size="9" fill="#5b6f8f" font-family="Manrope,sans-serif" font-weight="700">heat sink</text>
+<path d="M-40 83q5-12 10 0t10 0 10 0 10 0 10 0" transform="translate(52 0)" fill="none" stroke="#c76bff" stroke-width="2"><animateTransform attributeName="transform" type="translate" values="0 0;40 0" dur="1.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.6;1" dur="1.5s" repeatCount="indefinite"/></path>
+<text x="16" y="70" font-size="9" fill="#9a6bff" font-family="Manrope,sans-serif" font-weight="700">EM wave</text>
+<text x="120" y="88" text-anchor="middle" font-size="9" fill="#1d5fd6" font-family="Manrope,sans-serif" font-weight="700" opacity=".0">.</text>
+</svg></div></div><div class="gstep"><div class="astep__n">03</div><div><h4 class="astep__h">Trajectory</h4><p>{{ p.bio[2] }}</p></div><div class="gfx"><svg viewBox="0 0 240 160"><defs>
+<linearGradient id="a1g" x1="0" x2="1"><stop offset="0" stop-color="#4cc2ff"/><stop offset=".55" stop-color="#2f7bff"/><stop offset="1" stop-color="#6a5cff"/></linearGradient>
+<radialGradient id="a1hot"><stop offset="0" stop-color="#ff4d4d" stop-opacity=".85"/><stop offset=".6" stop-color="#ff9f43" stop-opacity=".35"/><stop offset="1" stop-color="#ff9f43" stop-opacity="0"/></radialGradient>
+</defs>
+<path d="M40 80H200" stroke="#d8e1ee" stroke-width="6" stroke-linecap="round"/>
+<path d="M40 80H200" stroke="url(#a1g)" stroke-width="6" stroke-linecap="round" stroke-dasharray="160" stroke-dashoffset="160"><animate attributeName="stroke-dashoffset" values="160;0;0;160" keyTimes="0;.6;.9;1" dur="6s" repeatCount="indefinite"/></path>
+<g><circle cx="40" cy="80" r="0" fill="#fff" stroke="#2f7bff" stroke-width="3"><animate attributeName="r" values="0;0;14;14;0" keyTimes="0;0.02;0.08;.9;1" dur="6s" repeatCount="indefinite"/></circle>
+<text x="40" y="85" text-anchor="middle" font-size="12" opacity="0">🎓<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.02;0.08;.9;1" dur="6s" repeatCount="indefinite"/></text>
+<text x="40" y="112" text-anchor="middle" font-size="10" fill="#0b1a33" font-family="Manrope,sans-serif" font-weight="700" opacity="0">Ph.D. 2025<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.02;0.08;.9;1" dur="6s" repeatCount="indefinite"/></text></g><g><circle cx="120" cy="80" r="0" fill="#fff" stroke="#2f7bff" stroke-width="3"><animate attributeName="r" values="0;0;14;14;0" keyTimes="0;0.28;0.34;.9;1" dur="6s" repeatCount="indefinite"/></circle>
+<text x="120" y="85" text-anchor="middle" font-size="12" opacity="0">🔬<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.28;0.34;.9;1" dur="6s" repeatCount="indefinite"/></text>
+<text x="120" y="56" text-anchor="middle" font-size="10" fill="#0b1a33" font-family="Manrope,sans-serif" font-weight="700" opacity="0">Postdoc · ERICA<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.28;0.34;.9;1" dur="6s" repeatCount="indefinite"/></text></g><g><circle cx="200" cy="80" r="0" fill="#fff" stroke="#2f7bff" stroke-width="3"><animate attributeName="r" values="0;0;14;14;0" keyTimes="0;0.55;0.6100000000000001;.9;1" dur="6s" repeatCount="indefinite"/></circle>
+<text x="200" y="85" text-anchor="middle" font-size="12" opacity="0">🌱<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.55;0.6100000000000001;.9;1" dur="6s" repeatCount="indefinite"/></text>
+<text x="200" y="112" text-anchor="middle" font-size="10" fill="#0b1a33" font-family="Manrope,sans-serif" font-weight="700" opacity="0">Bio-electronics<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.55;0.6100000000000001;.9;1" dur="6s" repeatCount="indefinite"/></text></g>
+</svg></div></div></div></section><section class="gsec"><p class="glab">Version 2</p><p class="gname">Cross-section schematic</p><p class="gdesc">Engineering-drawing style: hot spot growing inside a chip; a composite with aligned flakes moving heat out and bouncing waves until absorbed; a climbing staircase.</p><div class="gcol"><div class="gstep"><div class="astep__n">01</div><div><h4 class="astep__h">Problem</h4><p>{{ p.bio[0] }}</p></div><div class="gfx"><svg viewBox="0 0 240 160"><defs>
+<linearGradient id="a2g" x1="0" x2="1"><stop offset="0" stop-color="#4cc2ff"/><stop offset=".55" stop-color="#2f7bff"/><stop offset="1" stop-color="#6a5cff"/></linearGradient>
+<radialGradient id="a2hot"><stop offset="0" stop-color="#ff4d4d" stop-opacity=".85"/><stop offset=".6" stop-color="#ff9f43" stop-opacity=".35"/><stop offset="1" stop-color="#ff9f43" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="60" y="30" width="120" height="56" rx="6" fill="#fde7e2" stroke="#f3a89a"/>
+<text x="120" y="24" text-anchor="middle" font-size="10" fill="#c2333a" font-family="Manrope,sans-serif" font-weight="700">chip</text>
+<ellipse cx="120" cy="58" rx="20" ry="12" fill="url(#a2hot)"><animate attributeName="rx" values="20;70;70;20" keyTimes="0;.7;.9;1" dur="6s" repeatCount="indefinite"/><animate attributeName="ry" values="12;34;34;12" keyTimes="0;.7;.9;1" dur="6s" repeatCount="indefinite"/></ellipse>
+<circle cx="100" cy="59" r="3" fill="#ff4d4d" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;0.00;0.05;.9;1" dur="6s" repeatCount="indefinite"/></circle><circle cx="83" cy="65" r="3" fill="#ff4d4d" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;0.03;0.08;.9;1" dur="6s" repeatCount="indefinite"/></circle><circle cx="131" cy="49" r="3" fill="#ff4d4d" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;0.07;0.12;.9;1" dur="6s" repeatCount="indefinite"/></circle><circle cx="81" cy="44" r="3" fill="#ff4d4d" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;0.10;0.15;.9;1" dur="6s" repeatCount="indefinite"/></circle><circle cx="72" cy="65" r="3" fill="#ff4d4d" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;0.13;0.18;.9;1" dur="6s" repeatCount="indefinite"/></circle><circle cx="140" cy="58" r="3" fill="#ff4d4d" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;0.17;0.22;.9;1" dur="6s" repeatCount="indefinite"/></circle><circle cx="167" cy="43" r="3" fill="#ff4d4d" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;0.20;0.25;.9;1" dur="6s" repeatCount="indefinite"/></circle><circle cx="98" cy="73" r="3" fill="#ff4d4d" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;0.23;0.28;.9;1" dur="6s" repeatCount="indefinite"/></circle><circle cx="138" cy="63" r="3" fill="#ff4d4d" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;0.27;0.32;.9;1" dur="6s" repeatCount="indefinite"/></circle><circle cx="105" cy="51" r="3" fill="#ff4d4d" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;0.30;0.35;.9;1" dur="6s" repeatCount="indefinite"/></circle><circle cx="83" cy="56" r="3" fill="#ff4d4d" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;0.33;0.38;.9;1" dur="6s" repeatCount="indefinite"/></circle><circle cx="97" cy="41" r="3" fill="#ff4d4d" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;0.37;0.42;.9;1" dur="6s" repeatCount="indefinite"/></circle><circle cx="152" cy="56" r="3" fill="#ff4d4d" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;0.40;0.45;.9;1" dur="6s" repeatCount="indefinite"/></circle><circle cx="104" cy="52" r="3" fill="#ff4d4d" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;0.43;0.48;.9;1" dur="6s" repeatCount="indefinite"/></circle><circle cx="91" cy="59" r="3" fill="#ff4d4d" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;0.47;0.52;.9;1" dur="6s" repeatCount="indefinite"/></circle><circle cx="107" cy="63" r="3" fill="#ff4d4d" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;0.50;0.55;.9;1" dur="6s" repeatCount="indefinite"/></circle><circle cx="81" cy="78" r="3" fill="#ff4d4d" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;0.53;0.58;.9;1" dur="6s" repeatCount="indefinite"/></circle><circle cx="113" cy="64" r="3" fill="#ff4d4d" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;0.57;0.62;.9;1" dur="6s" repeatCount="indefinite"/></circle><circle cx="134" cy="55" r="3" fill="#ff4d4d" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;0.60;0.65;.9;1" dur="6s" repeatCount="indefinite"/></circle><circle cx="92" cy="55" r="3" fill="#ff4d4d" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;0.63;0.68;.9;1" dur="6s" repeatCount="indefinite"/></circle><circle cx="130" cy="57" r="3" fill="#ff4d4d" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;0.67;0.72;.9;1" dur="6s" repeatCount="indefinite"/></circle><circle cx="81" cy="75" r="3" fill="#ff4d4d" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;0.70;0.75;.9;1" dur="6s" repeatCount="indefinite"/></circle>
+<rect x="50" y="90" width="140" height="10" rx="3" fill="#c9d7ec"/><text x="196" y="98" font-size="8" fill="#5b6f8f" font-family="Manrope,sans-serif" font-weight="700">TIM</text>
+<rect x="30" y="104" width="180" height="22" rx="4" fill="#5b6f8f"/><text x="120" y="119" text-anchor="middle" font-size="9" fill="#fff" font-family="Manrope,sans-serif" font-weight="700">substrate</text>
+<g fill="none" stroke="#c76bff" stroke-width="2"><path d="M232 52l-14 6 14 6-14 6"><animateTransform attributeName="transform" type="translate" values="0 0;-40 0" dur="1.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.4s" repeatCount="indefinite"/></path></g>
+<text x="120" y="146" text-anchor="middle" font-size="10" fill="#c2333a" font-family="Manrope,sans-serif" font-weight="700">heat piles up → hot spot</text>
+</svg></div></div><div class="gstep"><div class="astep__n">02</div><div><h4 class="astep__h">Method</h4><p>{{ p.bio[1] }}</p></div><div class="gfx"><svg viewBox="0 0 240 160"><defs>
+<linearGradient id="a2g" x1="0" x2="1"><stop offset="0" stop-color="#4cc2ff"/><stop offset=".55" stop-color="#2f7bff"/><stop offset="1" stop-color="#6a5cff"/></linearGradient>
+<radialGradient id="a2hot"><stop offset="0" stop-color="#ff4d4d" stop-opacity=".85"/><stop offset=".6" stop-color="#ff9f43" stop-opacity=".35"/><stop offset="1" stop-color="#ff9f43" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="20" y="20" width="200" height="110" rx="8" fill="#f4f8ff" stroke="#bcd0ee"/>
+<g fill="url(#a2g)"><rect x="34" y="34" width="34" height="5" rx="2.5"/><rect x="84" y="34" width="34" height="5" rx="2.5"/><rect x="134" y="34" width="34" height="5" rx="2.5"/><rect x="174" y="34" width="34" height="5" rx="2.5"/><rect x="34" y="58" width="34" height="5" rx="2.5"/><rect x="84" y="58" width="34" height="5" rx="2.5"/><rect x="134" y="58" width="34" height="5" rx="2.5"/><rect x="174" y="58" width="34" height="5" rx="2.5"/><rect x="34" y="82" width="34" height="5" rx="2.5"/><rect x="84" y="82" width="34" height="5" rx="2.5"/><rect x="134" y="82" width="34" height="5" rx="2.5"/><rect x="174" y="82" width="34" height="5" rx="2.5"/><rect x="34" y="106" width="34" height="5" rx="2.5"/><rect x="84" y="106" width="34" height="5" rx="2.5"/><rect x="134" y="106" width="34" height="5" rx="2.5"/><rect x="174" y="106" width="34" height="5" rx="2.5"/></g>
+<g fill="url(#a2g)"><rect x="66" y="34" width="5" height="77" rx="2.5" opacity=".55"/><rect x="116" y="34" width="5" height="77" rx="2.5" opacity=".55"/><rect x="166" y="34" width="5" height="77" rx="2.5" opacity=".55"/></g>
+<g><circle r="3.4" fill="#ff6b4a"><animateMotion path="M68 10V140" dur="2s" begin="0s" repeatCount="indefinite"/><animate attributeName="fill" values="#ff4d4d;#ffb020;#4cc2ff" dur="2s" begin="0s" repeatCount="indefinite"/></circle><circle r="3.4" fill="#ff6b4a"><animateMotion path="M118 10V140" dur="2s" begin="0.7s" repeatCount="indefinite"/><animate attributeName="fill" values="#ff4d4d;#ffb020;#4cc2ff" dur="2s" begin="0.7s" repeatCount="indefinite"/></circle><circle r="3.4" fill="#ff6b4a"><animateMotion path="M168 10V140" dur="2s" begin="1.3s" repeatCount="indefinite"/><animate attributeName="fill" values="#ff4d4d;#ffb020;#4cc2ff" dur="2s" begin="1.3s" repeatCount="indefinite"/></circle></g>
+<path d="M50 0 L70 40 L50 70 L70 100 L56 122" fill="none" stroke="#c76bff" stroke-width="2.4" stroke-dasharray="6 5"><animate attributeName="stroke-dashoffset" values="0;-22" dur=".8s" repeatCount="indefinite"/></path>
+<path d="M50 0 L70 40 L50 70 L70 100 L56 122" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="130" opacity=".0"/>
+<text x="120" y="148" text-anchor="middle" font-size="10" fill="#1d5fd6" font-family="Manrope,sans-serif" font-weight="700">aligned fillers: heat out · waves absorbed</text>
+</svg></div></div><div class="gstep"><div class="astep__n">03</div><div><h4 class="astep__h">Trajectory</h4><p>{{ p.bio[2] }}</p></div><div class="gfx"><svg viewBox="0 0 240 160"><defs>
+<linearGradient id="a2g" x1="0" x2="1"><stop offset="0" stop-color="#4cc2ff"/><stop offset=".55" stop-color="#2f7bff"/><stop offset="1" stop-color="#6a5cff"/></linearGradient>
+<radialGradient id="a2hot"><stop offset="0" stop-color="#ff4d4d" stop-opacity=".85"/><stop offset=".6" stop-color="#ff9f43" stop-opacity=".35"/><stop offset="1" stop-color="#ff9f43" stop-opacity="0"/></radialGradient>
+</defs>
+<path d="M24 134h56v-34h56v-34h56v-34" fill="none" stroke="#d8e1ee" stroke-width="5" stroke-linejoin="round"/>
+<path d="M24 134h56v-34h56v-34h56v-34" fill="none" stroke="url(#a2g)" stroke-width="5" stroke-linejoin="round" stroke-dasharray="370" stroke-dashoffset="370"><animate attributeName="stroke-dashoffset" values="370;0;0" keyTimes="0;.75;1" dur="5s" repeatCount="indefinite"/></path>
+<circle r="7" fill="#ff4d6d"><animateMotion path="M24 128h56v-34h56v-34h56v-34" dur="5s" keyPoints="0;1;1" keyTimes="0;.75;1" calcMode="linear" repeatCount="indefinite"/></circle>
+<text x="52" y="150" text-anchor="middle" font-size="10" fill="#0b1a33" font-family="Manrope,sans-serif" font-weight="700">Ph.D.</text>
+<text x="108" y="116" text-anchor="middle" font-size="10" fill="#0b1a33" font-family="Manrope,sans-serif" font-weight="700">Postdoc</text>
+<text x="164" y="82" text-anchor="middle" font-size="10" fill="#0b1a33" font-family="Manrope,sans-serif" font-weight="700">Bio-electronics</text>
+<text x="210" y="22" text-anchor="middle" font-size="10" fill="#1d5fd6" font-family="Manrope,sans-serif" font-weight="700">next</text>
+</svg></div></div></div></section><section class="gsec"><p class="glab">Version 3</p><p class="gname">Minimal line icons</p><p class="gdesc">Clean blue-gradient icons with small motions: flickering flame and buzzing signal; heat gliding along aligned bars and a shield absorbing a wave; a path drawing from cap to flask to leaf.</p><div class="gcol"><div class="gstep"><div class="astep__n">01</div><div><h4 class="astep__h">Problem</h4><p>{{ p.bio[0] }}</p></div><div class="gfx"><svg viewBox="0 0 240 160"><defs>
+<linearGradient id="a3g" x1="0" x2="1"><stop offset="0" stop-color="#4cc2ff"/><stop offset=".55" stop-color="#2f7bff"/><stop offset="1" stop-color="#6a5cff"/></linearGradient>
+<radialGradient id="a3hot"><stop offset="0" stop-color="#ff4d4d" stop-opacity=".85"/><stop offset=".6" stop-color="#ff9f43" stop-opacity=".35"/><stop offset="1" stop-color="#ff9f43" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="80" y="70" width="80" height="62" rx="8" fill="none" stroke="url(#a3g)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M96 70v-8M112 70v-8M128 70v-8M144 70v-8M96 132v8M112 132v8M128 132v8M144 132v8" fill="none" stroke="url(#a3g)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120 60c-14-10-6-22 0-30 2 8 12 12 10 22-1 5-5 8-10 8z" fill="#ff7a45" stroke="#ff4d4d" stroke-width="2">
+ <animateTransform attributeName="transform" type="scale" values="1 1;1.06 .94;.96 1.08;1 1" dur="1s" additive="sum" repeatCount="indefinite"/></path>
+<g fill="none" stroke="#c76bff" stroke-width="2.5" stroke-linecap="round"><path d="M186 101a14 14 0 0 1 0 18" opacity="0"><animate attributeName="opacity" values="0;1;0" dur="1.6s" begin="0.0s" repeatCount="indefinite"/></path><path d="M196 92a24 24 0 0 1 0 36" opacity="0"><animate attributeName="opacity" values="0;1;0" dur="1.6s" begin="0.3s" repeatCount="indefinite"/></path><path d="M206 83a34 34 0 0 1 0 54" opacity="0"><animate attributeName="opacity" values="0;1;0" dur="1.6s" begin="0.6s" repeatCount="indefinite"/></path>
+<path d="M52 92l-8 10h8l-6 12" stroke="#ffd34d" stroke-width="3"><animate attributeName="opacity" values="1;0;1" dur=".5s" repeatCount="indefinite"/></path></g>
+</svg></div></div><div class="gstep"><div class="astep__n">02</div><div><h4 class="astep__h">Method</h4><p>{{ p.bio[1] }}</p></div><div class="gfx"><svg viewBox="0 0 240 160"><defs>
+<linearGradient id="a3g" x1="0" x2="1"><stop offset="0" stop-color="#4cc2ff"/><stop offset=".55" stop-color="#2f7bff"/><stop offset="1" stop-color="#6a5cff"/></linearGradient>
+<radialGradient id="a3hot"><stop offset="0" stop-color="#ff4d4d" stop-opacity=".85"/><stop offset=".6" stop-color="#ff9f43" stop-opacity=".35"/><stop offset="1" stop-color="#ff9f43" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="30" y="44" width="110" height="8" rx="4" fill="url(#a3g)"/><rect x="30" y="74" width="110" height="8" rx="4" fill="url(#a3g)"/><rect x="30" y="104" width="110" height="8" rx="4" fill="url(#a3g)"/>
+<circle r="4" fill="#ff7a45"><animateMotion path="M24 48H150" dur="1.4s" begin="0.0s" repeatCount="indefinite"/><animate attributeName="fill" values="#ff4d4d;#4cc2ff" dur="1.4s" begin="0.0s" repeatCount="indefinite"/></circle><circle r="4" fill="#ff7a45"><animateMotion path="M24 78H150" dur="1.4s" begin="0.35s" repeatCount="indefinite"/><animate attributeName="fill" values="#ff4d4d;#4cc2ff" dur="1.4s" begin="0.35s" repeatCount="indefinite"/></circle><circle r="4" fill="#ff7a45"><animateMotion path="M24 108H150" dur="1.4s" begin="0.7s" repeatCount="indefinite"/><animate attributeName="fill" values="#ff4d4d;#4cc2ff" dur="1.4s" begin="0.7s" repeatCount="indefinite"/></circle>
+<path d="M190 40l26 10v22c0 18-12 30-26 36-14-6-26-18-26-36V50z" fill="none" stroke="url(#a3g)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150 74q4-10 8 0t8 0 8 0" fill="none" stroke="#c76bff" stroke-width="2.4"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></path>
+<path d="M180 74q3-5 6 0t6 0" fill="none" stroke="#c76bff" stroke-width="2" opacity=".5"/>
+<path d="M199 74h4" stroke="#c76bff" stroke-width="2" opacity=".25"/>
+</svg></div></div><div class="gstep"><div class="astep__n">03</div><div><h4 class="astep__h">Trajectory</h4><p>{{ p.bio[2] }}</p></div><div class="gfx"><svg viewBox="0 0 240 160"><defs>
+<linearGradient id="a3g" x1="0" x2="1"><stop offset="0" stop-color="#4cc2ff"/><stop offset=".55" stop-color="#2f7bff"/><stop offset="1" stop-color="#6a5cff"/></linearGradient>
+<radialGradient id="a3hot"><stop offset="0" stop-color="#ff4d4d" stop-opacity=".85"/><stop offset=".6" stop-color="#ff9f43" stop-opacity=".35"/><stop offset="1" stop-color="#ff9f43" stop-opacity="0"/></radialGradient>
+</defs>
+<path d="M48 110C80 40 120 140 150 80S200 40 204 52" fill="none" stroke="#d8e1ee" stroke-width="3" stroke-dasharray="6 6"/>
+<path d="M48 110C80 40 120 140 150 80S200 40 204 52" fill="none" stroke="url(#a3g)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="260" stroke-dashoffset="260"><animate attributeName="stroke-dashoffset" values="260;0;0" keyTimes="0;.7;1" dur="5s" repeatCount="indefinite"/></path>
+<path d="M28 108l20-9 20 9-20 9z M36 112v8c6 5 18 5 24 0v-8" fill="none" stroke="url(#a3g)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M140 64v16l-10 18h28l-10-18V64M136 64h16" fill="none" stroke="url(#a3g)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M204 52c-18 0-24-14-18-26 14 0 22 10 18 26zm0 0c-4-8-8-12-14-16" fill="none" stroke="url(#a3g)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></div></div></section><section class="gsec"><p class="glab">Version 4</p><p class="gname">Data charts</p><p class="gdesc">Graphs that draw themselves: temperature crossing the failure limit; aligned vs random filler curves plus absorption vs reflection bars; an impact curve with milestones.</p><div class="gcol"><div class="gstep"><div class="astep__n">01</div><div><h4 class="astep__h">Problem</h4><p>{{ p.bio[0] }}</p></div><div class="gfx"><svg viewBox="0 0 240 160"><defs>
+<linearGradient id="a4g" x1="0" x2="1"><stop offset="0" stop-color="#4cc2ff"/><stop offset=".55" stop-color="#2f7bff"/><stop offset="1" stop-color="#6a5cff"/></linearGradient>
+<radialGradient id="a4hot"><stop offset="0" stop-color="#ff4d4d" stop-opacity=".85"/><stop offset=".6" stop-color="#ff9f43" stop-opacity=".35"/><stop offset="1" stop-color="#ff9f43" stop-opacity="0"/></radialGradient>
+</defs><path d="M30 20V130H220" stroke="#8aa0c0" stroke-width="1.5" fill="none"/>
+<text x="16" y="24" font-size="9" fill="#5b6f8f" font-family="Manrope,sans-serif" font-weight="700">T</text><text x="214" y="144" font-size="9" fill="#5b6f8f" font-family="Manrope,sans-serif" font-weight="700">time</text>
+<path d="M30 46H220" stroke="#ff4d4d" stroke-dasharray="5 4"/><text x="36" y="40" font-size="9" fill="#ff4d4d" font-family="Manrope,sans-serif" font-weight="700">failure limit</text>
+<path d="M30 122C80 118 110 100 140 70S190 30 220 26" fill="none" stroke="#ff7a45" stroke-width="3" stroke-dasharray="230" stroke-dashoffset="230"><animate attributeName="stroke-dashoffset" values="230;0;0" keyTimes="0;.75;1" dur="5s" repeatCount="indefinite"/></path>
+<circle cx="166" cy="46" r="0" fill="#ff4d4d" opacity=".35"><animate attributeName="r" values="0;0;12;0" keyTimes="0;.55;.7;1" dur="5s" repeatCount="indefinite"/></circle>
+<path d="M40 150l6-6 6 8 6-10 6 9 6-7 6 6 6-8 6 9 6-5" fill="none" stroke="#c76bff" stroke-width="1.6"><animateTransform attributeName="transform" type="translate" values="0 0;-12 0" dur=".4s" repeatCount="indefinite"/></path>
+</svg></div></div><div class="gstep"><div class="astep__n">02</div><div><h4 class="astep__h">Method</h4><p>{{ p.bio[1] }}</p></div><div class="gfx"><svg viewBox="0 0 240 160"><defs>
+<linearGradient id="a4g" x1="0" x2="1"><stop offset="0" stop-color="#4cc2ff"/><stop offset=".55" stop-color="#2f7bff"/><stop offset="1" stop-color="#6a5cff"/></linearGradient>
+<radialGradient id="a4hot"><stop offset="0" stop-color="#ff4d4d" stop-opacity=".85"/><stop offset=".6" stop-color="#ff9f43" stop-opacity=".35"/><stop offset="1" stop-color="#ff9f43" stop-opacity="0"/></radialGradient>
+</defs><path d="M30 20V130H220" stroke="#8aa0c0" stroke-width="1.5" fill="none"/>
+<path d="M30 46H220" stroke="#ff4d4d" stroke-dasharray="5 4" opacity=".5"/>
+<path d="M30 122C80 118 110 100 140 70S190 30 220 26" fill="none" stroke="#ff7a45" stroke-width="2" opacity=".35"/>
+<path d="M30 122C90 116 140 104 220 98" fill="none" stroke="url(#a4g)" stroke-width="3.4" stroke-dasharray="200" stroke-dashoffset="200"><animate attributeName="stroke-dashoffset" values="200;0;0" keyTimes="0;.7;1" dur="5s" repeatCount="indefinite"/></path>
+<text x="218" y="22" text-anchor="end" font-size="9" fill="#ff7a45" font-family="Manrope,sans-serif" font-weight="700">random filler</text>
+<text x="218" y="92" text-anchor="end" font-size="9" fill="#1d5fd6" font-family="Manrope,sans-serif" font-weight="700">aligned filler</text>
+<g transform="translate(48 60)"><text x="0" y="-6" font-size="8" fill="#5b6f8f" font-family="Manrope,sans-serif" font-weight="700">EMI SE</text>
+<rect x="0" y="0" width="0" height="9" rx="2" fill="#6a5cff"><animate attributeName="width" values="0;70;70" keyTimes="0;.6;1" dur="5s" repeatCount="indefinite"/></rect>
+<rect x="0" y="12" width="0" height="9" rx="2" fill="#c9d7ec"><animate attributeName="width" values="0;16;16" keyTimes="0;.6;1" dur="5s" repeatCount="indefinite"/></rect>
+<text x="76" y="8" font-size="8" fill="#6a5cff" font-family="Manrope,sans-serif" font-weight="700">absorption</text><text x="22" y="20" font-size="8" fill="#8aa0c0" font-family="Manrope,sans-serif" font-weight="700">reflection</text></g>
+</svg></div></div><div class="gstep"><div class="astep__n">03</div><div><h4 class="astep__h">Trajectory</h4><p>{{ p.bio[2] }}</p></div><div class="gfx"><svg viewBox="0 0 240 160"><defs>
+<linearGradient id="a4g" x1="0" x2="1"><stop offset="0" stop-color="#4cc2ff"/><stop offset=".55" stop-color="#2f7bff"/><stop offset="1" stop-color="#6a5cff"/></linearGradient>
+<radialGradient id="a4hot"><stop offset="0" stop-color="#ff4d4d" stop-opacity=".85"/><stop offset=".6" stop-color="#ff9f43" stop-opacity=".35"/><stop offset="1" stop-color="#ff9f43" stop-opacity="0"/></radialGradient>
+</defs><path d="M30 20V130H220" stroke="#8aa0c0" stroke-width="1.5" fill="none"/>
+<path d="M30 126C70 124 90 110 120 92S180 46 220 28" fill="none" stroke="url(#a4g)" stroke-width="3.4" stroke-dasharray="240" stroke-dashoffset="240"><animate attributeName="stroke-dashoffset" values="240;0;0" keyTimes="0;.75;1" dur="5s" repeatCount="indefinite"/></path>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.15;0.2;1" dur="5s" repeatCount="indefinite"/><circle cx="70" cy="122" r="5" fill="#fff" stroke="#2f7bff" stroke-width="2.5"/><text x="70" y="112" text-anchor="middle" font-size="9" fill="#0b1a33" font-family="Manrope,sans-serif" font-weight="700">Ph.D.</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.4;0.45;1" dur="5s" repeatCount="indefinite"/><circle cx="130" cy="86" r="5" fill="#fff" stroke="#2f7bff" stroke-width="2.5"/><text x="130" y="76" text-anchor="middle" font-size="9" fill="#0b1a33" font-family="Manrope,sans-serif" font-weight="700">Postdoc</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.65;0.7000000000000001;1" dur="5s" repeatCount="indefinite"/><circle cx="196" cy="40" r="5" fill="#fff" stroke="#2f7bff" stroke-width="2.5"/><text x="196" y="30" text-anchor="middle" font-size="9" fill="#0b1a33" font-family="Manrope,sans-serif" font-weight="700">Bio-electronics</text></g>
+<text x="214" y="144" font-size="9" fill="#5b6f8f" font-family="Manrope,sans-serif" font-weight="700">time</text><text x="34" y="24" font-size="9" fill="#5b6f8f" font-family="Manrope,sans-serif" font-weight="700">impact</text>
+</svg></div></div></div></section><section class="gsec"><p class="glab">Version 5</p><p class="gname">Particle simulation</p><p class="gdesc">Live physics-like particles: heat particles crowd and turn red; then flow quickly along aligned lanes and cool down; finally a research network grows new connections.</p><div class="gcol"><div class="gstep"><div class="astep__n">01</div><div><h4 class="astep__h">Problem</h4><p>{{ p.bio[0] }}</p></div><div class="gfx"><canvas class="sim" data-mode="1" width="480" height="320"></canvas></div></div><div class="gstep"><div class="astep__n">02</div><div><h4 class="astep__h">Method</h4><p>{{ p.bio[1] }}</p></div><div class="gfx"><canvas class="sim" data-mode="2" width="480" height="320"></canvas></div></div><div class="gstep"><div class="astep__n">03</div><div><h4 class="astep__h">Trajectory</h4><p>{{ p.bio[2] }}</p></div><div class="gfx"><canvas class="sim" data-mode="3" width="480" height="320"></canvas></div></div></div></section></div>
+<script>
+(function(){
+  document.querySelectorAll("canvas.sim").forEach(function(cv){
+    var ctx = cv.getContext("2d"), W = cv.width, H = cv.height, mode = +cv.dataset.mode, t0 = performance.now();
+    var P = [], i;
+    if (mode === 1) for (i = 0; i < 70; i++) P.push({x: W/2 + (Math.random()-.5)*60, y: H/2 + (Math.random()-.5)*40, vx: 0, vy: 0});
+    if (mode === 2) for (i = 0; i < 60; i++) P.push({lane: i % 4, x: Math.random()*W, s: 1.5 + Math.random()});
+    var N = [{x: W*0.18, y: H*0.62, b: 0}], E = [];
+    function heat(f){ var r = Math.round(76 + 179*f), g = Math.round(194 - 120*f), b = Math.round(255 - 200*f); return "rgb(" + r + "," + g + "," + b + ")"; }
+    function frame(now){
+      var t = ((now - t0) / 1000) % 8;
+      ctx.clearRect(0, 0, W, H);
+      if (mode === 1) {                                     // heat accumulates in a chip
+        var f = Math.min(1, t / 5);
+        ctx.fillStyle = "#0b2346"; ctx.fillRect(0, 0, W, H);
+        var g = ctx.createRadialGradient(W/2, H/2, 10, W/2, H/2, 60 + 140*f);
+        g.addColorStop(0, "rgba(255,77,77," + (0.15 + 0.6*f) + ")"); g.addColorStop(1, "rgba(255,77,77,0)");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = "#5c86c0"; ctx.lineWidth = 2; ctx.strokeRect(W/2-110, H/2-80, 220, 160);
+        P.forEach(function(p){
+          var sp = 0.6 + 4*f;
+          p.vx += (Math.random()-.5)*sp; p.vy += (Math.random()-.5)*sp; p.vx *= .8; p.vy *= .8;
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < W/2-105 || p.x > W/2+105) p.vx *= -1, p.x = Math.max(W/2-105, Math.min(W/2+105, p.x));
+          if (p.y < H/2-75 || p.y > H/2+75) p.vy *= -1, p.y = Math.max(H/2-75, Math.min(H/2+75, p.y));
+          ctx.fillStyle = heat(f); ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, 7); ctx.fill();
+        });
+        ctx.fillStyle = "#fff"; ctx.font = "700 22px Manrope, sans-serif"; ctx.fillText(Math.round(35 + 70*f) + " °C", 20, 36);
+        if (f > .8 && Math.floor(now/250) % 2) { ctx.fillStyle = "#ffd34d"; ctx.fillText("⚠ overheating", W-190, 36); }
+      }
+      if (mode === 2) {                                     // heat flows along aligned lanes
+        ctx.fillStyle = "#eef4fd"; ctx.fillRect(0, 0, W, H);
+        for (i = 0; i < 4; i++) { var y = 60 + i*66; var gr = ctx.createLinearGradient(0, 0, W, 0); gr.addColorStop(0, "#4cc2ff"); gr.addColorStop(1, "#6a5cff"); ctx.fillStyle = gr; ctx.globalAlpha = .25; ctx.fillRect(20, y-10, W-40, 20); ctx.globalAlpha = 1; }
+        P.forEach(function(p){ p.x += p.s*3; if (p.x > W-20) p.x = 20; var f = 1 - (p.x-20)/(W-40); ctx.fillStyle = heat(f); ctx.beginPath(); ctx.arc(p.x, 60 + p.lane*66, 5, 0, 7); ctx.fill(); });
+        ctx.fillStyle = "#ff4d4d"; ctx.font = "700 18px Manrope, sans-serif"; ctx.fillText("hot", 24, 30); ctx.fillStyle = "#1d5fd6"; ctx.fillText("cool", W-64, 30);
+      }
+      if (mode === 3) {                                     // research network grows
+        if (N.length < 9 && t > N.length*0.7) { var a = N[Math.floor(Math.random()*N.length)]; var n = {x: 40 + Math.random()*(W-80), y: 40 + Math.random()*(H-80), b: now}; N.push(n); E.push([a, n, now]); }
+        if (t < 0.1 && N.length > 1) { N = [N[0]]; E = []; }
+        E.forEach(function(e){ var k = Math.min(1, (now - e[2]) / 600); ctx.strokeStyle = "#9fb7dc"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(e[0].x, e[0].y); ctx.lineTo(e[0].x + (e[1].x-e[0].x)*k, e[0].y + (e[1].y-e[0].y)*k); ctx.stroke(); });
+        N.forEach(function(n, j){ var k = j ? Math.min(1, (now - n.b) / 400) : 1; ctx.fillStyle = j ? "#2f7bff" : "#6a5cff"; ctx.beginPath(); ctx.arc(n.x, n.y, (j ? 9 : 14)*k, 0, 7); ctx.fill(); });
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  });
+})();
+</script>
