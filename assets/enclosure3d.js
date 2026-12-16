@@ -223,13 +223,13 @@ function init(canvas) {
   const hot = [-1.3, -0.65, 0, 0.65, 1.3].map((x) => { const a = arrow(0xff2d1a); a.userData.x = x; a.position.set(x, H / 2 + 0.4, 0.1); a.visible = false; return a; });
   const cool = [-1.0, -0.35, 0.3, 0.95].map((x) => { const a = arrow(0x1f6bff, 1.25); a.userData.x = x; a.rotation.z = -0.32; a.position.set(x, -H / 2 - 0.9, 1.5); a.visible = false; return a; });
   const rings = []; for (let i = 0; i < 3; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(1, 0.01, 8, 96), new THREE.MeshBasicMaterial({ color: 0xa259ff, transparent: true })); r.position.set(1.25, 0.55, Z0 + 0.5); scene.add(r); rings.push(r); fx.push(r); }
-  const cs = noShadow(add(new THREE.Mesh(new THREE.PlaneGeometry(6.2, 3.4), new THREE.MeshBasicMaterial({ map: radial([[0, "rgba(10,20,40,.6)"], [.6, "rgba(10,20,40,.2)"], [1, "rgba(10,20,40,0)"]]), transparent: true, depthWrite: false })), 0.15, -H / 2 - 0.05, 0.55)); cs.rotation.x = -Math.PI / 2;
+  const cs = noShadow(add(new THREE.Mesh(new THREE.PlaneGeometry(6.2, 3.4), new THREE.MeshBasicMaterial({ map: radial([[0, "rgba(8,14,28,.9)"], [.5, "rgba(8,14,28,.45)"], [1, "rgba(8,14,28,0)"]]), transparent: true, depthWrite: false })), 0.15, -H / 2 - 0.05, 0.55)); cs.rotation.x = -Math.PI / 2;
 
   // second, weak light from behind/above whose shadow falls forward onto the floor in front of the cabinet
   const back = new THREE.DirectionalLight(0xffffff, 0.35); back.position.set(lowSun ? -10 : 2, lowSun ? 3.5 : 9, lowSun ? -2 : -7); back.castShadow = true;
   back.shadow.mapSize.set(2048, 2048); back.shadow.radius = 14; back.shadow.blurSamples = 16; back.shadow.bias = -0.0005;
   Object.assign(back.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 40 }); scene.add(back);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: lowSun ? 0.34 : 0.26 }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: lowSun ? 0.55 : 0.5 }));
   floor.rotation.x = -Math.PI / 2; floor.position.y = -H / 2 - 0.06; floor.receiveShadow = true; scene.add(floor);
   /* ---------- post-processing: ambient occlusion + SMAA ---------- */
   const composer = new EffectComposer(renderer);
