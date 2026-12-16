@@ -218,8 +218,8 @@ function init(canvas) {
   /* ---------- airflow arrows, EMI rings, contact shadow ---------- */
   const arrowM = (c) => new THREE.MeshPhysicalMaterial({ color: c, emissive: c, emissiveIntensity: 0.35, roughness: 0.25, clearcoat: 1, transparent: true });
   const arrow = (c, s = 1) => { const g = new THREE.Group(), m = arrowM(c); const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.5, 24), m); sh.position.y = -0.15; g.add(sh); const hd = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.26, 32), m); hd.position.y = 0.22; g.add(hd); g.scale.setScalar(s); g.userData.m = m; scene.add(g); fx.push(g); return g; };
-  const hot = [-1.3, -0.65, 0, 0.65, 1.3].map((x) => { const a = arrow(0xff2d1a); a.userData.x = x; a.position.set(x, H / 2 + 0.4, 0.1); return a; });
-  const cool = [-1.0, -0.35, 0.3, 0.95].map((x) => { const a = arrow(0x1f6bff, 1.25); a.userData.x = x; a.rotation.z = -0.32; a.position.set(x, -H / 2 - 0.9, 1.5); return a; });
+  const hot = [-1.3, -0.65, 0, 0.65, 1.3].map((x) => { const a = arrow(0xff2d1a); a.userData.x = x; a.position.set(x, H / 2 + 0.4, 0.1); a.visible = false; return a; });
+  const cool = [-1.0, -0.35, 0.3, 0.95].map((x) => { const a = arrow(0x1f6bff, 1.25); a.userData.x = x; a.rotation.z = -0.32; a.position.set(x, -H / 2 - 0.9, 1.5); a.visible = false; return a; });
   const rings = []; for (let i = 0; i < 3; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(1, 0.01, 8, 96), new THREE.MeshBasicMaterial({ color: 0xa259ff, transparent: true })); r.position.set(1.25, 0.55, Z0 + 0.5); scene.add(r); rings.push(r); fx.push(r); }
   const cs = noShadow(add(new THREE.Mesh(new THREE.PlaneGeometry(6.5, 2.4), new THREE.MeshBasicMaterial({ map: radial([[0, "rgba(10,20,40,.45)"], [1, "rgba(10,20,40,0)"]]), transparent: true, depthWrite: false })), 0.2, -H / 2 - 0.07, 0.1)); cs.rotation.x = -Math.PI / 2;
 
@@ -234,7 +234,7 @@ function init(canvas) {
   const A = (x, y, z) => new THREE.Vector3(x, y, z);
   const anchors = { cpu: A(0.1, 0.25, Z0 + 0.3), power: A(-1.2, -0.82, PZ + PD / 2), dense: A(-1.78, 0.2, Z0 + 0.32), board: A(-0.75, 0.62, Z0 + 0.18),
                     rf: A(1.18, 0.62, Z0 + 0.45), io: A(0.5, RY, Z0 + 0.38), xtalk: A(1.58, 0.05, Z0 + 0.38), hot: A(0, H / 2 + 0.25, 0.1) };
-  window.__enc = { scene, camera, anchors, fx, THREE };
+  if (!window.__enc) window.__enc = { scene, camera, anchors, fx, THREE };
   const ig = canvas.closest(".ig"), lines = ig && ig.querySelector(".ig__lines"), cards = ig ? [...ig.querySelectorAll("[data-anchor]")] : [];
   const hud = canvas.parentElement.querySelector(".hud"), pv = new THREE.Vector3();
   let mx = 0, my = 0, t = 0, last = performance.now(), visible = true;
@@ -268,11 +268,11 @@ function init(canvas) {
     hot.forEach((a, i) => { const f = (t * 0.6 + i * .2) % 1; a.position.y = H / 2 + 0.35 + f * 0.55; a.userData.m.opacity = (0.35 + 0.65 * heat) * (1 - f * .8); });
     cool.forEach((a, i) => { const f = (t * 0.6 + i * .25) % 1; a.position.y = -H / 2 - 0.85 + f * 0.45; a.position.x = a.userData.x - 0.15 + f * 0.17; a.userData.m.opacity = 1 - f * .6; });
     rings.forEach((r, i) => { const f = (t * .6 + i / 3) % 1; r.scale.setScalar(0.1 + f * 1.4); r.material.opacity = (1 - f) * .8; });
+    const stage = canvas.parentElement; stage.style.setProperty("--heat", heat.toFixed(3)); const tv = stage.querySelector(".tval"); if (tv) tv.textContent = Math.round(38 + 85 * heat) + " °C";
     if (hud) hud.innerHTML = `<b style="color:${heat > .75 ? "#d92d20" : "#c2410c"}">${Math.round(38 + 85 * heat)} °C</b>` + (heat > .75 && Math.floor(t * 3) % 2 ? ` <span>⚠ overheating</span>` : "");
     composer.render(); lineSvg();
   }
   requestAnimationFrame(frame);
 }
 
-const encCanvas = document.querySelector("canvas[data-scene='enclosure']");
-if (encCanvas) init(encCanvas);
+document.querySelectorAll("canvas[data-scene='enclosure']").forEach((c) => init(c));
