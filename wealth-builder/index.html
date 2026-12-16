@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wealth Builder</title>
-<script>try{var _p=localStorage.getItem("wealthBuilder.palette");document.documentElement.dataset.palette=_p||"azure";var _t=localStorage.getItem("wealthBuilder.v1.theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
+<script>try{var _p=localStorage.getItem("wealthBuilder.palette");document.documentElement.dataset.palette="azure";var _t=localStorage.getItem("wealthBuilder.v1.theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#dff0f1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e7eefb" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -312,7 +312,7 @@ input[type=range]{accent-color:var(--acc)}
       <button id="demo">Load demo data</button>
       <button id="export">⬇ Backup (encrypted)</button>
       <label>⬆ Restore backup<input type="file" id="import" accept=".wbvault,.json,application/json" hidden></label>
-      <button id="style">🎨 Style</button>
+      <button id="style" hidden>🎨 Style</button>
       <button id="theme">◐ Light/Dark</button>
       <button id="chpw">🔑 Password</button>
       <button id="reset">Clear data</button>
