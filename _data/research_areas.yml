@@ -1,0 +1,46 @@
+# RESEARCH AREAS shown on the Research page ("My research field").
+# Edit the words freely. art: thermal / emi / filler / structure (built-in animated drawings)
+- title: "Thermal management"
+  short: "Moving heat out of electronics"
+  tag: "Heat"
+  tc: "h"
+  art: thermal
+  text: "Polymers are light, flexible and easy to process, but they are thermal insulators. I design polymer composites that carry heat away from chips, batteries and LEDs, while staying flexible and, when needed, electrically insulating."
+  questions:
+    - "How do fillers form continuous phonon paths inside a polymer?"
+    - "How can interfacial thermal resistance between filler and matrix be reduced?"
+    - "How can in-plane and through-plane conductivity be tuned for heat spreaders and thermal interface materials?"
+  concepts: ["Phonon transport", "Interfacial thermal resistance", "In-plane / through-plane κ", "Electrically insulating fillers", "Heat spreaders & TIMs"]
+- title: "EMI shielding"
+  short: "Stopping electromagnetic interference"
+  tag: "EMI"
+  tc: "e"
+  art: emi
+  text: "Dense, high-frequency electronics and 5G devices interfere with each other. I develop lightweight polymer shields that block electromagnetic waves by absorbing them, rather than reflecting them back into the device."
+  questions:
+    - "How can a shield be made absorption-dominant instead of reflection-dominant?"
+    - "How do impedance matching, conduction loss and magnetic loss work together?"
+    - "How thin and light can an effective shield be?"
+  concepts: ["Reflection vs. absorption", "Impedance matching", "Conductive & magnetic loss", "Multiple internal reflections", "X-band & 5G frequencies"]
+- title: "Filler architecture"
+  short: "Where the filler sits decides what it does"
+  tag: "Micro / nano"
+  tc: "b"
+  art: filler
+  text: "The same amount of filler can give very different properties depending on its position, orientation and connectivity. I control filler arrangement at the micro- and nanoscale: aligned, segregated or interconnected, so that heat and charge follow the paths I design."
+  questions:
+    - "How can 2D fillers be aligned or connected at low loading?"
+    - "When does a network percolate, and for heat, for charge, or for both?"
+    - "How do hybrid fillers and interface chemistry change transport?"
+  concepts: ["Filler alignment", "Percolation & 3D networks", "Segregated structures", "Hybrid 2D fillers", "Interface engineering", "MXene · graphene · BN · GF"]
+- title: "Structural engineering of polymer composites"
+  short: "Designing the whole composite, layer by layer"
+  tag: "Macro"
+  tc: "g"
+  art: structure
+  text: "At the device scale, I design the overall structure of the composite: multilayer, sandwich, gradient, Janus and porous (aerogel and foam) architectures. This lets one thin film manage heat and shield EMI at the same time, while remaining mechanically robust."
+  questions:
+    - "How should layers be ordered so waves enter, get absorbed and do not escape?"
+    - "How can thermal and shielding functions be combined in one structure?"
+    - "How can structures stay flexible, durable and even self-healing?"
+  concepts: ["Multilayer & sandwich", "Gradient & Janus films", "Aerogels & foams", "Multifunctional design", "Flexible & self-healing"]
