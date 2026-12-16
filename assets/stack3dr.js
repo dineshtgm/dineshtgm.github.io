@@ -29,7 +29,7 @@ function init(canvas) {
   });
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.02).texture;
   scene.environmentIntensity = 0.45;
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.5, 80);
+  const camera = new THREE.PerspectiveCamera(28, 1, 0.5, 80);
 
   scene.add(new THREE.HemisphereLight(0x9fc4ff, 0x1a0e08, 0.45));
   const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-6, 9, 8); scene.add(key);
@@ -93,15 +93,17 @@ function init(canvas) {
     sp.userData = { x, z, s: rnd(.22, .48), ph: rnd(0, 6) }; root.add(sp); flames.push(sp);
   }
 
+  flames.forEach((f) => { const u = f.userData; f.position.set(u.x, .3 + u.s * .45, u.z); f.scale.set(u.s * .5, u.s, 1); f.material.opacity = .6; });
+
   /* ---------- composite film (glowing copper-orange plate) ---------- */
-  const filmY = 1.55;
+  const filmY = 2.35;
   const filmT = tex(512, 512, (g, w, h) => { const r = g.createRadialGradient(w / 2, h / 2, 20, w / 2, h / 2, w * .7); r.addColorStop(0, "#ffd08a"); r.addColorStop(.5, "#ff8a2a"); r.addColorStop(1, "#b9440f"); g.fillStyle = r; g.fillRect(0, 0, w, h); g.globalAlpha = .18; g.strokeStyle = "#5a1e05"; for (let i = 0; i < 70; i++) { g.lineWidth = rnd(1, 3); const x = rnd(0, w); g.beginPath(); g.moveTo(x, 0); g.lineTo(x + rnd(-6, 6), h); g.stroke(); } });
   const filmM = new THREE.MeshPhysicalMaterial({ map: filmT, emissive: 0xffffff, emissiveMap: filmT, emissiveIntensity: .55, roughness: .3, metalness: .3, clearcoat: .8, clearcoatRoughness: .15, transparent: true, opacity: .94 });
   const film = rbox(3.5, .12, 3.5, filmM, .03); film.position.y = filmY; root.add(film);
   const filmEdges = new THREE.Group(); edgeGlow(filmEdges, 3.5, 3.5, 0, 0xffa040); filmEdges.position.y = filmY; root.add(filmEdges);
 
   /* ---------- vapour chamber / cold plate with glowing coolant channels ---------- */
-  const vcY = 2.75;
+  const vcY = 3.7;
   const vc = new THREE.Group(); vc.position.y = vcY; root.add(vc);
   const brushed = tex(512, 512, (g, w, h) => { g.fillStyle = "#808080"; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { g.strokeStyle = `rgba(${Math.random() < .5 ? "255,255,255" : "0,0,0"},${rnd(.03, .09)})`; g.lineWidth = rnd(.4, 1.3); const y = rnd(0, h); g.beginPath(); g.moveTo(0, y); g.lineTo(w, y + rnd(-1, 1)); g.stroke(); } }, false);
   const steel = new THREE.MeshPhysicalMaterial({ color: 0xaab3bf, metalness: .95, roughness: .3, roughnessMap: brushed, envMapIntensity: .9, clearcoat: .2 });
@@ -123,7 +125,7 @@ function init(canvas) {
   edgeGlow(vc, FW, FW, FH / 2 - .01, 0x6fd2ff);
 
   /* ---------- heat sink with cyan-lit edges ---------- */
-  const hsY = 4.0;
+  const hsY = 4.95;
   const hs = new THREE.Group(); hs.position.y = hsY; root.add(hs);
   const alu = new THREE.MeshPhysicalMaterial({ color: 0xc9d1db, metalness: .9, roughness: .32, roughnessMap: brushed, envMapIntensity: .9 });
   const finM = alu.clone(); finM.color.set(0xb4bdc9);
@@ -141,7 +143,7 @@ function init(canvas) {
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(13, 13), new THREE.MeshBasicMaterial({ map: radial([[0, "rgba(0,0,0,.6)"], [.6, "rgba(0,0,0,.2)"], [1, "rgba(0,0,0,0)"]]), transparent: true, depthWrite: false }));
   sh.rotation.x = -Math.PI / 2; sh.position.y = -.14; root.add(sh);
 
-  root.rotation.y = -0.3;
+  root.rotation.y = -0.62;
 
   const labels = [...canvas.parentElement.querySelectorAll(".zl")];
   const anchor = { sink: new THREE.Vector3(2.05, hsY + 1.2, 0), vc: new THREE.Vector3(2.05, vcY, 0), film: new THREE.Vector3(1.8, filmY, .3), chip: new THREE.Vector3(1.3, .36, .6) };
@@ -149,8 +151,8 @@ function init(canvas) {
   function size() {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h;
-    const dist = w / h < 0.85 ? 20.5 : 17;
-    camera.position.set(0, 9.0, dist); camera.lookAt(0, 2.3, 0); camera.updateProjectionMatrix();
+    const dist = w / h < 0.85 ? 25 : 21;
+    camera.position.set(0, 10.8, dist); camera.lookAt(0, 2.9, 0); camera.updateProjectionMatrix();
   }
   new ResizeObserver(size).observe(canvas); size();
   let vis = true;
@@ -161,10 +163,10 @@ function init(canvas) {
     if (!vis) return;
     const t = clock.getElapsedTime();
     const pulse = .5 + .5 * Math.sin(t * 1.4);
-    coreM.emissiveIntensity = 1.05 + pulse * .35; fireL.intensity = 18 + pulse * 8; fireGlow.material.opacity = .75 + pulse * .25;
+    coreM.emissiveIntensity = 1.2; fireL.intensity = 22; fireGlow.material.opacity = .9;
     tubeM.emissiveIntensity = .95 + .25 * Math.sin(t * 1.1);
     flames.forEach((f) => { const u = f.userData, fl = .8 + .2 * Math.sin(t * 6 + u.ph); f.position.set(u.x, .3 + u.s * .45 * fl, u.z); f.scale.set(u.s * .5, u.s * fl, 1); f.material.opacity = .35 + .25 * fl; });
-    root.rotation.y = -0.3 + Math.sin(t * .18) * .05;
+    
     renderer.render(scene, camera);
     const W = canvas.clientWidth, H = canvas.clientHeight;
     labels.forEach((l) => {
