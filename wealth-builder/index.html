@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wealth Builder</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#6a4ce2">
+<meta name="theme-color" content="#0b6b6f">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -37,7 +37,7 @@
   --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647;
   --pos:#257de0;--neg:#ec4647;--mid:#efefef;--warn:#c25e00;--input:#fffbe6;
   --gold:#d4a017;--silver:#8e9aab;
-  --grad:linear-gradient(120deg,#257de0 0%,#6a4ce2 45%,#ee7fac 100%);
+  --grad:linear-gradient(120deg,#0b6b6f 0%,#0d8085 40%,#1a6bc4 100%);
 }
 @media (prefers-color-scheme:dark){
   :root:where(:not([data-theme="light"])){
@@ -63,7 +63,7 @@ header p{margin:4px 0 0;opacity:.9}
 .hbtns{display:flex;gap:8px;flex-wrap:wrap}
 .hbtns button,.hbtns label{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
 .hbtns button:hover,.hbtns label:hover{background:rgba(255,255,255,.3)}
-#demoBadge{display:none;background:#fff;color:#6a4ce2;font-weight:700;font-size:12px;border-radius:99px;padding:3px 10px;margin-left:10px;vertical-align:middle}
+#demoBadge{display:none;background:#fff;color:#0b6b6f;font-weight:700;font-size:12px;border-radius:99px;padding:3px 10px;margin-left:10px;vertical-align:middle}
 nav{margin-top:18px;display:flex;gap:18px;flex-wrap:wrap}
 .ngroup{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:rgba(255,255,255,.12);border-radius:12px;padding:5px}
 .ngroup .gl{white-space:nowrap;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85;padding:0 8px}
@@ -168,14 +168,14 @@ a.gcal{font-size:12px;font-weight:600;color:var(--s1);white-space:nowrap}
   <div class="top">
     <div><h1>💰 Wealth Builder <span id="demoBadge">DEMO DATA — not real prices</span></h1><p>Enter on the ✏️ pages · see it on the 📊 pages · all in ₹</p></div>
     <div class="hbtns">
-      <button id="install" style="display:none;background:#fff;color:#6a4ce2;font-weight:700">⬇ Install app</button>
+      <button id="install" style="display:none;background:#fff;color:#0b6b6f;font-weight:700">⬇ Install app</button>
       <button id="demo">Load demo data</button>
       <button id="export">⬇ Backup (encrypted)</button>
       <label>⬆ Restore backup<input type="file" id="import" accept=".wbvault,.json,application/json" hidden></label>
       <button id="theme">◐ Theme</button>
       <button id="chpw">🔑 Password</button>
       <button id="reset">Clear data</button>
-      <button id="lockbtn" style="background:#fff;color:#6a4ce2;font-weight:700">🔒 Lock</button>
+      <button id="lockbtn" style="background:#fff;color:#0b6b6f;font-weight:700">🔒 Lock</button>
     </div>
   </div>
   <nav id="tabs">

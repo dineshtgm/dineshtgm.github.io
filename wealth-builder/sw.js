@@ -1,6 +1,6 @@
 // Wealth Builder service worker: makes the app open offline.
 // Your data is NOT here — it lives in the browser's localStorage and never passes through this file.
-const CACHE = "wealth-builder-v4";
+const CACHE = "wealth-builder-v5";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
