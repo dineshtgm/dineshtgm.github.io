@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wealth Builder</title>
+<script>try{var _p=localStorage.getItem("wealthBuilder.palette");document.documentElement.dataset.palette=_p||"azure";var _t=localStorage.getItem("wealthBuilder.v1.theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#dff0f1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon-192.png">
@@ -254,6 +255,52 @@ nav button.on{background:linear-gradient(180deg,#fff,color-mix(in srgb,#2bb3bd 1
 #lock{background-image:radial-gradient(800px 600px at 10% 10%,rgba(43,179,189,.45),transparent 65%),radial-gradient(800px 600px at 95% 20%,rgba(111,156,240,.42),transparent 65%),radial-gradient(700px 500px at 80% 100%,rgba(199,166,242,.4),transparent 65%),radial-gradient(700px 500px at 10% 100%,rgba(246,183,161,.4),transparent 65%),linear-gradient(160deg,#e3f1f2,#e7ecf8 50%,#f1e9f3)}
 .cal .d{background:rgba(255,255,255,.3)}
 .mini{background:rgba(255,255,255,.3)}
+
+/* ================= 5 palettes (data-palette on <html>) ================= */
+:root{--b1:#2bb3bd;--b2:#6f9cf0;--b3:#c7a6f2;--b4:#f6b7a1;--base1:#e3f1f2;--base2:#e7ecf8;--base3:#f1e9f3;--acc:#0a7f8a;--acc2:#2f6fd0}
+:root[data-palette="azure"]{--b1:#5aa9ff;--b2:#8b7cf6;--b3:#7dd3fc;--b4:#c4b5fd;--base1:#e7eefb;--base2:#edf0fb;--base3:#f1eefb;--acc:#0071e3;--acc2:#5e5ce6}
+:root[data-palette="emerald"]{--b1:#34c38f;--b2:#8fd3b8;--b3:#e9c46a;--b4:#a7d7c5;--base1:#e4f3ec;--base2:#edf5ec;--base3:#f6f1e2;--acc:#0f7a55;--acc2:#2a9d8f}
+:root[data-palette="graphite"]{--b1:#aeb8c4;--b2:#c9d1da;--b3:#d6cfc4;--b4:#c4cad2;--base1:#eaecef;--base2:#efeff1;--base3:#eeebe7;--acc:#1d1d1f;--acc2:#3a3a3c}
+:root[data-palette="sunrise"]{--b1:#ffb38a;--b2:#ff8fab;--b3:#ffd6a5;--b4:#c3aed6;--base1:#fbede4;--base2:#fbe8ee;--base3:#f3ebf6;--acc:#d9480f;--acc2:#c2255c}
+body,#lock{background-image:
+  radial-gradient(1000px 700px at 0% 0%,color-mix(in srgb,var(--b1) 40%,transparent),transparent 65%),
+  radial-gradient(900px 700px at 100% 0%,color-mix(in srgb,var(--b2) 36%,transparent),transparent 65%),
+  radial-gradient(900px 700px at 100% 100%,color-mix(in srgb,var(--b3) 34%,transparent),transparent 65%),
+  radial-gradient(900px 700px at 0% 100%,color-mix(in srgb,var(--b4) 34%,transparent),transparent 65%),
+  linear-gradient(160deg,var(--base1),var(--base2) 50%,var(--base3))}
+header{background:linear-gradient(90deg,color-mix(in srgb,var(--b1) 18%,var(--glass-strong)),color-mix(in srgb,var(--b2) 15%,var(--glass-strong)) 60%,color-mix(in srgb,var(--b3) 15%,var(--glass-strong)))}
+:root{--seg:color-mix(in srgb,var(--acc) 10%,transparent)}
+nav button.on{background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--b1) 12%,#fff))}
+.hbtns .acc,.go,.lockcard .big,dialog button.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-color:transparent}
+#demoBadge{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.add,.lk-links a{color:var(--acc)}
+input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.cal .d.today{border-color:var(--acc)}
+input[type=range]{accent-color:var(--acc)}
+/* dark versions: same hues, dimmer glows, lighter accent */
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) body,:root:where(:not([data-theme="light"])) #lock{background-image:
+  radial-gradient(1000px 700px at 0% 0%,color-mix(in srgb,var(--b1) 20%,transparent),transparent 65%),radial-gradient(900px 700px at 100% 0%,color-mix(in srgb,var(--b2) 18%,transparent),transparent 65%),
+  radial-gradient(900px 700px at 100% 100%,color-mix(in srgb,var(--b3) 15%,transparent),transparent 65%),radial-gradient(900px 700px at 0% 100%,color-mix(in srgb,var(--b4) 12%,transparent),transparent 65%),
+  linear-gradient(160deg,color-mix(in srgb,var(--b1) 7%,#0b0c0f),#0c0d10 50%,color-mix(in srgb,var(--b3) 7%,#0b0c0f))}
+  :root:where(:not([data-theme="light"])) header{background:linear-gradient(90deg,color-mix(in srgb,var(--b1) 12%,rgba(20,22,26,.7)),color-mix(in srgb,var(--b2) 10%,rgba(20,22,26,.7)) 60%,color-mix(in srgb,var(--b3) 10%,rgba(20,22,26,.7)))}
+  :root:where(:not([data-theme="light"])) nav button.on{background:rgba(255,255,255,.14)}
+  :root:where(:not([data-theme="light"])){--seg:color-mix(in srgb,var(--b1) 16%,transparent)}
+  :root:where(:not([data-theme="light"])) .add,:root:where(:not([data-theme="light"])) .lk-links a,:root:where(:not([data-theme="light"])) #demoBadge{color:color-mix(in srgb,var(--b1) 70%,#fff)}}
+:root[data-theme="dark"] body,:root[data-theme="dark"] #lock{background-image:
+  radial-gradient(1000px 700px at 0% 0%,color-mix(in srgb,var(--b1) 20%,transparent),transparent 65%),radial-gradient(900px 700px at 100% 0%,color-mix(in srgb,var(--b2) 18%,transparent),transparent 65%),
+  radial-gradient(900px 700px at 100% 100%,color-mix(in srgb,var(--b3) 15%,transparent),transparent 65%),radial-gradient(900px 700px at 0% 100%,color-mix(in srgb,var(--b4) 12%,transparent),transparent 65%),
+  linear-gradient(160deg,color-mix(in srgb,var(--b1) 7%,#0b0c0f),#0c0d10 50%,color-mix(in srgb,var(--b3) 7%,#0b0c0f))}
+:root[data-theme="dark"] header{background:linear-gradient(90deg,color-mix(in srgb,var(--b1) 12%,rgba(20,22,26,.7)),color-mix(in srgb,var(--b2) 10%,rgba(20,22,26,.7)) 60%,color-mix(in srgb,var(--b3) 10%,rgba(20,22,26,.7)))}
+:root[data-theme="dark"] nav button.on{background:rgba(255,255,255,.14)}
+:root[data-theme="dark"]{--seg:color-mix(in srgb,var(--b1) 16%,transparent)}
+:root[data-theme="dark"] .add,:root[data-theme="dark"] .lk-links a,:root[data-theme="dark"] #demoBadge{color:color-mix(in srgb,var(--b1) 70%,#fff)}
+:root[data-theme="dark"][data-palette="graphite"] .hbtns .acc,:root[data-theme="dark"][data-palette="graphite"] .go,:root[data-theme="dark"][data-palette="graphite"] .lockcard .big{background:#f5f5f7;color:#1d1d1f}
+/* style picker */
+.swatches{display:grid;gap:10px;margin:12px 0 4px}
+.sw{display:flex;align-items:center;gap:12px;border:1px solid var(--hair);border-radius:14px;padding:10px;cursor:pointer;background:rgba(255,255,255,.25);text-align:left;font:inherit;color:var(--text)}
+.sw.on{border:2px solid var(--acc)}
+.sw i{width:64px;height:40px;border-radius:10px;flex:none}
+.sw b{display:block}.sw span{font-size:12px;color:var(--text-2)}
 </style>
 </head>
 <body>
@@ -265,7 +312,8 @@ nav button.on{background:linear-gradient(180deg,#fff,color-mix(in srgb,#2bb3bd 1
       <button id="demo">Load demo data</button>
       <button id="export">⬇ Backup (encrypted)</button>
       <label>⬆ Restore backup<input type="file" id="import" accept=".wbvault,.json,application/json" hidden></label>
-      <button id="theme">◐ Theme</button>
+      <button id="style">🎨 Style</button>
+      <button id="theme">◐ Light/Dark</button>
       <button id="chpw">🔑 Password</button>
       <button id="reset">Clear data</button>
       <button id="lockbtn" class="acc">🔒 Lock</button>
@@ -466,6 +514,7 @@ nav button.on{background:linear-gradient(180deg,#fff,color-mix(in srgb,#2bb3bd 1
     <input type="file" id="lk-file" accept=".wbvault,.json,application/json" hidden>
   </div>
 </div>
+<dialog id="styledlg"><b>Choose a style</b><div class="swatches" id="swatches"></div><form method="dialog" class="row2"><button value="ok" class="pri">Done</button></form></dialog>
 <dialog id="pwdlg"><form method="dialog"><b id="pd-msg"></b><input type="password" id="pd-in" autocomplete="off"><div class="row2"><button value="cancel" formnovalidate>Cancel</button><button value="ok" class="pri" id="pd-ok">OK</button></div></form></dialog>
 <datalist id="dl-person"><option>Self</option><option>Spouse</option><option>Son</option><option>Daughter</option><option>Father</option><option>Mother</option><option>Family floater</option></datalist>
 <datalist id="dl-sector"><option>Banking &amp; finance</option><option>IT &amp; software</option><option>Energy</option><option>FMCG</option><option>Pharma &amp; health</option><option>Auto</option><option>Semiconductors</option><option>Metals &amp; mining</option><option>Telecom</option><option>Infrastructure</option><option>Index ETF</option></datalist>
@@ -847,6 +896,19 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigat
 if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
 
 function renderAll(){syncScalars();Object.keys(TABLES).forEach(renderTable);renderCurrent();}
+
+
+/* ---------- style picker ---------- */
+const PALETTES=[["ocean","Ocean","Teal, blue & lavender — calm and fresh","#2bb3bd","#6f9cf0","#c7a6f2"],
+ ["azure","Azure","Apple-style blue & violet — the most widely liked, 'trust' colours used by banks","#5aa9ff","#8b7cf6","#7dd3fc"],
+ ["emerald","Emerald","Green, mint & soft gold — growth and money","#34c38f","#8fd3b8","#e9c46a"],
+ ["graphite","Graphite","Neutral grey glass, black accents — the most minimal, Apple-like","#aeb8c4","#c9d1da","#d6cfc4"],
+ ["sunrise","Sunrise","Peach, rose & lilac — warm and friendly","#ffb38a","#ff8fab","#c3aed6"]];
+function renderSwatches(){const cur=document.documentElement.dataset.palette||"azure";
+  document.getElementById("swatches").innerHTML=PALETTES.map(p=>`<button type="button" class="sw${p[0]===cur?" on":""}" data-pal="${p[0]}"><i style="background:linear-gradient(135deg,${p[3]},${p[4]} 55%,${p[5]})"></i><div><b>${p[1]}</b><span>${p[2]}</span></div></button>`).join("");}
+document.getElementById("style").onclick=()=>{renderSwatches();document.getElementById("styledlg").showModal();};
+document.getElementById("swatches").addEventListener("click",e=>{const b=e.target.closest("[data-pal]");if(!b)return;
+  document.documentElement.dataset.palette=b.dataset.pal;try{localStorage.setItem("wealthBuilder.palette",b.dataset.pal);}catch(_){}renderSwatches();renderCurrent();});
 
 /* ---------- lock screen ---------- */
 const $=id=>document.getElementById(id);
