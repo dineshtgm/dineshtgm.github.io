@@ -18,6 +18,7 @@ const LOOK = {
   1: { bg: ["#f4f9ff", "#d6e7ff"], env: 1.0, bloom: [0.7, 0.4, 2.2], exp: 1.0, pcb: ["#1a5fae", "#0b3a78"], arrow: ["#ff3d1f", "#ff8a1c", "#ffd04a"], sinkTint: 0xdfe5ec, filmTint: 0xcfe6ff, shadow: "rgba(20,50,110,.38)" },
   2: { bg: ["#0c2a5c", "#04112b"], env: 0.55, bloom: [1.0, 0.5, 2.0], exp: 1.05, pcb: ["#145aa8", "#082a5c"], arrow: ["#ff3a10", "#ff7a14", "#ffc23a"], sinkTint: 0xc8d2de, filmTint: 0x9fd2ff, shadow: "rgba(0,0,0,.55)", rim: true },
   4: { bg: ["#13223a", "#04070e"], env: 0.6, bloom: [0, 0, 0], exp: 1.05, pcb: ["#1f7a3a", "#0b3f1d"], arrow: ["#ff3a10", "#ff7a14", "#ffc23a"], sinkTint: 0xb4bcc8, filmTint: 0xffc89a, shadow: "rgba(0,0,0,.6)", rim: true, fire: true },
+  7: { bg: ["#0c2a5c", "#04112b"], env: 0.55, bloom: [0, 0, 0], exp: 1.05, pcb: ["#145aa8", "#082a5c"], arrow: ["#ff3a10", "#ff7a14", "#ffc23a"], sinkTint: 0xffffff, filmTint: 0x9fd2ff, shadow: "rgba(0,0,0,.55)", rim: true, thermal: true },
   3: { bg: ["#f7f9fd", "#e3ebf7"], env: 0.95, bloom: [0.7, 0.4, 2.2], exp: 1.0, pcb: ["#1d5fa8", "#0c3870"], arrow: ["#e8141a", "#ff6a00", "#ffd200"], sinkTint: 0xffffff, filmTint: 0xd6ecff, shadow: "rgba(20,40,90,.32)", thermal: true },
 };
 
