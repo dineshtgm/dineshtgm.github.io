@@ -6,7 +6,7 @@ permalink: "/research-zoom/"
 sitemap: false
 kicker: "Preview"
 heading: "Zoom panel versions"
-lead: "Each card is the 30% panel that sits beside the cabinet. Version 6 is new."
+lead: "Each card is the 30% panel that sits beside the cabinet. Version 6 is the finished render."
 ---
 <section class="section"><div class="wrap"><div class="zv"><div><p class="vlab">Version 6 · Finished render, like your reference</p><aside class="zoom zoom--v6">
   <p class="zoom__k"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M8 10.5h5M10.5 8v5"/></svg>Zoom · processor <b>1</b></p>
@@ -16,17 +16,17 @@ lead: "Each card is the 30% panel that sits beside the cabinet. Version 6 is new
     <img src="{{ '/images/research/thermal-stack.webp' | relative_url }}" alt="Exploded view: heat sink, vapour chamber, polymer composite film and a hot processor on a circuit board" width="880" height="1100">
     <img class="zr__fl" src="{{ '/images/research/thermal-stack-flames.webp' | relative_url }}" alt="" aria-hidden="true">
     <span class="zr__hot" aria-hidden="true"></span><span class="zr__cy" aria-hidden="true"></span>
-    <span class="zrl" style="top:24.79%"><i></i>Heat sink</span>
-    <span class="zrl" style="top:46.35%"><i class="c"></i>Vapour chamber</span>
-    <span class="zrl zrl--me" style="top:56.44%"><i></i>Composite film<em>my research</em></span>
-    <span class="zrl" style="top:69.74%"><i class="h"></i>Hot chip</span>
+    <span class="zrl" style="top:21.67%"><i></i>Heat sink</span>
+    <span class="zrl" style="top:43.03%"><i class="c"></i>Vapour chamber</span>
+    <span class="zrl zrl--me" style="top:53.06%"><i></i>Composite film<em>my research</em></span>
+    <span class="zrl" style="top:67.95%"><i class="h"></i>Hot chip</span>
   </div>
   <ul class="zoom__t">
     <li><b class="zh">↑</b>Aligned 2D fillers carry heat through the film</li>
     <li><b class="zi">⊘</b>Stays electrically insulating</li>
     <li><b class="ze">≋</b>Absorbs EMI instead of reflecting it</li>
   </ul>
-</aside></div><div><p class="vlab">Version 5 · Realistic, like your reference</p><aside class="zoom zoom--v5">
+</aside></div><div><p class="vlab">Version 5 · Live 3D</p><aside class="zoom zoom--v5">
   <p class="zoom__k"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M8 10.5h5M10.5 8v5"/></svg>Zoom · processor <b>1</b></p>
   <h3 class="zoom__h">Where my composites work</h3>
   <p class="zoom__p">Between the hot chip and the heat sink sits a thin polymer film. It has to pull the heat out and keep the noise in.</p>
@@ -130,20 +130,14 @@ lead: "Each card is the 30% panel that sits beside the cabinet. Version 6 is new
 .pz>*{min-width:0}
 @media(max-width:1100px){.pz{grid-template-columns:1fr}.zoom__stage{min-height:460px}}
 
-.zv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
-.zv .zoom{min-height:760px}
-.zoom__stage{border-radius:16px;overflow:hidden;margin:8px 0 4px}
-.vlab{font:800 13px var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:#1d5fd6;margin:0 0 10px}
-@media(max-width:1100px){.zv{grid-template-columns:1fr}}
-
 .zr{position:relative;aspect-ratio:880/1100;border-radius:16px;overflow:hidden;background:#05080f;margin:10px 0 6px}
 .zr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
-.zr__fl{transform-origin:50.0% 67.62%;animation:zfl 2.6s ease-in-out infinite;mix-blend-mode:screen}
+.zr__fl{transform-origin:50.0% 65.58%;animation:zfl 2.6s ease-in-out infinite;mix-blend-mode:screen}
 @keyframes zfl{0%,100%{opacity:.55;transform:scaleY(1)}30%{opacity:.9;transform:scaleY(1.05)}55%{opacity:.65;transform:scaleY(.98)}80%{opacity:1;transform:scaleY(1.07)}}
 .zr__hot,.zr__cy{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen;transform:translate(-50%,-50%)}
-.zr__hot{left:50.0%;top:63.62%;width:62%;height:34%;background:radial-gradient(closest-side,rgba(255,170,80,.55),rgba(255,90,20,.18) 55%,transparent);animation:zhot 3.2s ease-in-out infinite}
+.zr__hot{left:50.0%;top:63.58%;width:70%;height:36%;background:radial-gradient(closest-side,rgba(255,170,80,.55),rgba(255,90,20,.18) 55%,transparent);animation:zhot 3.2s ease-in-out infinite}
 @keyframes zhot{0%,100%{opacity:.35}50%{opacity:.85}}
-.zr__cy{left:50.0%;top:45.1%;width:66%;height:22%;background:radial-gradient(closest-side,rgba(80,190,255,.45),rgba(60,150,255,.12) 60%,transparent);animation:zhot 4s ease-in-out infinite 1s}
+.zr__cy{left:50.0%;top:41.98%;width:66%;height:22%;background:radial-gradient(closest-side,rgba(80,190,255,.45),rgba(60,150,255,.12) 60%,transparent);animation:zhot 4s ease-in-out infinite 1s}
 .zrl{position:absolute;right:3%;transform:translateY(-50%);display:flex;align-items:center;gap:6px;font:700 11.5px var(--f-head);color:#eaf2ff;background:rgba(10,20,40,.55);border:1px solid rgba(160,200,255,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:99px;padding:4px 10px 4px 7px;white-space:nowrap}
 .zrl i{width:8px;height:8px;border-radius:50%;background:#c8d4e6}
 .zrl i.c{background:#4fc8ff;box-shadow:0 0 8px #4fc8ff}.zrl i.h{background:#ff6a1a;box-shadow:0 0 8px #ff6a1a}
@@ -151,6 +145,12 @@ lead: "Each card is the 30% panel that sits beside the cabinet. Version 6 is new
 .zrl--me i{background:#fff}
 .zrl--me em{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.22);border-radius:99px;padding:1px 6px}
 @media (prefers-reduced-motion:reduce){.zr__fl,.zr__hot,.zr__cy{animation:none}}
+
+.zv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.zv .zoom{min-height:760px}
+.zoom__stage{border-radius:16px;overflow:hidden;margin:8px 0 4px}
+.vlab{font:800 13px var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:#1d5fd6;margin:0 0 10px}
+@media(max-width:1100px){.zv{grid-template-columns:1fr}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module" src="{{ '/assets/stack3dr.js' | relative_url }}"></script>
