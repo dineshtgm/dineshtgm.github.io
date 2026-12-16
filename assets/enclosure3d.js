@@ -7,6 +7,7 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
 import { SMAAPass } from "three/addons/postprocessing/SMAAPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const smooth = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
@@ -23,16 +24,17 @@ function init(canvas) {
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color().setRGB(3, 3, 3);
+  scene.background = new THREE.Color().setRGB(1, 1, 1);
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.02).texture;
   scene.environmentIntensity = 0.55;
   const camera = new THREE.PerspectiveCamera(26, 1, 0.5, 60);
 
   /* ---------- lights: studio key + rim + red heat ---------- */
   scene.add(new THREE.HemisphereLight(0xffffff, 0x9aa3b0, 0.35));
-  const key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(-5, 7, 9); key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.blurSamples = 12;
-  Object.assign(key.shadow.camera, { left: -3.5, right: 3.5, top: 3.5, bottom: -3.5, near: 1, far: 30 }); key.shadow.bias = -0.0004; scene.add(key);
+  const lowSun = canvas.dataset.light === "low";
+  const key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(lowSun ? -9 : -5, lowSun ? 4.2 : 7, lowSun ? 6 : 9); key.castShadow = true;
+  key.shadow.mapSize.set(4096, 4096); key.shadow.radius = 9; key.shadow.blurSamples = 12;
+  Object.assign(key.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 40 }); key.shadow.bias = -0.0004; scene.add(key);
   const rim = new THREE.DirectionalLight(0xdfe9ff, 1.2); rim.position.set(7, 3, 2); scene.add(rim);
   const inside = new THREE.PointLight(0xffffff, 3, 6, 2); inside.position.set(0, -0.6, 2.2); scene.add(inside);
 
@@ -221,13 +223,23 @@ function init(canvas) {
   const hot = [-1.3, -0.65, 0, 0.65, 1.3].map((x) => { const a = arrow(0xff2d1a); a.userData.x = x; a.position.set(x, H / 2 + 0.4, 0.1); a.visible = false; return a; });
   const cool = [-1.0, -0.35, 0.3, 0.95].map((x) => { const a = arrow(0x1f6bff, 1.25); a.userData.x = x; a.rotation.z = -0.32; a.position.set(x, -H / 2 - 0.9, 1.5); a.visible = false; return a; });
   const rings = []; for (let i = 0; i < 3; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(1, 0.01, 8, 96), new THREE.MeshBasicMaterial({ color: 0xa259ff, transparent: true })); r.position.set(1.25, 0.55, Z0 + 0.5); scene.add(r); rings.push(r); fx.push(r); }
-  const cs = noShadow(add(new THREE.Mesh(new THREE.PlaneGeometry(6.5, 2.4), new THREE.MeshBasicMaterial({ map: radial([[0, "rgba(10,20,40,.45)"], [1, "rgba(10,20,40,0)"]]), transparent: true, depthWrite: false })), 0.2, -H / 2 - 0.07, 0.1)); cs.rotation.x = -Math.PI / 2;
+  const cs = noShadow(add(new THREE.Mesh(new THREE.PlaneGeometry(6.2, 3.4), new THREE.MeshBasicMaterial({ map: radial([[0, "rgba(10,20,40,.6)"], [.6, "rgba(10,20,40,.2)"], [1, "rgba(10,20,40,0)"]]), transparent: true, depthWrite: false })), 0.15, -H / 2 - 0.05, 0.55)); cs.rotation.x = -Math.PI / 2;
 
+  // second, weak light from behind/above whose shadow falls forward onto the floor in front of the cabinet
+  const back = new THREE.DirectionalLight(0xffffff, 0.35); back.position.set(lowSun ? -10 : 2, lowSun ? 3.5 : 9, lowSun ? -2 : -7); back.castShadow = true;
+  back.shadow.mapSize.set(2048, 2048); back.shadow.radius = 14; back.shadow.blurSamples = 16; back.shadow.bias = -0.0005;
+  Object.assign(back.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 40 }); scene.add(back);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: lowSun ? 0.34 : 0.26 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -H / 2 - 0.06; floor.receiveShadow = true; scene.add(floor);
   /* ---------- post-processing: ambient occlusion + SMAA ---------- */
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   const ao = new GTAOPass(scene, camera, 512, 512); ao.updateGtaoMaterial({ radius: 0.35, distanceExponent: 1.5, thickness: 1, scale: 1.1 }); ao.blendIntensity = 0.9; composer.addPass(ao);
   composer.addPass(new OutputPass());
+  // lift the tone-mapped background to pure white so it blends into the page, keeping shadows visible
+  composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null }, k: { value: 0.93 } },
+    vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: "uniform sampler2D tDiffuse; uniform float k; varying vec2 vUv; void main(){ vec4 c = texture2D(tDiffuse, vUv); gl_FragColor = vec4(min(c.rgb / k, vec3(1.0)), 1.0); }" }));
   composer.addPass(new SMAAPass(512, 512));
 
   /* ---------- anchors, lines, loop ---------- */
@@ -254,7 +266,9 @@ function init(canvas) {
     requestAnimationFrame(frame);
     const dt = Math.min(0.05, (now - last) / 1000); last = now; if (!visible) return; t += dt; resize();
     const k = t % CYC, heat = smooth(k / 5) * (1 - smooth((k - 8.6) / 1.2));
-    camera.position.set(2.6 + Math.sin(t * .2) * .3 + mx * 1.6, 1.1 - my * 1.2, 14.2); camera.lookAt(0.12, -0.15, 0);
+    const yaw = THREE.MathUtils.degToRad(+(canvas.dataset.yaw || 10.4) + Math.sin(t * .2) * 1.2 + mx * 6), pitch = THREE.MathUtils.degToRad(+(canvas.dataset.pitch || 4.4) - my * 5);
+    const R = +(canvas.dataset.dist || 14.5);
+    camera.position.set(0.12 + R * Math.sin(yaw) * Math.cos(pitch), -0.15 + R * Math.sin(pitch), R * Math.cos(yaw) * Math.cos(pitch)); camera.lookAt(0.12, -0.15, 0);
     fans.forEach((f, i) => { f.rotation.z -= dt * (8 + 26 * heat) * (i ? 1.07 : 1); });
     lidMat.emissive.setRGB(1.0 * heat, 0.25 * heat, 0.05 * heat); lidMat.emissiveIntensity = 1.2;
     tint.material.opacity = 0.05 + 0.28 * heat; tintFront.material.opacity = 0.03 + 0.2 * heat;
