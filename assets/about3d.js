@@ -126,6 +126,8 @@ function problem(ctx, hud) {
     r.rotation.x = Math.PI / 2; r.position.set(-2.1, 0.3, 1.0); scene.add(r); rings.push(r);
   }
   camera.position.set(4.6, 4.2, 5.2);
+  ctx.anchors = { cpu: new THREE.Vector3(0, 0.25, 0), power: new THREE.Vector3(-2.2, 0.5, -0.9), dense: new THREE.Vector3(-0.8, 0.06, 1.55), board: new THREE.Vector3(1.2, 0, 1.6),
+    rf: new THREE.Vector3(-2.1, 0.25, 1.0), io: new THREE.Vector3(1.9, 0.12, -1.1), xtalk: new THREE.Vector3(-0.85, 0.2, 0.6), hot: new THREE.Vector3(0, 1.4, 0) };
   return (t, dt) => {
     const k = t % CYCLE, heat = smooth(k / 5.5) * (1 - smooth((k - 7.6) / 1.2));
     lidMat.emissive.setRGB(1.0 * heat, 0.28 * heat, 0.08 * heat); lidMat.emissiveIntensity = 1.6;
@@ -185,6 +187,8 @@ function method(ctx, hud) {
   const RN = 60, rpos = new Float32Array(RN * 3); const rg = new THREE.BufferGeometry(); rg.setAttribute("position", new THREE.BufferAttribute(rpos, 3));
   const refl = new THREE.Line(rg, new THREE.LineBasicMaterial({ color: 0xc07bff, transparent: true, opacity: 0.35 })); scene.add(refl);
   camera.position.set(5.2, 2.6, 6.0);
+  ctx.anchors = { aligned: new THREE.Vector3(-1.3, -0.6, 1.4), network: new THREE.Vector3(-0.5, -1.1, 1.4), insul: new THREE.Vector3(0.6, -0.5, 1.4), sink: new THREE.Vector3(-0.6, -2.2, 1.5),
+    mxene: new THREE.Vector3(1.2, -0.9, 1.4), absorb: new THREE.Vector3(-2.2, -0.82, 1.0), gradient: new THREE.Vector3(2.3, -0.7, 0.6), chip: new THREE.Vector3(0.5, -0.02, 0.4) };
   return (t, dt) => {
     for (let i = 0; i < N; i++) {
       const p = seed[i]; p.o += dt * p.s * 0.55; if (p.o > 1) { p.o -= 1; p.x = -0.55 + Math.random() * 1.1; p.tx = -2.1 + Math.floor(Math.random() * 17) * 0.26; }
@@ -250,6 +254,8 @@ function trajectory(ctx, hud) {
   const dg = new THREE.BufferGeometry(); dg.setAttribute("position", new THREE.BufferAttribute(dp, 3));
   scene.add(new THREE.Points(dg, new THREE.PointsMaterial({ size: 0.04, color: 0x7fb8ff, transparent: true, opacity: 0.6 })));
   camera.position.set(0, 1.4, 9.6);
+  ctx.anchors = { phd: steps[0].p.clone().add(new THREE.Vector3(0, 0.3, 0)), award: steps[0].p.clone().add(new THREE.Vector3(0.6, 0.05, 0.6)), pubs: steps[0].p.clone().add(new THREE.Vector3(-0.5, 0, 0.6)),
+    postdoc: steps[1].p.clone().add(new THREE.Vector3(0, 0.3, 0)), bio: steps[2].p.clone().add(new THREE.Vector3(0, 0.4, 0)), multi: steps[2].p.clone().add(new THREE.Vector3(0.6, 0.05, 0.6)) };
   return (t) => {
     const k = (t % CYCLE) / CYCLE, f = smooth(k / 0.85);
     const p = curve.getPointAt(f); orb.position.copy(p); orbLight.position.copy(p);
@@ -266,6 +272,24 @@ document.querySelectorAll("canvas[data-scene]").forEach((canvas) => {
   const ctx = baseRenderer(canvas, bg);
   const hud = canvas.parentElement.querySelector(".hud") || document.createElement("div");
   const tick = build(ctx, hud);
+  // infographic leader lines: card → projected 3D anchor
+  const ig = canvas.closest(".ig"), lines = ig && ig.querySelector(".ig__lines"), cards = ig ? [...ig.querySelectorAll("[data-anchor]")] : [];
+  const pv = new THREE.Vector3();
+  function drawLines() {
+    const R = ig.getBoundingClientRect(), C = canvas.getBoundingClientRect();
+    if (window.innerWidth < 900) { lines.innerHTML = ""; return; }
+    let out = "";
+    cards.forEach((card) => {
+      const a = ctx.anchors[card.dataset.anchor]; if (!a) return;
+      pv.copy(a).project(ctx.camera);
+      const ax = C.left - R.left + (pv.x + 1) / 2 * C.width, ay = C.top - R.top + (1 - pv.y) / 2 * C.height;
+      const r = card.getBoundingClientRect(), left = card.closest(".ig__col--l") !== null;
+      const cx = left ? r.right - R.left : r.left - R.left, cy = r.top - R.top + r.height / 2;
+      const mx = left ? cx + 28 : cx - 28, on = card.classList.contains("is-on");
+      out += on ? `<path d="M${cx} ${cy}H${mx}L${ax} ${ay}" class="on"/><circle cx="${ax}" cy="${ay}" r="9" class="ring"/><circle cx="${ax}" cy="${ay}" r="5" class="on"/><circle cx="${cx}" cy="${cy}" r="3.5" class="on"/>` : `<circle cx="${ax}" cy="${ay}" r="3" class="dim"/>`;
+    });
+    lines.innerHTML = out;
+  }
   const base = ctx.camera.position.clone(); const look = new THREE.Vector3(0, canvas.dataset.scene === "method" ? -0.9 : canvas.dataset.scene === "trajectory" ? 0.5 : 0, 0);
   let mx = 0, my = 0, visible = true, last = performance.now(), t = 0;
   canvas.addEventListener("pointermove", (e) => { const r = canvas.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - 0.5; my = (e.clientY - r.top) / r.height - 0.5; });
@@ -286,6 +310,7 @@ document.querySelectorAll("canvas[data-scene]").forEach((canvas) => {
     ctx.camera.lookAt(look);
     tick(t, dt);
     ctx.composer.render();
+    if (ig && ctx.anchors) drawLines();
   }
   requestAnimationFrame(frame);
 });
