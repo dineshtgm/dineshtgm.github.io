@@ -143,7 +143,8 @@ function init(canvas) {
 
   /* ---------- power supply with real perforations ---------- */
   const hexAlpha = tex(512, 512, (g, w, h) => { g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.fillStyle = "#000"; const r = 13; for (let y = 8, row = 0; y < h; y += r * 1.62, row++) for (let x = 8 + (row % 2) * r * .95; x < w - 6; x += r * 1.9) { g.beginPath(); for (let k = 0; k < 6; k++) { const a = Math.PI / 3 * k + Math.PI / 6; g.lineTo(x + Math.cos(a) * r * .74, y + Math.sin(a) * r * .74); } g.fill(); } }, false);
-  const perf = new THREE.MeshStandardMaterial({ color: 0xc8ced5, metalness: 0.9, roughness: 0.3, roughnessMap: bmap, alphaMap: hexAlpha, alphaTest: 0.5, side: THREE.DoubleSide });
+  const hexMap = tex(512, 512, (g, w, h) => { g.fillStyle = "#c8ced5"; g.fillRect(0, 0, w, h); g.globalCompositeOperation = "destination-out"; const r = 13; for (let y = 8, row = 0; y < h; y += r * 1.62, row++) for (let x = 8 + (row % 2) * r * .95; x < w - 6; x += r * 1.9) { g.beginPath(); for (let k = 0; k < 6; k++) { const a = Math.PI / 3 * k + Math.PI / 6; g.lineTo(x + Math.cos(a) * r * .74, y + Math.sin(a) * r * .74); } g.fill(); } });
+  const perf = new THREE.MeshStandardMaterial({ map: hexMap, metalness: 0.9, roughness: 0.3, alphaTest: 0.5, side: THREE.DoubleSide });
   const psuSolid = new THREE.MeshStandardMaterial({ color: 0xc0c7cf, metalness: 0.9, roughness: 0.3, roughnessMap: bmap });
   const PX = -1.2, PY = -0.82, PZ = Z0 + 0.4, PW = 1.1, PH = 1.05, PD = 0.78;
   add(new THREE.Mesh(new THREE.BoxGeometry(PW - 0.06, PH - 0.06, PD - 0.06), new THREE.MeshStandardMaterial({ color: 0x15171a, roughness: 1 })), PX, PY, PZ);
@@ -200,7 +201,7 @@ function init(canvas) {
   const radial = (stops) => tex(256, 256, (g) => { const r = g.createRadialGradient(128, 128, 0, 128, 128, 128); stops.forEach(([o, c]) => r.addColorStop(o, c)); g.fillStyle = r; g.fillRect(0, 0, 256, 256); });
   const glowT = radial([[0, "rgba(255,90,30,1)"], [.45, "rgba(255,50,20,.45)"], [1, "rgba(255,40,20,0)"]]);
   const tintT = tex(16, 256, (g) => { const l = g.createLinearGradient(0, 0, 0, 256); l.addColorStop(0, "rgba(255,40,20,.95)"); l.addColorStop(.55, "rgba(255,70,30,.35)"); l.addColorStop(1, "rgba(255,70,30,0)"); g.fillStyle = l; g.fillRect(0, 0, 16, 256); });
-  const noShadow = (m) => { m.castShadow = false; m.receiveShadow = false; return m; };
+  const fx = []; const noShadow = (m) => { m.castShadow = false; m.receiveShadow = false; fx.push(m); return m; };
   const tint = noShadow(add(new THREE.Mesh(new THREE.PlaneGeometry(W - 0.25, H * 0.62), new THREE.MeshBasicMaterial({ map: tintT, transparent: true, depthWrite: false, opacity: 0 })), 0, H * 0.19, Z0 + 0.03));
   const tintFront = noShadow(add(new THREE.Mesh(new THREE.PlaneGeometry(W - 0.25, H * 0.5), new THREE.MeshBasicMaterial({ map: tintT, transparent: true, depthWrite: false, opacity: 0, blending: THREE.AdditiveBlending })), 0, H * 0.25, Z0 + 0.7));
   const cpuGlow = noShadow(add(new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.6), new THREE.MeshBasicMaterial({ map: glowT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })), 0.1, 0.25, Z0 + 0.36));
@@ -210,16 +211,16 @@ function init(canvas) {
   for (let i = 0; i < N; i++) seeds.push({ src: Math.random() < .6 ? [0.1, 0.3] : [-1.2, -0.3], o: Math.random(), s: rnd(.25, .6), dx: rnd(-.4, .4), z: rnd(.35, .9) });
   const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
   const pmat = new THREE.PointsMaterial({ size: 0.06, map: glowT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xff7a3a, opacity: 0 });
-  scene.add(new THREE.Points(pg, pmat));
+  const pts = new THREE.Points(pg, pmat); scene.add(pts); fx.push(pts);
   const streaks = []; for (let i = 0; i < 7; i++) { const pts = []; for (let k = 0; k < 20; k++) pts.push(new THREE.Vector3(Math.sin(k * .6) * 0.06, k * 0.05, 0));
-    const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.018, 6), new THREE.MeshBasicMaterial({ color: 0xff5a1f, transparent: true, opacity: 0, depthWrite: false })); m.position.set(-0.9 + i * 0.32, 0.85, Z0 + 0.7); scene.add(m); streaks.push(m); }
+    const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.018, 6), new THREE.MeshBasicMaterial({ color: 0xff5a1f, transparent: true, opacity: 0, depthWrite: false })); m.position.set(-0.9 + i * 0.32, 0.85, Z0 + 0.7); scene.add(m); streaks.push(m); fx.push(m); }
 
   /* ---------- airflow arrows, EMI rings, contact shadow ---------- */
   const arrowM = (c) => new THREE.MeshPhysicalMaterial({ color: c, emissive: c, emissiveIntensity: 0.35, roughness: 0.25, clearcoat: 1, transparent: true });
-  const arrow = (c, s = 1) => { const g = new THREE.Group(), m = arrowM(c); const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.5, 24), m); sh.position.y = -0.15; g.add(sh); const hd = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.26, 32), m); hd.position.y = 0.22; g.add(hd); g.scale.setScalar(s); g.userData.m = m; scene.add(g); return g; };
+  const arrow = (c, s = 1) => { const g = new THREE.Group(), m = arrowM(c); const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.5, 24), m); sh.position.y = -0.15; g.add(sh); const hd = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.26, 32), m); hd.position.y = 0.22; g.add(hd); g.scale.setScalar(s); g.userData.m = m; scene.add(g); fx.push(g); return g; };
   const hot = [-1.3, -0.65, 0, 0.65, 1.3].map((x) => { const a = arrow(0xff2d1a); a.userData.x = x; a.position.set(x, H / 2 + 0.4, 0.1); return a; });
   const cool = [-1.0, -0.35, 0.3, 0.95].map((x) => { const a = arrow(0x1f6bff, 1.25); a.userData.x = x; a.rotation.z = -0.32; a.position.set(x, -H / 2 - 0.9, 1.5); return a; });
-  const rings = []; for (let i = 0; i < 3; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(1, 0.01, 8, 96), new THREE.MeshBasicMaterial({ color: 0xa259ff, transparent: true })); r.position.set(1.25, 0.55, Z0 + 0.5); scene.add(r); rings.push(r); }
+  const rings = []; for (let i = 0; i < 3; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(1, 0.01, 8, 96), new THREE.MeshBasicMaterial({ color: 0xa259ff, transparent: true })); r.position.set(1.25, 0.55, Z0 + 0.5); scene.add(r); rings.push(r); fx.push(r); }
   const cs = noShadow(add(new THREE.Mesh(new THREE.PlaneGeometry(6.5, 2.4), new THREE.MeshBasicMaterial({ map: radial([[0, "rgba(10,20,40,.45)"], [1, "rgba(10,20,40,0)"]]), transparent: true, depthWrite: false })), 0.2, -H / 2 - 0.07, 0.1)); cs.rotation.x = -Math.PI / 2;
 
   /* ---------- post-processing: ambient occlusion + SMAA ---------- */
@@ -231,8 +232,9 @@ function init(canvas) {
 
   /* ---------- anchors, lines, loop ---------- */
   const A = (x, y, z) => new THREE.Vector3(x, y, z);
-  const anchors = { cpu: A(0.1, 0.25, Z0 + 0.3), power: A(-1.2, -0.82, PZ + PD / 2), dense: A(-1.78, 0.2, Z0 + 0.32), board: A(0.95, 0.78, Z0 + 0.18),
-                    rf: A(1.25, 0.6, Z0 + 0.45), io: A(0.5, RY, Z0 + 0.38), xtalk: A(1.58, 0.62, Z0 + 0.38), hot: A(0, H / 2 + 0.25, 0.1) };
+  const anchors = { cpu: A(0.1, 0.25, Z0 + 0.3), power: A(-1.2, -0.82, PZ + PD / 2), dense: A(-1.78, 0.2, Z0 + 0.32), board: A(-0.75, 0.62, Z0 + 0.18),
+                    rf: A(1.18, 0.62, Z0 + 0.45), io: A(0.5, RY, Z0 + 0.38), xtalk: A(1.58, 0.05, Z0 + 0.38), hot: A(0, H / 2 + 0.25, 0.1) };
+  window.__enc = { scene, camera, anchors, fx, THREE };
   const ig = canvas.closest(".ig"), lines = ig && ig.querySelector(".ig__lines"), cards = ig ? [...ig.querySelectorAll("[data-anchor]")] : [];
   const hud = canvas.parentElement.querySelector(".hud"), pv = new THREE.Vector3();
   let mx = 0, my = 0, t = 0, last = performance.now(), visible = true;
@@ -240,14 +242,12 @@ function init(canvas) {
   canvas.addEventListener("pointerleave", () => { mx = my = 0; });
   new IntersectionObserver((en) => { visible = en[0].isIntersecting; }).observe(canvas);
   function resize() { const w = canvas.clientWidth, h = canvas.clientHeight, pr = renderer.getPixelRatio(); if (canvas.width !== Math.floor(w * pr) || canvas.height !== Math.floor(h * pr)) { renderer.setSize(w, h, false); composer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); } }
+  // numbered markers that follow the 3D anchor points (no leader lines)
+  const markers = {}; canvas.parentElement.querySelectorAll(".mk[data-anchor]").forEach((m) => { markers[m.dataset.anchor] = m; });
   function lineSvg() {
-    if (!ig || window.innerWidth < 900) { if (lines) lines.innerHTML = ""; return; }
-    const R = ig.getBoundingClientRect(), C = canvas.getBoundingClientRect(); let out = "";
-    cards.forEach((card) => { const a = anchors[card.dataset.anchor]; if (!a) return; pv.copy(a).project(camera);
-      const ax = C.left - R.left + (pv.x + 1) / 2 * C.width, ay = C.top - R.top + (1 - pv.y) / 2 * C.height;
-      const r = card.getBoundingClientRect(), left = !!card.closest(".ig__col--l"), cx = (left ? r.right : r.left) - R.left, cy = r.top + r.height / 2 - R.top, m = left ? cx + 26 : cx - 26;
-      out += card.classList.contains("is-on") ? `<path d="M${cx} ${cy}H${m}L${ax} ${ay}" class="on"/><circle cx="${ax}" cy="${ay}" r="9" class="ring"/><circle cx="${ax}" cy="${ay}" r="5" class="on"/><circle cx="${cx}" cy="${cy}" r="3.5" class="on"/>` : `<path d="M${cx} ${cy}H${m}L${ax} ${ay}" class="dim"/><circle cx="${ax}" cy="${ay}" r="3" class="dim"/>`; });
-    lines.innerHTML = out;
+    if (lines) lines.innerHTML = "";
+    for (const [k, m] of Object.entries(markers)) { const a = anchors[k]; if (!a) continue; pv.copy(a).project(camera);
+      m.style.left = ((pv.x + 1) / 2 * 100) + "%"; m.style.top = ((1 - pv.y) / 2 * 100) + "%"; }
   }
   const CYC = 10;
   function frame(now) {
@@ -272,9 +272,6 @@ function init(canvas) {
     composer.render(); lineSvg();
   }
   requestAnimationFrame(frame);
-  let ci = 0; const step = () => { cards.forEach((c) => c.classList.remove("is-on")); if (cards.length) cards[ci++ % cards.length].classList.add("is-on"); };
-  cards.forEach((c, i) => c.addEventListener("mouseenter", () => { cards.forEach((x) => x.classList.remove("is-on")); c.classList.add("is-on"); ci = i + 1; }));
-  step(); setInterval(step, 2000);
 }
 
 const encCanvas = document.querySelector("canvas[data-scene='enclosure']");
