@@ -301,6 +301,8 @@ input[type=range]{accent-color:var(--acc)}
 .sw.on{border:2px solid var(--acc)}
 .sw i{width:64px;height:40px;border-radius:10px;flex:none}
 .sw b{display:block}.sw span{font-size:12px;color:var(--text-2)}
+#lock.pinmode #lk-pw{text-align:center;letter-spacing:.7em;font-size:28px;font-weight:600;padding-left:.7em}
+#lock.pinmode #lk-pw::placeholder{letter-spacing:.3em}
 </style>
 </head>
 <body>
@@ -314,6 +316,7 @@ input[type=range]{accent-color:var(--acc)}
       <label>⬆ Restore backup<input type="file" id="import" accept=".wbvault,.json,application/json" hidden></label>
       <button id="style" hidden>🎨 Style</button>
       <button id="theme">◐ Light/Dark</button>
+      <button id="pinbtn">🔢 PIN</button>
       <button id="chpw">🔑 Password</button>
       <button id="reset">Clear data</button>
       <button id="lockbtn" class="acc">🔒 Lock</button>
@@ -509,7 +512,7 @@ input[type=range]{accent-color:var(--acc)}
     <input type="password" id="lk-pw2" placeholder="Type the same password again" autocomplete="new-password" style="display:none">
     <button class="big" id="lk-go">Unlock</button>
     <div id="lk-err"></div>
-    <div class="lk-links"><a id="lk-open">Open a backup file</a><a id="lk-forgot">Forgot password?</a></div>
+    <div class="lk-links"><a id="lk-open">Open a backup file</a><a id="lk-usepw" style="display:none">Use family password</a><a id="lk-forgot">Forgot password?</a></div>
     <div class="lk-warn" id="lk-warn" style="display:none">⚠️ <b>There is no password reset.</b> Your data is encrypted with this password, so if it is forgotten the data cannot be opened by anyone — not even you. Write it down and keep it somewhere safe at home.</div>
     <input type="file" id="lk-file" accept=".wbvault,.json,application/json" hidden>
   </div>
@@ -836,7 +839,9 @@ document.getElementById("chpw").onclick=async()=>{const cur=await askPassword("C
   try{await unseal(readVault(),cur);}catch(_){alert("Current password is wrong.");return;}
   const p1=await askPassword("New password (at least 8 characters):");if(p1===null)return;if(p1.length<8){alert("Too short — use at least 8 characters.");return;}
   const p2=await askPassword("Type the new password again:");if(p2!==p1){alert("The two passwords didn't match. Nothing changed.");return;}
-  SALT=crypto.getRandomValues(new Uint8Array(16));KEYOBJ=await deriveKey(p1,SALT);await writeVault();
+  SALT=crypto.getRandomValues(new Uint8Array(16));KEYOBJ=await deriveKey(p1,SALT);PWMEM=p1;await writeVault();
+  if(readPin()){const np=await askPassword("Password changed. Enter a 4-digit PIN to keep using a PIN on this device (Cancel turns the PIN off):");
+    if(np&&/^\d{4}$/.test(np)&&!weakPin(np))await setPin(np);else localStorage.removeItem(PINW);}
   alert("Password changed. Old backup files still open with the OLD password — make a new backup now.");};
 document.getElementById("cal-prev").onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()-1,1);renderCal();};
 document.getElementById("cal-next").onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);renderCal();};
@@ -913,15 +918,26 @@ document.getElementById("swatches").addEventListener("click",e=>{const b=e.targe
 /* ---------- lock screen ---------- */
 const $=id=>document.getElementById(id);
 let lkMode="unlock", pending=null; // pending: {vault} or {plain}
+/* ---------- device PIN: wraps the family password; 5 wrong tries disables it ---------- */
+const PINW="wealthBuilder.pin",PIN_TRIES=5;let PWMEM=null;
+const readPin=()=>{try{return JSON.parse(localStorage.getItem(PINW));}catch(_){return null;}};
+const weakPin=p=>/^(\d)\1{3}$/.test(p)||["0123","1234","2345","3456","4567","5678","6789","9876","8765","7654","6543","5432","4321","3210","1212","1004","2580","0852"].includes(p);
+async function setPin(pin){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const k=await deriveKey(pin,salt);
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},k,te.encode(PWMEM)));localStorage.setItem(PINW,JSON.stringify({salt:b64(salt),iv:b64(iv),ct:b64(ct),fails:0}));}
+async function pinToPassword(pin){const w=readPin();const k=await deriveKey(pin,unb64(w.salt));return td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(w.iv)},k,unb64(w.ct)));}
 function lockUI(mode,sub){lkMode=mode;$("lock").classList.remove("hide");$("lk-err").textContent="";$("lk-pw").value="";$("lk-pw2").value="";
+  const pm=mode==="pin";$("lock").classList.toggle("pinmode",pm);$("lk-usepw").style.display=pm?"":"none";$("lk-open").style.display=pm?"none":"";
+  $("lk-pw").inputMode=pm?"numeric":"text";$("lk-pw").maxLength=pm?4:200;$("lk-pw").placeholder=pm?"••••":"Family password";
   const setup=mode==="setup";$("lk-pw2").style.display=setup?"":"none";$("lk-warn").style.display=setup?"":"none";
   $("lk-title").textContent=setup?"Create your family password":"Wealth Builder";
   $("lk-go").textContent=setup?"Create & encrypt":"Unlock";$("lk-forgot").style.display=setup?"none":"";
   $("lk-sub").textContent=sub||(setup?"Everyone in the family will use this password to open the app. Use at least 8 characters — a short sentence is best.":"Enter your family password.");
-  $("lk-pw").autocomplete=setup?"new-password":"current-password";setTimeout(()=>$("lk-pw").focus(),50);}
+  $("lk-pw").autocomplete=pm?"off":setup?"new-password":"current-password";
+  if(pm){$("lk-sub").textContent=sub||"Enter your 4-digit PIN.";$("lk-forgot").textContent="Forgot PIN?";}else $("lk-forgot").textContent="Forgot password?";
+  setTimeout(()=>$("lk-pw").focus(),50);}
 async function boot(){
   const v=readVault();
-  if(isVault(v))lockUI("unlock");
+  if(isVault(v))lockUI(readPin()?"pin":"unlock");
   else{let legacy=null;try{legacy=JSON.parse(localStorage.getItem(KEY));}catch(_){}
     if(looksPlain(legacy)){pending={plain:legacy};lockUI("setup","Your existing data was found. Create a family password to encrypt it — the unprotected copy will then be deleted.");}
     else lockUI("setup");}
@@ -929,20 +945,31 @@ async function boot(){
 $("lk-go").onclick=async()=>{
   const pw=$("lk-pw").value,btn=$("lk-go");$("lk-err").textContent="";
   if(!window.crypto||!crypto.subtle){$("lk-err").textContent="This browser can't encrypt. Open the app from its https:// link in Chrome, Edge or Safari.";return;}
+  if(lkMode==="pin"){
+    if(!/^\d{4}$/.test(pw)){$("lk-err").textContent="Enter 4 digits.";return;}
+    btn.disabled=true;btn.textContent="Unlocking…";
+    try{const real=await pinToPassword(pw);const r=await unseal(readVault(),real);KEYOBJ=r.key;SALT=r.salt;PWMEM=real;S=Object.assign(blank(),r.data);
+      const w=readPin();w.fails=0;localStorage.setItem(PINW,JSON.stringify(w));btn.disabled=false;unlocked();}
+    catch(_){btn.disabled=false;btn.textContent="Unlock";const w=readPin();if(!w){lockUI("unlock");return;}w.fails=(w.fails||0)+1;
+      if(w.fails>=PIN_TRIES){localStorage.removeItem(PINW);lockUI("unlock","Too many wrong PINs — the PIN has been switched off on this device. Enter your family password, then set a new PIN.");}
+      else{localStorage.setItem(PINW,JSON.stringify(w));$("lk-pw").value="";$("lk-err").textContent=`Wrong PIN. ${PIN_TRIES-w.fails} tr${PIN_TRIES-w.fails===1?"y":"ies"} left before the PIN is switched off.`;}}
+    return;}
   if(lkMode==="setup"){
     if(pw.length<8){$("lk-err").textContent="Use at least 8 characters.";return;}
     if(pw!==$("lk-pw2").value){$("lk-err").textContent="The two passwords don't match.";return;}
     btn.disabled=true;btn.textContent="Encrypting…";
-    SALT=crypto.getRandomValues(new Uint8Array(16));KEYOBJ=await deriveKey(pw,SALT);
+    SALT=crypto.getRandomValues(new Uint8Array(16));KEYOBJ=await deriveKey(pw,SALT);PWMEM=pw;
     S=Object.assign(blank(),(pending&&pending.plain)||{});await writeVault();
     localStorage.removeItem(KEY);pending=null;btn.disabled=false;unlocked();return;}
   if(lkMode==="file"){btn.disabled=true;btn.textContent="Opening…";
-    try{const r=await unseal(pending.vault,pw);KEYOBJ=r.key;SALT=r.salt;S=Object.assign(blank(),r.data);await writeVault();pending=null;btn.disabled=false;unlocked();}
+    try{const r=await unseal(pending.vault,pw);KEYOBJ=r.key;SALT=r.salt;PWMEM=pw;localStorage.removeItem(PINW);S=Object.assign(blank(),r.data);await writeVault();pending=null;btn.disabled=false;unlocked();}
     catch(_){btn.disabled=false;btn.textContent="Unlock";$("lk-err").textContent="Wrong password for this backup file.";}return;}
   btn.disabled=true;btn.textContent="Unlocking…";
-  try{const r=await unseal(readVault(),pw);KEYOBJ=r.key;SALT=r.salt;S=Object.assign(blank(),r.data);btn.disabled=false;unlocked();}
+  try{const r=await unseal(readVault(),pw);KEYOBJ=r.key;SALT=r.salt;PWMEM=pw;S=Object.assign(blank(),r.data);btn.disabled=false;unlocked();}
   catch(_){btn.disabled=false;btn.textContent="Unlock";$("lk-err").textContent="Wrong password.";$("lk-pw").select();}
 };
+$("lk-pw").addEventListener("input",e=>{if(lkMode==="pin"){e.target.value=e.target.value.replace(/\D/g,"").slice(0,4);if(e.target.value.length===4)$("lk-go").click();}});
+$("lk-usepw").onclick=()=>lockUI("unlock","Enter your family password.");
 ["lk-pw","lk-pw2"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter")$("lk-go").click();}));
 $("lk-open").onclick=()=>$("lk-file").click();
 $("lk-file").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;let d;try{d=JSON.parse(await f.text());}catch(_){$("lk-err").textContent="That file isn't a Wealth Builder backup.";return;}
@@ -950,10 +977,18 @@ $("lk-file").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!
   if(isVault(d)){pending={vault:d};lockUI("file","Enter the password this backup was saved with. It will become the password on this device.");$("lk-title").textContent="Open backup";}
   else if(looksPlain(d)){pending={plain:d};lockUI("setup","Old unencrypted backup loaded. Create a family password to protect it.");}
   else $("lk-err").textContent="That file isn't a Wealth Builder backup.";};
-$("lk-forgot").onclick=()=>{
-  if(prompt("Without the password your data cannot be opened. If you have a backup file, use “Open a backup file” with the password it was saved with.\n\nTo ERASE everything on this device and start again, type ERASE:")==="ERASE"){localStorage.removeItem(VAULT);localStorage.removeItem(KEY);location.reload();}};
+$("lk-forgot").onclick=()=>{if(lkMode==="pin"){lockUI("unlock","Forgot your PIN? Unlock with the family password, then set a new PIN with 🔢 PIN.");return;}
+  if(prompt("Without the password your data cannot be opened. If you have a backup file, use “Open a backup file” with the password it was saved with.\n\nTo ERASE everything on this device and start again, type ERASE:")==="ERASE"){localStorage.removeItem(VAULT);localStorage.removeItem(KEY);localStorage.removeItem(PINW);location.reload();}};
 function unlocked(){$("lock").classList.add("hide");renderAll();bumpIdle();}
-async function lockNow(){clearTimeout(saveT);await writeVault();KEYOBJ=null;SALT=null;S=blank();location.reload();}
+async function lockNow(){clearTimeout(saveT);await writeVault();KEYOBJ=null;SALT=null;PWMEM=null;S=blank();location.reload();}
+$("pinbtn").onclick=async()=>{
+  if(readPin()){if(confirm("A PIN is set on this device.\n\nOK = change the PIN\nCancel = keep it")){}else{if(confirm("Switch the PIN OFF on this device? You'll unlock with the family password instead."))localStorage.removeItem(PINW);return;}}
+  if(!PWMEM){alert("Lock and unlock once with the family password first, then set the PIN.");return;}
+  const p1=await askPassword("New 4-digit PIN for THIS device:");if(p1===null)return;
+  if(!/^\d{4}$/.test(p1)){alert("The PIN must be exactly 4 digits.");return;}
+  if(weakPin(p1)){alert("That PIN is too easy to guess (like 1234 or 0000). Choose another.");return;}
+  const p2=await askPassword("Type the PIN again:");if(p2!==p1){alert("The PINs didn't match. Nothing changed.");return;}
+  await setPin(p1);alert("PIN set on this device. The app will ask for it when it locks. Backups still use your family password.");};
 /* auto-lock after 10 minutes without activity */
 let idleT=null;const IDLE_MIN=10;
 function bumpIdle(){clearTimeout(idleT);if(KEYOBJ)idleT=setTimeout(lockNow,IDLE_MIN*60000);}
