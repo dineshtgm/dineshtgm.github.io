@@ -1,0 +1,24 @@
+---
+layout: "default"
+title: "Stats colour options"
+slug: "home"
+permalink: "/stats-colors/"
+sitemap: false
+kicker: "Preview"
+heading: "Home stats: number colours"
+lead: "Pick one for the numbers row on the home page."
+---
+<section class="section"><div class="wrap scw"><div class="sc "><p class="tgl">Option 1 · Current · blue gradient</p><div class="stats">{% for s in site.data.profile.stats %}<div class="stat"><span class="snum">{{ s.value }}<i>{{ s.suffix }}</i></span><span class="stat__lbl">{{ s.label }}</span></div>{% endfor %}</div></div><div class="sc o2"><p class="tgl">Option 2 · Bright white with soft blue glow</p><div class="stats">{% for s in site.data.profile.stats %}<div class="stat"><span class="snum">{{ s.value }}<i>{{ s.suffix }}</i></span><span class="stat__lbl">{{ s.label }}</span></div>{% endfor %}</div></div><div class="sc o3"><p class="tgl">Option 3 · Site gradient (orange → yellow → blue → violet)</p><div class="stats">{% for s in site.data.profile.stats %}<div class="stat"><span class="snum">{{ s.value }}<i>{{ s.suffix }}</i></span><span class="stat__lbl">{{ s.label }}</span></div>{% endfor %}</div></div><div class="sc o4"><p class="tgl">Option 4 · Alternating heat orange / electric blue (matches tagline)</p><div class="stats">{% for s in site.data.profile.stats %}<div class="stat"><span class="snum">{{ s.value }}<i>{{ s.suffix }}</i></span><span class="stat__lbl">{{ s.label }}</span></div>{% endfor %}</div></div><div class="sc o5"><p class="tgl">Option 5 · White numbers, coloured + sign</p><div class="stats">{% for s in site.data.profile.stats %}<div class="stat"><span class="snum">{{ s.value }}<i>{{ s.suffix }}</i></span><span class="stat__lbl">{{ s.label }}</span></div>{% endfor %}</div></div><div class="sc o6"><p class="tgl">Option 6 · Neon cyan glow</p><div class="stats">{% for s in site.data.profile.stats %}<div class="stat"><span class="snum">{{ s.value }}<i>{{ s.suffix }}</i></span><span class="stat__lbl">{{ s.label }}</span></div>{% endfor %}</div></div></div></section>
+<style>
+.snum{display:block;font:800 clamp(1.8rem,3vw,2.4rem)/1.2 var(--f-head);letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.scw{display:grid;gap:18px}.sc{background:radial-gradient(900px 300px at 80% 0%,rgba(61,139,255,.18),transparent 60%),#071a3a;border-radius:18px;padding:22px 30px 26px}
+.sc .stats{margin-top:0;border-top:0;padding-top:.6rem}
+.sc .snum i{font-style:normal}
+.tgl{font:800 12px var(--f-head);letter-spacing:.14em;text-transform:uppercase;color:#8fb4e8;margin:0}
+.o2 .snum{background:none;color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 0 14px rgba(90,160,255,.55)}
+.o3 .snum{background:linear-gradient(90deg,#ff8a4c,#ffcf4a 38%,#6fb0ff 68%,#9b8cff);-webkit-background-clip:text;background-clip:text}
+.o4 .stat:nth-child(odd) .snum{background:none;color:#ff9a3c;-webkit-text-fill-color:#ff9a3c;text-shadow:0 0 6px rgba(255,120,30,.6),0 0 16px rgba(255,70,0,.35)}
+.o4 .stat:nth-child(even) .snum{background:none;color:#8ff4ff;-webkit-text-fill-color:#8ff4ff;text-shadow:0 0 6px rgba(60,200,255,.7),0 0 16px rgba(40,130,255,.45)}
+.o5 .snum{background:none;color:#fff;-webkit-text-fill-color:#fff}.o5 .snum i{color:#ff9a3c;-webkit-text-fill-color:#ff9a3c}
+.o6 .snum{background:none;color:#8ff4ff;-webkit-text-fill-color:#8ff4ff;text-shadow:0 0 6px rgba(60,200,255,.85),0 0 18px rgba(40,130,255,.55)}
+</style>

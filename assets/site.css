@@ -499,3 +499,4 @@ a.cline:hover .cline__ic--brand{background:#fff;border-color:#b9c9e2}
 
 .hero__links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem;justify-content:stretch}.hero__links a{flex-direction:column;justify-content:center;gap:.3rem;padding:.55rem .3rem;border-radius:12px;white-space:normal;text-align:center;font-size:.72rem;line-height:1.2}.hero__links .hl__ic{width:20px;height:20px}.hero__links .hl__ic svg{width:18px;height:18px}
 .hero__links a{min-width:0}@media(max-width:520px){.hero__links{gap:.3rem}.hero__links a{font-size:.6rem;padding:.5rem .15rem}}
+.stats__note{text-align:center}
