@@ -1,11 +1,12 @@
 {
-  "name": "Wealth Builder",
-  "short_name": "Wealth",
+  "id": "/gd-wealth/",
+  "name": "GD Wealth",
+  "short_name": "GD Wealth",
   "description": "Net worth, budget, goals, insurance, stocks and gold tracker. Data stays on your device.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#e3f1f2",
+  "background_color": "#e7eefb",
   "theme_color": "#e7eefb",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
