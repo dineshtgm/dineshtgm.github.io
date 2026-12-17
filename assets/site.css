@@ -496,3 +496,6 @@ a.cline:hover .cline__ic--brand{background:#fff;border-color:#b9c9e2}
 .hero__headline em{font-weight:800;letter-spacing:-.015em}
 .hero__headline em.hl-heat{background:none;color:#ff8a3d;-webkit-text-fill-color:#ff8a3d}.hero__headline em.hl-emi{background:none;color:#2fb4ff;-webkit-text-fill-color:#2fb4ff}
 .hero__headline em.hl-heat{color:#ff9a3c;-webkit-text-fill-color:#ff9a3c;text-shadow:0 0 6px rgba(255,120,30,.75),0 0 18px rgba(255,70,0,.45)}.hero__headline em.hl-emi{color:#8ff4ff;-webkit-text-fill-color:#8ff4ff;text-shadow:0 0 6px rgba(60,200,255,.85),0 0 18px rgba(40,130,255,.55)}
+
+.hero__links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem;justify-content:stretch}.hero__links a{flex-direction:column;justify-content:center;gap:.3rem;padding:.55rem .3rem;border-radius:12px;white-space:normal;text-align:center;font-size:.72rem;line-height:1.2}.hero__links .hl__ic{width:20px;height:20px}.hero__links .hl__ic svg{width:18px;height:18px}
+.hero__links a{min-width:0}@media(max-width:520px){.hero__links{gap:.3rem}.hero__links a{font-size:.6rem;padding:.5rem .15rem}}
