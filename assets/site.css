@@ -73,9 +73,9 @@ em{font-style:normal;color:#1d5fd6}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem}
 .chip{font-size:.75rem;padding:.3rem .75rem;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#d6e2ee;background:rgba(255,255,255,.04)}
 .hero__links{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin-top:1.2rem;font-size:.8rem}
-.hero__links a{display:inline-flex;align-items:center;gap:.45rem;color:#dbe8f8;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(160,195,255,.22);border-radius:99px;padding:.28rem .65rem .28rem .3rem;transition:.2s;white-space:nowrap}.hero__links a:hover{background:rgba(255,255,255,.14);border-color:rgba(160,195,255,.5)}
-.hl__ic{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;flex:none}.hl__ic svg{width:14px;height:14px;display:block}
-.fl__a{display:inline-flex;align-items:center;gap:.4rem}.fl__a .hl__ic{width:18px;height:18px}.fl__a .hl__ic svg{width:12px;height:12px}
+.hero__links a{display:inline-flex;align-items:center;gap:.45rem;color:#dbe8f8;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(160,195,255,.22);border-radius:99px;padding:.32rem .7rem .32rem .55rem;transition:.2s;white-space:nowrap}.hero__links a:hover{background:rgba(255,255,255,.14);border-color:rgba(160,195,255,.5)}
+.hl__ic{display:inline-grid;place-items:center;width:18px;height:18px;flex:none;color:var(--teal)}.hl__ic svg{width:16px;height:16px;display:block}.hl__ic svg,.hl__ic svg *{fill:currentColor!important}.hero__links a:hover .hl__ic,.fl__a:hover .hl__ic{color:#fff}
+.fl__a{display:inline-flex;align-items:center;gap:.4rem}.fl__a .hl__ic{width:16px;height:16px}.fl__a .hl__ic svg{width:14px;height:14px}
 .stats{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:1rem;margin-top:3.2rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.1)}
 .stat{text-align:center}
 .stat__num{display:block;font:800 clamp(1.8rem,3vw,2.4rem)/1.2 var(--f-head);letter-spacing:-.02em;font-variant-numeric:tabular-nums;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
