@@ -490,3 +490,4 @@ a.cline:hover .cline__ic--brand{background:#fff;border-color:#b9c9e2}
 @keyframes letterOpen{0%{opacity:0;transform:scale(.15) translateY(20px)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.qa.is-throwing .qa__fly,.qa.is-throwing .qa__swing,.qa__bubble.from-letter{animation:none}}
 @media (max-width:600px){.qa__fly{right:20px;bottom:4px}}
+.hero__deg{font-size:.55em;letter-spacing:-.01em;margin-left:.05em;white-space:nowrap}
