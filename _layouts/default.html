@@ -49,7 +49,7 @@
     </div>
     <div class="sitefoot__links">
       <a href="mailto:{{ p.email }}">{{ p.email }}</a>
-      {% for l in p.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a>{% endfor %}
+      {% for l in p.links %}<a class="fl__a" href="{{ l.url }}" target="_blank" rel="noopener"><span class="hl__ic">{{ site.data.brand[l.name] }}</span>{{ l.name }}</a>{% endfor %}
     </div>
   </div>
   <div class="wrap foot">

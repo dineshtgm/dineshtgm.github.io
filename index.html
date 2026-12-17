@@ -23,7 +23,7 @@ layout: default
         {% if p.photo != "" %}<img src="{{ '/images/' | append: p.photo | relative_url }}" alt="Photo of {{ p.name }}">{% else %}<span class="avatar__initials">{{ p.initials }}</span>{% endif %}
       </div>
       <div class="chips">{% for t in p.tags %}<span class="chip">{{ t }}</span>{% endfor %}</div>
-      <div class="hero__links">{% for l in p.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a>{% endfor %}</div>
+      <div class="hero__links">{% for l in p.links %}<a href="{{ l.url }}" target="_blank" rel="noopener"><span class="hl__ic">{{ site.data.brand[l.name] }}</span>{{ l.name }}</a>{% endfor %}</div>
     </div>
   </div>
   <div class="wrap">
