@@ -494,3 +494,4 @@ a.cline:hover .cline__ic--brand{background:#fff;border-color:#b9c9e2}
 @media(min-width:700px){.hero__name{white-space:nowrap;font-size:clamp(2rem,3.7vw,3.4rem)}}
 .hero__headline em{background:linear-gradient(90deg,#ff8a4c,#ffcf4a 38%,#6fb0ff 68%,#9b8cff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero__headline em{font-weight:800;letter-spacing:-.015em}
+.hero__headline em.hl-heat{background:none;color:#ff8a3d;-webkit-text-fill-color:#ff8a3d}.hero__headline em.hl-emi{background:none;color:#2fb4ff;-webkit-text-fill-color:#2fb4ff}
