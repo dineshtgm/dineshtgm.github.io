@@ -1,0 +1,14 @@
+---
+layout: "default"
+title: "Cabinet shadow versions"
+slug: "research"
+permalink: "/research-shadow/"
+sitemap: false
+kicker: "Preview"
+heading: "Cabinet table shadow: three versions"
+lead: "Only the shadow under the cabinet changes. Pick one."
+---
+<section class="section"><div class="wrap"><div class="shv">
+{% for v in (1..3) %}<figure><p class="vlab">Version {{ v }} · {% case v %}{% when 1 %}Soft ambient shadow{% when 2 %}Contact shadow + soft halo{% else %}Directional, falls back-right{% endcase %}</p><img src="{{ '/images/research/cabinet-cool-s' | append: v | append: '.webp' | relative_url }}" alt="Cabinet shadow version {{ v }}"></figure>{% endfor %}
+</div></div></section>
+<style>.shv{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.shv figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}.shv img{width:100%;display:block}.vlab{font:800 13px var(--f-head);letter-spacing:.1em;text-transform:uppercase;color:#1d5fd6;margin:0 0 8px}@media(max-width:900px){.shv{grid-template-columns:1fr}}</style>
