@@ -1,7 +1,7 @@
 {
-  "id": "/gd-wealth/",
-  "name": "GD Wealth",
-  "short_name": "GD Wealth",
+  "id": "/wealthhub/",
+  "name": "WealthHUB",
+  "short_name": "WealthHUB",
   "description": "Net worth, budget, goals, insurance, stocks and gold tracker. Data stays on your device.",
   "start_url": "./",
   "scope": "./",

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GD Wealth has moved</title>
-<meta http-equiv="refresh" content="0; url=../gd-wealth/">
+<title>Moved to WealthHUB</title>
+<meta http-equiv="refresh" content="0; url=../wealthhub/">
 <script>
-if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>{if(r.scope.includes("/wealth-builder/"))r.unregister();}));}
-location.replace("../gd-wealth/");
+if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>{if(!r.scope.includes("/wealthhub/"))r.unregister();}));}
+location.replace("../wealthhub/");
 </script></head>
-<body style="font-family:system-ui;padding:40px;text-align:center">Wealth Builder is now <b>GD Wealth</b>. <a href="../gd-wealth/">Open GD Wealth →</a><br><br>Your data is safe — it opens automatically there.</body></html>
+<body style="font-family:system-ui;padding:40px;text-align:center">This app is now <b>WealthHUB</b>. <a href="../wealthhub/">Open WealthHUB →</a><br><br>Your data is safe — it opens there automatically.</body></html>
