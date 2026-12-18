@@ -67,6 +67,7 @@
   }
   if (more) more.addEventListener("click", function(){ expanded = true; apply(); });
   q.addEventListener("input", apply);
+  try { var qq = new URLSearchParams(location.search).get("q"); if (qq){ q.value = qq; expanded = true; } } catch(e){}
   document.querySelectorAll(".filter").forEach(function(b){
     b.addEventListener("click", function(){
       document.querySelectorAll(".filter").forEach(function(x){ x.classList.remove("is-on"); });
@@ -270,17 +271,22 @@
   var base = qa.dataset.base.replace(/\/$/, "");
   var fab = document.getElementById("qaFab"), panel = document.getElementById("qaPanel"), body = document.getElementById("qaBody");
   var OPTIONS = [
-    { i:"📄", t:"Recent papers",                 a:"Here are my latest publications, newest first.",                      u:"/publications/#year-2026" },
-    { i:"⭐", t:"Selected work & highlights",     a:"These are my key papers, with journal covers and figures.",           u:"/publications/#publications" },
-    { i:"🔬", t:"Research areas",                a:"Here is an overview of my research themes and methods.",              u:"/research/" },
-    { i:"💼", t:"Experience & education",        a:"Here is my research experience, education and awards.",               u:"/experience/" },
-    { i:"📝", t:"Editorial & reviewing service", a:"Here are my editorial roles, peer reviewing and talks.",              u:"/service/" },
-    { i:"🤝", t:"Collaborate or contact me",     a:"I'd be glad to hear from you. You can send me a message here.",       u:"/contact/" }
+    { i:"📄", t:"Latest papers",                 a:"Here are Dinesh's newest papers, freshest first. 📚",                                   u:"/publications/#year-2026" },
+    { i:"📥", t:"Get a paper PDF",               a:"Easy! Find the paper and press <b>Request PDF</b> under it. Dinesh usually replies within 12 hours. ✉️", u:"/publications/#publications" },
+    { i:"🔬", t:"Research areas",                a:"Here's what he works on: heat-conducting and EMI-absorbing polymer composites.",       u:"/research/" },
+    { i:"💰", t:"Funded projects",               a:"Here are his NRF grant as PI and the projects he works on.",                          u:"/#funding" },
+    { i:"💼", t:"Experience & education",        a:"Here's his research path, education and awards.",                                      u:"/experience/" },
+    { i:"📝", t:"Editorial & reviewing",         a:"Here are his editorial roles, peer reviewing and talks.",                              u:"/service/" },
+    { i:"🤝", t:"Collaborate or contact",        a:"He'd love to hear from you! You can send him a message here. 💌",                      u:"/contact/" }
   ];
+
   var started = false;
   function scrollDown(){ body.scrollTop = body.scrollHeight; }
-  function say(html, me){ var d = document.createElement("div"); d.className = "qa__msg" + (me ? " qa__msg--me" : ""); d.innerHTML = html; body.appendChild(d); scrollDown(); return d; }
-  function typing(ms, then){ var t = document.createElement("div"); t.className = "qa__typing"; t.innerHTML = "<span></span><span></span><span></span>"; body.appendChild(t); scrollDown(); setTimeout(function(){ t.remove(); then(); }, ms); }
+  var mini = (document.querySelector(".qa__face") || {}).outerHTML || "";
+  function say(html, me){ var d = document.createElement("div"); d.className = "qa__msg" + (me ? " qa__msg--me" : ""); d.innerHTML = html;
+    if (me){ body.appendChild(d); } else { var r = document.createElement("div"); r.className = "qa__row"; r.innerHTML = '<span class="qa__mini">' + mini + '</span>'; r.appendChild(d); body.appendChild(r); }
+    scrollDown(); return d; }
+  function typing(ms, then){ var t = document.createElement("div"); t.className = "qa__typing"; t.innerHTML = '<span class="qa__mini">' + mini + '</span><em>Nabi is typing</em><span></span><span></span><span></span>'; body.appendChild(t); scrollDown(); setTimeout(function(){ t.remove(); then(); }, ms); }
   function menu(){
     var w = document.createElement("div"); w.className = "qa__opts";
     OPTIONS.forEach(function(o){
@@ -295,9 +301,9 @@
     w.remove(); say(o.t, true);
     typing(600, function(){
       say(o.a);
-      var a = document.createElement("a"); a.className = "qa__opt"; a.href = base + o.u; a.innerHTML = "<i>➜</i>Take me there";
+      var a = document.createElement("a"); a.className = "qa__opt qa__go"; a.href = base + o.u; a.innerHTML = "<i>🐾</i>Take me there";
       var back = document.createElement("button"); back.className = "qa__opt"; back.type = "button"; back.innerHTML = "<i>↺</i>Something else";
-      back.addEventListener("click", function(){ box.remove(); say("Something else", true); typing(400, function(){ say("Sure, what would you like to see?"); menu(); }); });
+      back.addEventListener("click", function(){ box.remove(); say("Something else", true); typing(400, function(){ say("Sure! Where shall I take you next?"); menu(); }); });
       var box = document.createElement("div"); box.className = "qa__opts"; box.appendChild(a); box.appendChild(back);
       body.appendChild(box); scrollDown();
     });
@@ -305,13 +311,16 @@
   function start(){
     if (started) return; started = true;
     typing(500, function(){
-      say("Hi 👋 Thanks for visiting. I'm Dinesh, a materials scientist working on polymer composites for thermal management and EMI shielding.");
-      typing(700, function(){ say("What would you like to see?"); menu(); });
+      say("Meow! 👋 I'm <b>Nabi</b>, Dinesh's helper cat. He makes polymer composites that <b>conduct heat</b> and <b>absorb electromagnetic noise</b>.");
+      typing(700, function(){ say("Tap a button and I'll show you the way, or search his papers below. 🐾"); menu(); });
     });
   }
   function open(){ panel.hidden = false; qa.classList.add("is-open"); fab.setAttribute("aria-expanded","true"); start(); }
   function close(){ panel.hidden = true; qa.classList.remove("is-open"); fab.setAttribute("aria-expanded","false"); }
   fab.addEventListener("click", function(){ panel.hidden ? open() : close(); });
+  var sf = document.getElementById("qaSearch");
+  if (sf) sf.addEventListener("submit", function(e){ e.preventDefault(); var v = document.getElementById("qaQ").value.trim(); if (!v) return;
+    say(v, true); typing(450, function(){ say("Sniffing through the papers for “" + v.replace(/[<>&]/g,"") + "”… 🔎"); setTimeout(function(){ location.href = base + "/publications/?q=" + encodeURIComponent(v) + "#publications"; }, 700); }); });
   document.getElementById("qaClose").addEventListener("click", function(){ close(); try{ sessionStorage.setItem("qaDismissed","1"); }catch(e){} });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !panel.hidden) close(); });
   // on arrival the cat peeks up from the bottom edge, jumps up, then offers help
