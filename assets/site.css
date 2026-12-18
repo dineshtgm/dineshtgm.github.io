@@ -649,3 +649,8 @@ a.cline:hover .cline__ic--brand{background:#fff;border-color:#b9c9e2}
 .grant--pi .grant__logo--clear{background:none;border:0;box-shadow:none;padding:0;width:auto;height:auto;max-width:260px;display:block}
 .grant--pi .grant__logo--clear img{display:block;width:100%;height:auto;max-height:none}
 @media(max-width:600px){.grant--pi .grant__logo--clear{max-width:220px}.grant__pi{font-size:.78rem;padding:.4rem .85rem}}
+
+/* stop phone browsers from enlarging small text */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.hl__t{display:block;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:520px){.hero__links a{font-size:.58rem;line-height:1.15;padding:.5rem .12rem;gap:.25rem}.hero__links .hl__ic{width:18px;height:18px}.hero__links .hl__ic svg{width:16px;height:16px}}
