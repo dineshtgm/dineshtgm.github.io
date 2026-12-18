@@ -682,3 +682,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .pg__logo{box-sizing:border-box;overflow:hidden}.pg__logo img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;display:block}
 .pg__logo{display:flex;align-items:center;justify-content:center}.pg__logo img{width:100%;height:32px}@media(max-width:520px){.pg__logo img{height:26px}}
 .pg{grid-template-columns:100px minmax(0,1fr) auto}.pg__logo{width:100px;height:68px;padding:6px 8px;border-radius:12px}.pg__logo img{height:52px}@media(max-width:520px){.pg{grid-template-columns:72px minmax(0,1fr)}.pg__logo{width:72px;height:52px;padding:5px}.pg__logo img{height:40px}}
+/* Publications: larger, sharper journal covers */
+.pub .jtile--img{width:120px;height:160px;border-radius:8px;box-shadow:0 8px 22px -8px rgba(14,27,44,.35),0 0 0 1px rgba(14,27,44,.06)!important}
+.pub .jtile--img img{image-rendering:auto;transform:translateZ(0);backface-visibility:hidden}
+.pub:hover .jtile--img img{transform:scale(1.03)}
+@media (max-width:760px){.pub .jtile--img{width:84px;height:112px}}
