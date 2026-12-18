@@ -702,3 +702,4 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .cform__status.ok{color:#15803d}.cform__status.err{color:#b91c1c}
 .cform__cap{margin:.4rem 0 .8rem;min-height:78px}
 @media(max-width:400px){.cform__cap{transform:scale(.9);transform-origin:left top}}
+.rq__time{display:inline-block;margin-right:.25rem;font-weight:700;color:#1d5bd8}
