@@ -528,3 +528,4 @@ a.cline:hover .cline__ic--brand{background:#fff;border-color:#b9c9e2}
 .about{grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr)}.about__side,.about__side .covers{min-width:0}.about__side .covers{overflow:hidden}@media(max-width:960px){.about{grid-template-columns:1fr}}
 .about__bio{display:flex;flex-direction:column}.about__bio .acta{margin-top:auto}.about__bio .astep:last-of-type{margin-bottom:2rem}.about__side .covers{padding:.9rem 0}
 .about__side .covers{background:transparent;border-top:0}
+.cv{width:104px}.cv img{width:104px;height:139px;border-radius:6px}.cv span{max-width:104px;font-size:.68rem}.covers__track{gap:1rem}
