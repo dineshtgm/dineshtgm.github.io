@@ -311,7 +311,7 @@
   function start(){
     if (started) return; started = true;
     typing(500, function(){
-      say("Meow! 👋 I'm <b>Nabi</b>, Dinesh's helper cat. He makes polymer composites that <b>conduct heat</b> and <b>absorb electromagnetic noise</b>.");
+      say("Meow! 👋 I'm <b>Nabi</b>, Dr. Dinesh's personal assistant. He makes polymer composites that <b>conduct heat</b> and <b>absorb electromagnetic noise</b>.");
       typing(700, function(){ say("Tap a button below, or <b>type any question</b>, like “What is his research?” or “How can I get a PDF?” 🐾"); menu(); });
     });
   }
