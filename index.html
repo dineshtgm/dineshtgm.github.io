@@ -67,7 +67,7 @@ layout: default
       </ol>
       <a class="link-arrow" href="{{ '/publications/' | relative_url }}">All publications →</a>
       <div class="covers">
-        <h3 class="side__title">Published in</h3>
+        
         {%- assign seen = "" -%}{%- capture tiles -%}{%- for pub in site.data.publications -%}{%- assign jn = site.data.journals[pub.journal] -%}{%- if jn and jn.cover != "" and jn.cover -%}{%- assign key = "|" | append: jn.cover | append: "|" -%}{%- unless seen contains key -%}{%- assign seen = seen | append: key -%}<a class="cv" href="{{ '/publications/' | relative_url }}" title="{{ pub.journal }}"><img src="{{ '/images/covers/' | append: jn.cover | relative_url }}" alt="{{ pub.journal }} cover" loading="lazy"><span>{{ jn.abbr }}</span></a>{%- endunless -%}{%- endif -%}{%- endfor -%}{%- endcapture -%}
         <div class="covers__view"><div class="covers__track">{{ tiles }}<span aria-hidden="true" class="covers__dup">{{ tiles }}</span></div></div>
       </div>
