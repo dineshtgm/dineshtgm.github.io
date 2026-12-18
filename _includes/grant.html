@@ -1,10 +1,25 @@
 {%- assign g = site.data.grants[0] -%}
-<div class="grant reveal">
-  <div class="grant__logo">{% if g.logo != "" %}<img src="{{ '/images/logos/' | append: g.logo | relative_url }}" alt="{{ g.funder }} logo">{% else %}<span class="grant__mark">{{ g.funder_short }}</span>{% endif %}</div>
-  <div class="grant__body">
-    <p class="grant__k"><span class="grant__role">{{ g.role }}</span> · Funded project · {{ g.period }}</p>
-    <h3 class="grant__t">{{ g.title }}</h3>
-    <p class="grant__ko" lang="ko">{{ g.title_ko }}</p>
-    <p class="grant__m">{{ g.funder }} · {{ g.program }} · Grant no. {{ g.number }} · {{ g.host }}</p>
+<div class="fund">
+  <div class="fund__col reveal">
+    <p class="fund__h"><span class="fund__dot fund__dot--pi"></span>Principal Investigator</p>
+    <div class="grant grant--pi">
+      <div class="grant__logo"><img src="{{ '/images/logos/' | append: g.logo | relative_url }}" alt="{{ g.funder }} logo"></div>
+      <p class="grant__k">{{ g.period }} · Ongoing</p>
+      <h3 class="grant__t">{{ g.title }}</h3>
+      <p class="grant__ko" lang="ko">{{ g.title_ko }}</p>
+      <p class="grant__m">{{ g.funder }} · {{ g.program }}<br>Grant no. {{ g.number }} · {{ g.host }}</p>
+    </div>
+  </div>
+  <div class="fund__col reveal">
+    <p class="fund__h"><span class="fund__dot"></span>Participating Researcher</p>
+    <ul class="plist2">
+      {%- for q in site.data.grants offset:1 %}
+      <li class="pg">
+        <span class="pg__logo">{% if q.logo != "" %}<img src="{{ '/images/logos/' | append: q.logo | relative_url }}" alt="{{ q.funder_short }}">{% else %}<b>{{ q.funder_short }}</b>{% endif %}</span>
+        <div><p class="pg__t">{{ q.title }}</p><p class="pg__m">{{ q.funder }} · {{ q.program }} · {{ q.number }}</p></div>
+        <span class="pg__s">Ongoing</span>
+      </li>
+      {%- endfor %}
+    </ul>
   </div>
 </div>
