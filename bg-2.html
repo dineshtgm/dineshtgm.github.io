@@ -1,0 +1,95 @@
+---
+layout: default
+permalink: "/bg-2/"
+sitemap: false
+---
+<style>body{background:radial-gradient(900px 600px at 10% 20%,rgba(61,139,255,.13),transparent 60%),radial-gradient(800px 600px at 95% 55%,rgba(255,138,61,.09),transparent 60%),radial-gradient(900px 700px at 30% 95%,rgba(122,107,255,.08),transparent 60%),linear-gradient(180deg,#f7faff,#eef3fb);background-attachment:fixed}.section--tint{background:rgba(255,255,255,.45);backdrop-filter:blur(2px)}</style>
+<div style="position:fixed;left:14px;bottom:14px;z-index:99;background:#0f2a66;color:#fff;font:800 12px var(--f-head);letter-spacing:.08em;padding:6px 12px;border-radius:99px">VERSION 2 · SOFT GLASSY COLOUR GLOW</div>
+{%- assign p = site.data.profile -%}
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="home">
+  <canvas class="net" aria-hidden="true"></canvas>
+  <div class="wrap hero__grid">
+    <div class="hero__text reveal">
+      <p class="kicker">{{ p.kicker }}</p>
+      <h1 class="hero__name">{{ p.name }}<span class="hero__deg">, Ph.D.</span></h1>
+      <p class="hero__headline">{{ p.headline }}</p>
+      <p class="hero__pos">{{ p.position }}</p>
+      {% if p.badge != "" %}<p class="badge"><span class="badge__star">★</span><span>{{ p.badge }}</span></p>{% endif %}
+      <div class="hero__btns">
+        <a class="btn btn--grad" href="{{ '/research/' | relative_url }}">Explore research</a>
+        {% if p.cv_pdf != "" %}<a class="btn btn--ghost" href="{{ '/files/' | append: p.cv_pdf | relative_url }}" target="_blank" rel="noopener">↓ Download CV</a>{% endif %}
+        <a class="btn btn--ghost" href="mailto:{{ p.email }}">Contact me</a>
+      </div>
+    </div>
+    <div class="hero__card reveal">
+      <div class="avatar">
+        {% if p.photo != "" %}<img src="{{ '/images/' | append: p.photo | relative_url }}" alt="Photo of {{ p.name }}">{% else %}<span class="avatar__initials">{{ p.initials }}</span>{% endif %}
+      </div>
+      <div class="chips">{% for t in p.tags %}<span class="chip">{{ t }}</span>{% endfor %}</div>
+      <div class="hero__links">{% for l in p.links %}<a href="{{ l.url }}" target="_blank" rel="noopener"><span class="hl__ic">{{ site.data.brand[l.name] }}</span>{{ l.name }}</a>{% endfor %}</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      {% for s in p.stats %}<div class="stat"><span class="stat__num" data-count="{{ s.value }}" data-suffix="{{ s.suffix }}">{{ s.value }}{{ s.suffix }}</span><span class="stat__lbl">{{ s.label }}</span></div>{% endfor %}
+    </div>
+    <p class="stats__note">{{ p.stats_note }}</p>
+  </div>
+</section>
+
+<!-- ===================== NEWS TICKER ===================== -->
+<div class="ticker" aria-label="News">
+  <span class="ticker__label">News</span>
+  <div class="ticker__track"><div class="ticker__move">
+    {% for n in site.data.news %}<span class="ticker__item"><b>{{ n.date }}</b> {{ n.text }}</span>{% endfor %}
+    {% for n in site.data.news %}<span class="ticker__item" aria-hidden="true"><b>{{ n.date }}</b> {{ n.text }}</span>{% endfor %}
+  </div></div>
+</div>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="section" id="about">
+  <div class="wrap about">
+    <div class="about__bio reveal">
+      <p class="eyebrow">About</p>
+      <h2 class="h2 about__h">Engineering <em>filler architecture</em> in polymer matrices to govern thermal transport and electromagnetic wave interference</h2>
+      {% assign steps = "Problem|Method|Trajectory" | split: "|" %}
+      {% for para in p.bio %}<div class="astep"><div class="astep__n">0{{ forloop.index }}</div><div><h4 class="astep__h">{{ steps[forloop.index0] }}</h4><p>{{ para }}</p></div><div class="mg" aria-hidden="true">{% case forloop.index %}{% when 1 %}<svg viewBox="0 0 80 80"><path class="mg__w" d="M9 32q-5 8 0 16M71 32q5 8 0 16"/><path class="mg__w mg__w2" d="M4 28q-7 12 0 24M76 28q7 12 0 24"/><path class="mg__h" d="M36 12c0-3 3-3 3-7M44 12c0-3 3-3 3-7"/><g transform="translate(16 16) scale(2)" fill="none" stroke="#1d5bd8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10H7z"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></g></svg>{% when 2 %}<svg viewBox="0 0 80 80"><path class="mg__a" d="M40 76V68"/><path class="mg__a" d="M40 12V3M36.5 6.5L40 3l3.5 3.5"/><g transform="translate(16 16) scale(2)" fill="none" stroke="#1d5bd8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/></g></svg>{% else %}<svg viewBox="0 0 80 80"><circle cx="56" cy="26" r="3.5" fill="#f3a36b"/><circle class="mg__p" cx="56" cy="26" r="4.5" fill="none" stroke="#f3a36b" stroke-width="1.5"/><g transform="translate(16 16) scale(2)" fill="none" stroke="#1d5bd8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h4v-5h4v-4h4V5h4"/><path d="M16 5h4v4"/></g></svg>{% endcase %}</div></div>{% endfor %}
+      <div class="acta"><p>{{ p.callout }}</p><a class="btn btn--grad" href="{{ '/contact/' | relative_url }}">Get in touch</a></div>
+    </div>
+    <aside class="about__side reveal">
+      <h3 class="side__title">Latest publications</h3>
+      <ol class="latest">
+        {% for pub in site.data.publications limit:4 %}
+        <li><span class="latest__n">{{ forloop.index }}</span><div>
+          <span class="latest__meta">{{ pub.year }} {% if pub.new %}<span class="tag tag--hot">New</span>{% else %}<span class="tag tag--recent">Recent</span>{% endif %}</span>
+          <a href="{% if pub.link != '' %}{{ pub.link }}{% else %}https://scholar.google.com/scholar?q={{ pub.title | url_encode }}{% endif %}" target="_blank" rel="noopener">{{ pub.title }}</a>
+          {% assign jn = site.data.journals[pub.journal] %}
+          <span class="latest__j"><i>{{ pub.journal }}</i>{% if pub.details %}, {{ pub.details }}{% endif %} ({{ pub.year }})</span>
+          {% if jn and jn.jif %}<span class="metrics metrics--side"><span class="m m--if">IF {{ jn.jif }}</span><span class="m m--q">{{ jn.quartile }}</span><span class="m m--pct">JCR top {{ 100 | minus: jn.pct | round: 1 }}%</span></span>{% endif %}</div></li>
+        {% endfor %}
+      </ol>
+      <a class="link-arrow" href="{{ '/publications/' | relative_url }}">All publications →</a>
+      <div class="covers">
+        
+        {%- assign seen = "" -%}{%- capture tiles -%}{%- for pub in site.data.publications -%}{%- assign jn = site.data.journals[pub.journal] -%}{%- if jn and jn.cover != "" and jn.cover -%}{%- assign key = "|" | append: jn.cover | append: "|" -%}{%- unless seen contains key -%}{%- assign seen = seen | append: key -%}<a class="cv" href="{{ '/publications/' | relative_url }}" title="{{ pub.journal }}"><img src="{{ '/images/covers/' | append: jn.cover | relative_url }}" alt="{{ pub.journal }} cover" loading="lazy"><span>{{ jn.abbr }}</span></a>{%- endunless -%}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+        <div class="covers__view"><div class="covers__track">{{ tiles }}<span aria-hidden="true" class="covers__dup">{{ tiles }}</span></div></div>
+      </div>
+    </aside>
+
+  </div>
+</section>
+
+
+<!-- ===================== EXPLORE ===================== -->
+<section class="section section--tint">
+  <div class="wrap">
+    <p class="eyebrow">Explore</p>
+    <h2 class="h2">More about my <em>work</em></h2>
+    <div class="explore">
+      <a class="xcard" href="{{ '/research/' | relative_url }}"><img src="{{ '/assets/art/thermal.svg' | relative_url }}" alt=""><span class="xcard__t">Research</span><span class="xcard__d">Six directions in thermal and EMI composites</span><span class="xcard__go">→</span></a>
+      <a class="xcard" href="{{ '/publications/' | relative_url }}"><img src="{{ '/assets/art/network.svg' | relative_url }}" alt=""><span class="xcard__t">Publications</span><span class="xcard__d">{{ site.data.publications | size }} papers, searchable and filterable</span><span class="xcard__go">→</span></a>
+      <a class="xcard" href="{{ '/experience/' | relative_url }}"><img src="{{ '/assets/art/energy.svg' | relative_url }}" alt=""><span class="xcard__t">Experience</span><span class="xcard__d">Education, mentoring and talks</span><span class="xcard__go">→</span></a>
+    </div>
+  </div>
+</section>
