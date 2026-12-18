@@ -567,3 +567,9 @@ a.cline:hover .cline__ic--brand{background:#fff;border-color:#b9c9e2}
 @keyframes mgp{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.4);opacity:0}}
 @media(max-width:600px){.astep{grid-template-columns:44px minmax(0,1fr) 64px}.mg{width:64px;height:64px}.mg svg{width:54px;height:54px}.astep__i svg{width:28px;height:28px}}
 @media(prefers-reduced-motion:reduce){.mg__w,.mg__h,.mg__a,.mg__p{animation:none}}
+
+/* numbers back on the left, icon + slight graphic on the right */
+.astep{grid-template-columns:64px minmax(0,1fr) 84px}
+.mg svg{width:76px;height:76px;overflow:visible}
+.mg__p{transform-box:fill-box;transform-origin:center}
+@media(max-width:600px){.astep{grid-template-columns:46px minmax(0,1fr) 64px}.mg svg{width:58px;height:58px}}
