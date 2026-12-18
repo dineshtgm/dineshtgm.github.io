@@ -10,6 +10,19 @@
 # Your name (D. Mani) is highlighted automatically.
 # ============================================================
 - year: 2026
+  title: 'Multi-responsive intelligent electronic platforms via interface engineering of MXene: Utilizing structurally robust Korean traditional paper'
+  authors: D. Mani, D. Tsogbayar, J. Lee, M. Yasir, T. Hwang, Y. Kim, H. Jang, S. Kim, S. Oh, Y.D. Park, S.-R. Kim, D.-H. Kim, H.S. Lee
+  journal: Journal of Materials Science & Technology
+  details: "In press"
+  first_author: true
+  type: article
+  cites: 0
+  new: true
+  accepted: true
+  link: https://doi.org/10.1016/j.jmst.2026.11.092
+  featured: true
+
+- year: 2026
   title: 'Design rules for key factors governing two-dimensional MXenes (Mn+1XnTx) in photovoltaic performance: from etching chemistry to programmable interfacial engineering'
   authors: M. Rostami, H. Jang, D. Mani, V. Magdum, D. Tsogbayar, M. Abdi-Jalebi, H.S. Lee, et al.
   journal: Progress in Materials Science

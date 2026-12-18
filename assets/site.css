@@ -586,3 +586,5 @@ a.cline:hover .cline__ic--brand{background:#fff;border-color:#b9c9e2}
 .t-end{opacity:0;animation:ten 3.2s ease-in-out infinite}
 @keyframes ten{0%,50%{opacity:0}58%,85%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.t-draw{animation:none;stroke-dashoffset:0}.t-end{animation:none;opacity:1}}
+
+.tag--acc{background:#16a34a;color:#fff;letter-spacing:.08em;box-shadow:0 0 0 0 rgba(22,163,74,.5);animation:accPulse 1.6s ease-out infinite}@keyframes accPulse{to{box-shadow:0 0 0 8px rgba(22,163,74,0)}}
