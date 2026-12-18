@@ -700,3 +700,5 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .rq__paper{margin:.2rem 0 1rem;padding:.7rem .9rem;background:#f2f6fd;border-left:3px solid #1d5bd8;border-radius:8px;font:600 .88rem/1.45 var(--f-head);color:#13213d}
 .rq__note{margin:.6rem 0 0;font-size:.76rem;color:#6b7a94}
 .cform__status.ok{color:#15803d}.cform__status.err{color:#b91c1c}
+.cform__cap{margin:.4rem 0 .8rem;min-height:78px}
+@media(max-width:400px){.cform__cap{transform:scale(.9);transform-origin:left top}}

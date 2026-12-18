@@ -125,6 +125,7 @@ lead: "Peer-reviewed articles and reviews on thermally conductive and EMI-shield
     </div>
     <label>Affiliation<input type="text" name="affiliation" placeholder="University / company (optional)" autocomplete="organization"></label>
     <label>Message<textarea name="message" rows="3" placeholder="Optional note"></textarea></label>
+    <div class="h-captcha cform__cap" data-captcha="true"></div>
     <button class="btn btn--grad cform__btn" type="submit">Send request</button>
     <p class="cform__status" id="rqStatus" role="status"></p>
     <p class="rq__note">Your email is sent only to me, so I can reply with the paper.</p>
@@ -138,10 +139,11 @@ lead: "Peer-reviewed articles and reviews on thermally conductive and EMI-shield
   function close(){m.hidden=true;document.body.style.overflow=''}
   document.addEventListener('click',function(e){var b=e.target.closest('.reqpdf');if(b){open(b.dataset.title,b.dataset.ref)}else if(e.target.closest('[data-close]')){close()}});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
-  f.addEventListener('submit',function(e){e.preventDefault();var btn=f.querySelector('button[type=submit]');btn.disabled=true;st.textContent='Sending…';
+  f.addEventListener('submit',function(e){e.preventDefault();var cap=f.querySelector('[name=h-captcha-response]');if(!cap||!cap.value){st.textContent='Please complete the "I am human" check first.';st.className='cform__status err';return}var btn=f.querySelector('button[type=submit]');btn.disabled=true;st.textContent='Sending…';
     fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){return r.json()}).then(function(d){
-      if(d.success){st.textContent='Thank you! Your request was sent. I will email you the PDF soon.';st.className='cform__status ok';f.reset();setTimeout(close,2600)}
+      if(d.success){st.textContent='Thank you! Your request was sent. I will email you the PDF soon.';st.className='cform__status ok';f.reset();if(window.hcaptcha)try{hcaptcha.reset()}catch(x){};setTimeout(close,2600)}
       else{st.textContent='Sorry, it did not send. Please email {{ p.email }}.';st.className='cform__status err'}
-    }).catch(function(){st.textContent='Sorry, it did not send. Please email {{ p.email }}.';st.className='cform__status err'}).finally(function(){btn.disabled=false})});
+    }).catch(function(){st.textContent='Sorry, it did not send. Please email {{ p.email }}.';st.className='cform__status err'}).finally(function(){btn.disabled=false;if(window.hcaptcha&&!st.className.match(/ok/))try{hcaptcha.reset()}catch(x){}})});
 })();
 </script>
+<script src="https://web3forms.com/client/script.js" async defer></script>

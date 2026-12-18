@@ -248,13 +248,15 @@
   var st=document.getElementById("cformStatus"), b=f.querySelector("button[type=submit]");
   f.addEventListener("submit",function(e){
     e.preventDefault();
+    var cap=f.querySelector("[name=h-captcha-response]");
+    if(!cap||!cap.value){st.className="cform__status err"; st.textContent="Please complete the \"I am human\" check first."; return;}
     var d=new FormData(f), t=d.get("topic");
     if(t) d.set("subject","Website: "+t);
     b.disabled=true; st.className="cform__status"; st.textContent="Sending…";
     fetch(f.action,{method:"POST",body:d,headers:{Accept:"application/json"}})
       .then(function(r){return r.json();})
       .then(function(r){
-        if(r.success){f.reset(); st.className="cform__status ok"; st.textContent="Thank you! Your message has been sent. I'll reply soon.";}
+        if(r.success){f.reset(); if(window.hcaptcha)try{hcaptcha.reset();}catch(x){} st.className="cform__status ok"; st.textContent="Thank you! Your message has been sent. I'll reply soon.";}
         else throw new Error(r.message||"Error");
       })
       .catch(function(){st.className="cform__status err"; st.innerHTML="Sorry, the message could not be sent. Please email me directly at <a href=\"mailto:"+(f.dataset.mail||"dineshtgm@gmail.com")+"\">dineshtgm@gmail.com</a>.";})
