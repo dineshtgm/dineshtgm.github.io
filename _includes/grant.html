@@ -1,9 +1,10 @@
 {%- assign g = site.data.grants[0] -%}
 <div class="fund">
   <div class="fund__col reveal">
-    <p class="fund__h"><span class="fund__dot fund__dot--pi"></span>Principal Investigator</p>
+    <p class="fund__h fund__h--pi"><span class="fund__dot fund__dot--pi"></span>As Principal Investigator</p>
     <div class="grant grant--pi">
       <div class="grant__logo"><img src="{{ '/images/logos/' | append: g.logo | relative_url }}" alt="{{ g.funder }} logo"></div>
+      <p class="grant__pi"><span class="grant__star">★</span>Principal Investigator · Lead</p>
       <p class="grant__k">{{ g.period }} · Ongoing</p>
       <h3 class="grant__t">{{ g.title }}</h3>
       <p class="grant__ko" lang="ko">{{ g.title_ko }}</p>
@@ -11,7 +12,7 @@
     </div>
   </div>
   <div class="fund__col reveal">
-    <p class="fund__h"><span class="fund__dot"></span>Participating Researcher</p>
+    <p class="fund__h"><span class="fund__dot"></span>As Participating Researcher</p>
     <ul class="plist2">
       {%- for q in site.data.grants offset:1 %}
       <li class="pg">
