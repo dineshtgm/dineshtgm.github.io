@@ -50,7 +50,11 @@ layout: default
       <p class="eyebrow">About</p>
       <h2 class="h2 about__h">Engineering <em>filler architecture</em> in polymer matrices to govern thermal transport and electromagnetic wave interference</h2>
       {% assign steps = "Problem|Method|Trajectory" | split: "|" %}
-      {% for para in p.bio %}<div class="astep"><div class="astep__n">0{{ forloop.index }}</div><div><h4 class="astep__h">{{ steps[forloop.index0] }}</h4><p>{{ para }}</p></div></div>{% endfor %}
+      {% for para in p.bio %}<div class="astep"><div class="astep__n">0{{ forloop.index }}</div><div><h4 class="astep__h">{{ steps[forloop.index0] }}</h4><p>{{ para }}</p></div>
+        <div class="agx" aria-hidden="true">{% case forloop.index %}
+        {% when 1 %}<img src="{{ '/images/research/cabinet-cool.webp' | relative_url }}" alt="" loading="lazy"><img class="agx__b" src="{{ '/images/research/cabinet-hot.webp' | relative_url }}" alt="" loading="lazy"><span class="agx__t">Heat + EMI</span>
+        {% when 2 %}<img class="agx__z" src="{{ '/images/research/thermal-stack-light.webp' | relative_url }}" alt="" loading="lazy"><img class="agx__b agx__z" src="{{ '/images/research/emi-shield-2.webp' | relative_url }}" alt="" loading="lazy"><span class="agx__t">Filler architecture</span>
+        {% else %}<svg class="agx__tl" viewBox="0 0 160 170"><defs><linearGradient id="tlg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d8bff"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><path d="M24 22 V148" stroke="#d6e2f5" stroke-width="4" stroke-linecap="round"/><path class="tl__run" d="M24 22 V148" stroke="url(#tlg)" stroke-width="4" stroke-linecap="round" pathLength="1"/><g class="tl__n"><circle cx="24" cy="26" r="8" fill="#3d8bff"/><text x="42" y="22">Ph.D. 2025</text><text class="s" x="42" y="36">KNUT, Chungju</text></g><g class="tl__n" style="animation-delay:.8s"><circle cx="24" cy="85" r="8" fill="#7a6bff"/><text x="42" y="81">Postdoc</text><text class="s" x="42" y="95">Hanyang ERICA</text></g><g class="tl__n" style="animation-delay:1.6s"><circle cx="24" cy="144" r="8" fill="#ff8a3d"/><circle class="tl__pulse" cx="24" cy="144" r="8" fill="none" stroke="#ff8a3d" stroke-width="2"/><text x="42" y="140">Next</text><text class="s" x="42" y="154">Green, multifunctional</text></g></svg>{% endcase %}</div></div>{% endfor %}
       <div class="acta"><p>{{ p.callout }}</p><a class="btn btn--grad" href="{{ '/contact/' | relative_url }}">Get in touch</a></div>
     </div>
     <aside class="about__side reveal">

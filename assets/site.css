@@ -529,3 +529,22 @@ a.cline:hover .cline__ic--brand{background:#fff;border-color:#b9c9e2}
 .about__bio{display:flex;flex-direction:column}.about__bio .acta{margin-top:auto}.about__bio .astep:last-of-type{margin-bottom:2rem}.about__side .covers{padding:.9rem 0}
 .about__side .covers{background:transparent;border-top:0}
 .cv{width:104px}.cv img{width:104px;height:139px;border-radius:6px}.cv span{max-width:104px;font-size:.68rem}.covers__track{gap:1rem}
+
+.astep{grid-template-columns:64px minmax(0,1fr) 150px;align-items:center}
+.agx{position:relative;width:150px;height:150px;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#eef4ff,#dde8f8);border:1px solid var(--line);box-shadow:0 10px 24px -16px rgba(16,36,80,.45)}
+.agx img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.agx__z{transform:scale(1.15)}
+.agx__b{animation:agxfade 6s ease-in-out infinite}
+@keyframes agxfade{0%,35%{opacity:0}50%,85%{opacity:1}100%{opacity:0}}
+.agx__t{position:absolute;left:8px;bottom:8px;font:800 .62rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:#0f2a66;background:rgba(255,255,255,.85);border-radius:99px;padding:3px 8px}
+.agx__tl{width:100%;height:100%;display:block;background:#fff}
+.agx__tl text{font:800 12px var(--f-head);fill:#13213d}.agx__tl text.s{font-weight:600;font-size:9.5px;fill:#5a6984}
+.tl__run{stroke-dasharray:1;stroke-dashoffset:1;animation:tlrun 2.4s ease-out forwards}
+@keyframes tlrun{to{stroke-dashoffset:0}}
+.tl__n{opacity:0;animation:tln .5s ease-out forwards}
+@keyframes tln{to{opacity:1}}
+.tl__pulse{transform-box:fill-box;transform-origin:center;animation:tlp 1.8s ease-out infinite 2.2s}
+@keyframes tlp{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+@media(max-width:700px){.astep{grid-template-columns:46px 1fr}.agx{grid-column:2;width:100%;height:170px;margin-top:.6rem}}
+@media(prefers-reduced-motion:reduce){.agx__b,.tl__run,.tl__n,.tl__pulse{animation:none;opacity:1;stroke-dashoffset:0}}
+.astep{align-items:start}.agx{align-self:center}.agx__z{transform:none;object-position:50% 45%}
