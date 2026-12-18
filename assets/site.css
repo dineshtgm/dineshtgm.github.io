@@ -664,3 +664,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .astep .mg{grid-area:g;width:52px;height:52px;border-radius:14px}
   .astep .mg svg{width:46px;height:46px}
 }
+
+/* hero badges: same height, side by side, NRF mark without white box */
+.hero__text .badge{margin:0 .5rem .6rem 0;vertical-align:middle;min-height:38px;box-sizing:border-box}
+.hero__text .badge--grant{margin-top:0}
+.hero__text .badge:last-of-type{margin-bottom:1.6rem}
+.badge__logo{height:24px;width:auto;background:none;border-radius:0;padding:0}
