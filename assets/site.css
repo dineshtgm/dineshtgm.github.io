@@ -654,3 +654,13 @@ a.cline:hover .cline__ic--brand{background:#fff;border-color:#b9c9e2}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .hl__t{display:block;max-width:100%;overflow-wrap:anywhere}
 @media(max-width:520px){.hero__links a{font-size:.58rem;line-height:1.15;padding:.5rem .12rem;gap:.25rem}.hero__links .hl__ic{width:18px;height:18px}.hero__links .hl__ic svg{width:16px;height:16px}}
+/* About steps, phone layout: number + title + small tile on one row, text full width below */
+@media(max-width:600px){
+  .astep{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"n h g" "p p p";column-gap:.75rem;row-gap:.55rem;align-items:center;padding:1rem 0}
+  .astep>div:nth-child(2){display:contents}
+  .astep__n{grid-area:n;font-size:1.6rem}
+  .astep__h{grid-area:h;margin:0}
+  .astep p{grid-area:p;font-size:.92rem;line-height:1.65}
+  .astep .mg{grid-area:g;width:52px;height:52px;border-radius:14px}
+  .astep .mg svg{width:46px;height:46px}
+}
