@@ -58,6 +58,7 @@
   </div>
 </footer>
 <!-- ===== quick-help assistant ===== -->
+<script type="application/json" id="qaKB">{"p":{"name":{{ p.name | jsonify }},"position":{{ p.position | jsonify }},"email":{{ p.email | jsonify }},"location":{{ p.location | jsonify }},"tags":{{ p.tags | jsonify }},"stats":{{ p.stats | jsonify }},"bio":{{ p.bio | jsonify }},"links":{{ p.links | jsonify }}},"areas":{{ site.data.research_areas | jsonify }},"exp":{{ site.data.experience | jsonify }},"svc":{{ site.data.service | jsonify }},"grants":{{ site.data.grants | jsonify }},"pubs":{{ site.data.publications | jsonify }}}</script>
 <div class="qa" id="qa" data-base="{{ '/' | relative_url }}">
   <button class="qa__fab qa__catbtn" id="qaFab" aria-label="Open quick help" aria-expanded="false">
     <span class="qa__swing">
@@ -98,8 +99,8 @@
     </div>
     <div class="qa__body" id="qaBody"></div>
     <form class="qa__search" id="qaSearch" role="search">
-      <input type="search" id="qaQ" placeholder="Search Dinesh's papers, e.g. MXene" aria-label="Search papers">
-      <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <input type="search" id="qaQ" placeholder="Ask Nabi anything…" aria-label="Ask Nabi">
+      <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 20 4l-6 16-2.5-6.5z"/></svg></button>
     </form>
   </div>
 </div>

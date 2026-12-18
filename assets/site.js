@@ -312,15 +312,61 @@
     if (started) return; started = true;
     typing(500, function(){
       say("Meow! 👋 I'm <b>Nabi</b>, Dinesh's helper cat. He makes polymer composites that <b>conduct heat</b> and <b>absorb electromagnetic noise</b>.");
-      typing(700, function(){ say("Tap a button and I'll show you the way, or search his papers below. 🐾"); menu(); });
+      typing(700, function(){ say("Tap a button below, or <b>type any question</b>, like “What is his research?” or “How can I get a PDF?” 🐾"); menu(); });
     });
   }
   function open(){ panel.hidden = false; qa.classList.add("is-open"); fab.setAttribute("aria-expanded","true"); start(); }
   function close(){ panel.hidden = true; qa.classList.remove("is-open"); fab.setAttribute("aria-expanded","false"); }
   fab.addEventListener("click", function(){ panel.hidden ? open() : close(); });
   var sf = document.getElementById("qaSearch");
-  if (sf) sf.addEventListener("submit", function(e){ e.preventDefault(); var v = document.getElementById("qaQ").value.trim(); if (!v) return;
-    say(v, true); typing(450, function(){ say("Sniffing through the papers for “" + v.replace(/[<>&]/g,"") + "”… 🔎"); setTimeout(function(){ location.href = base + "/publications/?q=" + encodeURIComponent(v) + "#all"; }, 700); }); });
+  var KB = {}; try { KB = JSON.parse(document.getElementById("qaKB").textContent); } catch(e){}
+  function strip(h){ return String(h||"").replace(/<[^>]+>/g,""); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+  function stat(lbl){ var s=(KB.p&&KB.p.stats||[]).filter(function(x){return x.label===lbl;})[0]; return s? (s.value+(s.suffix||"")) : "?"; }
+  function link(u,t){ return '<a class="qa__lnk" href="'+base+u+'">'+t+' →</a>'; }
+  function pubLine(x){ return '<li><a href="'+esc(x.link||(base+"/publications/#all"))+'" target="_blank" rel="noopener">'+esc(x.title)+'</a> <span>'+esc(x.journal)+' ('+x.year+')</span></li>'; }
+  var STOP = "the a an of and or for to in on with his her he is are was were what which who how about me tell show give any some does do can you your i my it this that there please paper papers publication publications article articles work works on".split(" ");
+  function findPubs(q){
+    var words = q.toLowerCase().replace(/[^a-z0-9가-힣\s\-]/g," ").split(/\s+/).filter(function(w){ return w.length>1 && STOP.indexOf(w)<0; });
+    if (!words.length) return [];
+    return (KB.pubs||[]).map(function(x){ var t=(x.title+" "+x.journal+" "+(x.authors||"")).toLowerCase(), s=0; words.forEach(function(w){ if (t.indexOf(w)>-1) s++; }); return {x:x,s:s,n:words.length}; })
+      .filter(function(r){ return r.s>0 && r.s>=Math.ceil(r.n/2); }).sort(function(a,b){ return b.s-a.s || b.x.year-a.x.year; }).map(function(r){ return r.x; });
+  }
+  var INTENTS = [
+    { k:/^(hi|hello|hey|hii+|yo|good (morning|afternoon|evening)|안녕|namaste|vanakkam)\b/i, r:function(){ return "Meow, hello! 😺 Ask me about Dinesh's research, papers, funding, or how to reach him."; } },
+    { k:/thank|thx|고마|감사/i, r:function(){ return "You're welcome! 🐾 Anything else I can sniff out for you?"; } },
+    { k:/\b(bye|goodbye|see you)\b/i, r:function(){ return "Bye-bye! 👋 Come back anytime. Purr."; } },
+    { k:/who are you|your name|are you (a )?(bot|ai|real)|nabi/i, r:function(){ return "I'm <b>Nabi</b>, a little helper cat on Dinesh's website. I'm not a human or a full AI. I answer from what's on this site, and I pass anything else to Dinesh. 🐱"; } },
+    { k:/(request|need|want|get|send|download|share|copy|access).{0,25}(pdf|paper|article|copy|full.?text)|\bpdf\b|full.?text|paywall/i, r:function(){ return "Easy! Open the paper in the list and press <b>Request PDF</b> under it. Dinesh gets your email and usually replies within 12 hours. ✉️<br>"+link("/publications/#all","Go to the paper list"); } },
+    { k:/citation|cited|h.?index|i10|impact factor|scholar metric|how (well|much).*cited/i, r:function(){ return "From Google Scholar: <b>"+stat("Citations")+"</b> citations, <b>h-index "+stat("h-index")+"</b>, <b>i10-index "+stat("i10-index")+"</b>. Cumulative impact factor of his papers: <b>"+stat("Cumulative IF")+"</b>. 📈"; } },
+    { k:/how many (paper|publication|article)|number of (paper|publication)|publication count|total (paper|publication)/i, r:function(){ var n=(KB.pubs||[]).length, f=(KB.pubs||[]).filter(function(x){return x.first_author;}).length; return "Dinesh has <b>"+n+"</b> journal publications on this site, <b>"+f+"</b> as first author. 📚<br>"+link("/publications/#all","See them all"); } },
+    { k:/latest|recent|newest|new (paper|publication)|last paper/i, r:function(){ var l=(KB.pubs||[]).slice(0,3); return "His newest papers: <ul class=\"qa__list\">"+l.map(pubLine).join("")+"</ul>"+link("/publications/#all","Full list"); } },
+    { k:/first.?author/i, r:function(){ var l=(KB.pubs||[]).filter(function(x){return x.first_author;}); return "He is first author on <b>"+l.length+"</b> papers. Recent ones:<ul class=\"qa__list\">"+l.slice(0,3).map(pubLine).join("")+"</ul>"; } },
+    { k:/grant|fund|funding|nrf|keit|tipa|project|pi\b|principal investigator|연구비|과제/i, r:function(){ var g=(KB.grants||[]), pi=g[0]; return "Dinesh is <b>Principal Investigator</b> of an NRF grant ("+esc(pi.period)+"): <i>"+esc(pi.title)+"</i>. He also takes part in <b>"+(g.length-1)+"</b> more funded projects (KEIT, TIPA, NRF). 💰<br>"+link("/#funding","See funding"); } },
+    { k:/collaborat|work together|joint|co.?author|partner|partnership/i, r:function(){ return "Dinesh is open to collaboration on thermal management, EMI shielding and polymer composites, including review papers and book chapters. 🤝 Send him a note:<br>"+link("/contact/","Contact Dinesh")+" or email <b>"+esc(KB.p.email)+"</b>"; } },
+    { k:/student|intern|join (your|his) (lab|group)|phd position|supervis|hiring students|take students/i, r:function(){ return "Interested in working with Dinesh? 🎓 Send a short note with your background and interests:<br>"+link("/contact/","Contact Dinesh"); } },
+    { k:/job|hire|hiring|position|vacanc|opening|recruit|industry|cv|resume|résumé/i, r:function(){ return "Dinesh is open to research roles in academia and industry. 💼 The best way is a short message with details:<br>"+link("/contact/","Contact Dinesh")+" · "+link("/experience/","His experience"); } },
+    { k:/contact|email|e-mail|mail|reach|message|talk to|meet|call|phone/i, r:function(){ return "You can email Dinesh at <b>"+esc(KB.p.email)+"</b> or use the contact form. 💌<br>"+link("/contact/","Open contact page"); } },
+    { k:/where|location|based|live|city|country|university|institut|affiliation|lab\b|hanyang/i, r:function(){ return "Dinesh is a <b>"+esc(KB.p.position)+"</b>. 📍"; } },
+    { k:/education|degree|ph\.?d|doctor|study|studied|master|m\.?tech|b\.?tech|graduat|thesis|alma/i, r:function(){ var e=(KB.exp||[]).filter(function(x){return /Ph\.D|M\.Tech|B\.Tech/.test(x.role);}); return "His education 🎓<ul class=\"qa__list\">"+e.map(function(x){return "<li><b>"+esc(x.role)+"</b> <span>"+esc(x.place)+", "+esc(x.period)+"</span></li>";}).join("")+"</ul>"; } },
+    { k:/experience|career|background|postdoc|teaching|worked/i, r:function(){ var e=(KB.exp||[]).slice(0,3); return "His path so far 💼<ul class=\"qa__list\">"+e.map(function(x){return "<li><b>"+esc(x.role)+"</b> <span>"+esc(x.place)+" ("+esc(x.period)+")</span></li>";}).join("")+"</ul>"+link("/experience/","Full experience"); } },
+    { k:/award|prize|honou?r|recogni/i, r:function(){ var h=(KB.svc&&KB.svc.honours||[]); return "Awards 🏆<ul class=\"qa__list\">"+h.slice(0,4).map(function(x){return "<li>"+strip(x.text)+" <span>("+x.year+")</span></li>";}).join("")+"</ul>"+link("/service/","More"); } },
+    { k:/editor|review(er|ing)?\b|peer.?review|journal service|guest editor|special issue/i, r:function(){ var e=(KB.svc&&KB.svc.editorial||[]); return "Editorial & reviewing 📝<ul class=\"qa__list\">"+e.map(function(x){return "<li>"+strip(x.text)+"</li>";}).join("")+"</ul>"+link("/service/","See service"); } },
+    { k:/who is|about (him|dinesh)|dinesh|introduc|tell me about|bio\b|profile/i, r:function(){ return "<b>"+esc(KB.p.name)+", Ph.D.</b> is a materials scientist: "+esc(KB.p.position)+". He makes polymer composites that <b>conduct heat</b> and <b>absorb electromagnetic noise</b>, by arranging 2D fillers like MXene, graphene fluoride and boron nitride. 🧪<br>"+link("/research/","His research"); } },
+    { k:/research|work on|working on|field|area|topic|focus|interest|specializ|expert/i, r:function(){ var a=(KB.areas||[]); return "Dinesh works on 🔬<ul class=\"qa__list\">"+a.map(function(x){return "<li><b>"+esc(x.title)+"</b> <span>"+esc(x.short)+"</span></li>";}).join("")+"</ul>"+link("/research/","Explore his research"); } },
+    { k:/thermal|heat|conductiv|tim\b|heat sink|cooling/i, r:function(){ var a=(KB.areas||[]).filter(function(x){return /thermal/i.test(x.title);})[0]; var n=findPubs("thermal").length; return (a? esc(a.text)+" " : "")+"He has <b>"+n+"</b> papers on thermal conductivity. 🔥<br>"+link("/publications/?q=thermal#all","See them"); } },
+    { k:/emi|electromagnetic|shield|interference|5g|microwave|absorb/i, r:function(){ var a=(KB.areas||[]).filter(function(x){return /emi/i.test(x.title);})[0]; var n=findPubs("electromagnetic").length; return (a? esc(a.text)+" " : "")+"He has <b>"+n+"</b> papers on EMI shielding. 📡<br>"+link("/publications/?q=electromagnetic#all","See them"); } }
+  ];
+  function reply(q){
+    for (var i=0;i<INTENTS.length;i++){ if (INTENTS[i].k.test(q)) return INTENTS[i].r(q); }
+    var hits = findPubs(q);
+    if (hits.length){ return "I found <b>"+hits.length+"</b> paper"+(hits.length>1?"s":"")+" about that 🔎<ul class=\"qa__list\">"+hits.slice(0,3).map(pubLine).join("")+"</ul>"+(hits.length>3? link("/publications/?q="+encodeURIComponent(q)+"#all","See all "+hits.length) : ""); }
+    return "Hmm, my whiskers can't find that one. 🙀 I know about his <b>research</b>, <b>papers</b>, <b>funding</b>, <b>experience</b> and <b>contact</b>. Try asking about one of those, or ask Dinesh directly:<br>"+link("/contact/","Message Dinesh");
+  }
+  if (sf) sf.addEventListener("submit", function(e){ e.preventDefault(); var inp=document.getElementById("qaQ"), v=inp.value.trim(); if (!v) return; inp.value="";
+    if (!started){ started = true; }
+    body.querySelectorAll(".qa__opts").forEach(function(o){ o.remove(); });
+    say(esc(v), true); typing(500 + Math.min(900, v.length*15), function(){ say(reply(v)); var box=document.createElement("div"); box.className="qa__opts qa__opts--mini"; var bk=document.createElement("button"); bk.className="qa__opt"; bk.type="button"; bk.innerHTML="<i>☰</i>Show the menu"; bk.addEventListener("click",function(){ box.remove(); say("Show the menu", true); typing(350,function(){ say("Here you go! 🐾"); menu(); }); }); box.appendChild(bk); body.appendChild(box); scrollDown(); }); });
   document.getElementById("qaClose").addEventListener("click", function(){ close(); try{ sessionStorage.setItem("qaDismissed","1"); }catch(e){} });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !panel.hidden) close(); });
   // on arrival the cat peeks up from the bottom edge, jumps up, then offers help

@@ -727,3 +727,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .qa__search button svg{width:18px;height:18px}
 @media (prefers-reduced-motion:reduce){.qa__eyes,.qa__earR{animation:none}}
 #all{scroll-margin-top:84px}
+
+.qa__list{margin:.4rem 0 .3rem;padding-left:1.1rem}.qa__list li{margin:.25rem 0;line-height:1.4}.qa__list li span{color:#6b7a94;font-size:.8rem}.qa__list a{color:#1d5bd8;font-weight:600}
+.qa__lnk{display:inline-block;margin-top:.35rem;font-weight:700;color:#1d5bd8}
+.qa__opts--mini .qa__opt{padding:.45rem .8rem;font-size:.82rem}
