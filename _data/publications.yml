@@ -23,6 +23,17 @@
   featured: true
 
 - year: 2026
+  title: 'Hierarchical 3D bilayer magnetic foam/MXene film composites for high-performance absorption-driven electromagnetic interference shielding'
+  authors: S. Anand, R.N. Kumar, K.M. Racik, D. Mani, S. Muthupandi
+  journal: Advanced Engineering Materials
+  details: "e71415"
+  first_author: false
+  type: article
+  cites: 0
+  new: true
+  link: https://doi.org/10.1002/adem.71415
+
+- year: 2026
   title: 'Design rules for key factors governing two-dimensional MXenes (Mn+1XnTx) in photovoltaic performance: from etching chemistry to programmable interfacial engineering'
   authors: M. Rostami, H. Jang, D. Mani, V. Magdum, D. Tsogbayar, M. Abdi-Jalebi, H.S. Lee, et al.
   journal: Progress in Materials Science

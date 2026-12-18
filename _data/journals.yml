@@ -13,6 +13,7 @@
 "ACS Applied Electronic Materials":                      { abbr: "ACS AEM",     color: "#1f4e79", cover: "acs-aem.jpg", jif: 4.7, quartile: "Q2", pct: 72.0 }
 "ACS Applied Materials & Interfaces":                    { abbr: "ACS AMI",     color: "#1f4e79", cover: "acs-ami.jpg", jif: 7.9, quartile: "Q1", pct: 78.1 }
 "ACS Applied Nano Materials":                            { abbr: "ACS ANM",     color: "#2b5d8a", cover: "acs-anm.jpg", jif: 5.8, quartile: "Q2", pct: 68.8 }
+"Advanced Engineering Materials":                        { abbr: "Adv. Eng. Mater.", color: "#1d4f91", cover: "adv-eng-mater.jpg", jif: 3.3 }
 "Advanced Composites and Hybrid Materials":              { abbr: "ACHM",        color: "#6b3fa0", cover: "achm.jpg", jif: 15.5, quartile: "Q1", pct: 95.7 }
 "Carbon":                                                { abbr: "Carbon",      color: "#26323d", cover: "carbon.jpg", jif: 12.7, quartile: "Q1", pct: 88.5 }
 "Chemical Engineering Journal":                          { abbr: "Chem. Eng. J.", color: "#0f6d74", cover: "chem-eng-j.jpg", jif: 12.5, quartile: "Q1", pct: 96.0 }

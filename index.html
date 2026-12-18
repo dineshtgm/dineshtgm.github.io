@@ -66,7 +66,7 @@ layout: default
           <a href="{% if pub.link != '' %}{{ pub.link }}{% else %}https://scholar.google.com/scholar?q={{ pub.title | url_encode }}{% endif %}" target="_blank" rel="noopener">{{ pub.title }}</a>
           {% assign jn = site.data.journals[pub.journal] %}
           <span class="latest__j"><i>{{ pub.journal }}</i>{% if pub.details %}, {{ pub.details }}{% endif %} ({{ pub.year }})</span>
-          {% if jn and jn.jif %}<span class="metrics metrics--side"><span class="m m--if">IF {{ jn.jif }}</span><span class="m m--q">{{ jn.quartile }}</span><span class="m m--pct">JCR top {{ 100 | minus: jn.pct | round: 1 }}%</span></span>{% endif %}</div></li>
+          {% if jn and jn.jif %}<span class="metrics metrics--side"><span class="m m--if">IF {{ jn.jif }}</span>{% if jn.quartile %}<span class="m m--q">{{ jn.quartile }}</span>{% endif %}{% if jn.pct %}<span class="m m--pct">JCR top {{ 100 | minus: jn.pct | round: 1 }}%</span>{% endif %}</span>{% endif %}</div></li>
         {% endfor %}
       </ol>
       <a class="link-arrow" href="{{ '/publications/' | relative_url }}">All publications →</a>
