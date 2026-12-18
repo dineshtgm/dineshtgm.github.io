@@ -286,7 +286,7 @@
   function say(html, me){ var d = document.createElement("div"); d.className = "qa__msg" + (me ? " qa__msg--me" : ""); d.innerHTML = html;
     if (me){ body.appendChild(d); } else { var r = document.createElement("div"); r.className = "qa__row"; r.innerHTML = '<span class="qa__mini">' + mini + '</span>'; r.appendChild(d); body.appendChild(r); }
     scrollDown(); return d; }
-  function typing(ms, then){ var t = document.createElement("div"); t.className = "qa__typing"; t.innerHTML = '<span class="qa__mini">' + mini + '</span><em>Nabi is typing</em><span></span><span></span><span></span>'; body.appendChild(t); scrollDown(); setTimeout(function(){ t.remove(); then(); }, ms); }
+  function typing(ms, then){ var t = document.createElement("div"); t.className = "qa__typing"; t.innerHTML = '<span class="qa__mini">' + mini + '</span><em>Maxi is typing</em><span></span><span></span><span></span>'; body.appendChild(t); scrollDown(); setTimeout(function(){ t.remove(); then(); }, ms); }
   function menu(){
     var w = document.createElement("div"); w.className = "qa__opts";
     OPTIONS.forEach(function(o){
@@ -311,7 +311,7 @@
   function start(){
     if (started) return; started = true;
     typing(500, function(){
-      say("Meow! 👋 I'm <b>Nabi</b>, Dr. Dinesh's personal assistant. He makes polymer composites that <b>conduct heat</b> and <b>absorb electromagnetic noise</b>.");
+      say("Meow! 👋 I'm <b>Maxi</b>, Dr. Dinesh's personal assistant. He makes polymer composites that <b>conduct heat</b> and <b>absorb electromagnetic noise</b>.");
       typing(700, function(){ say("Tap a button below, or <b>type any question</b>, like “What is his research?” or “How can I get a PDF?” 🐾"); menu(); });
     });
   }
@@ -336,7 +336,7 @@
     { k:/^(hi|hello|hey|hii+|yo|good (morning|afternoon|evening)|안녕|namaste|vanakkam)\b/i, r:function(){ return "Meow, hello! 😺 Ask me about Dinesh's research, papers, funding, or how to reach him."; } },
     { k:/thank|thx|고마|감사/i, r:function(){ return "You're welcome! 🐾 Anything else I can sniff out for you?"; } },
     { k:/\b(bye|goodbye|see you)\b/i, r:function(){ return "Bye-bye! 👋 Come back anytime. Purr."; } },
-    { k:/who are you|your name|are you (a )?(bot|ai|real)|nabi/i, r:function(){ return "I'm <b>Nabi</b>, a little helper cat on Dinesh's website. I'm not a human or a full AI. I answer from what's on this site, and I pass anything else to Dinesh. 🐱"; } },
+    { k:/who are you|your name|are you (a )?(bot|ai|real)|maxi/i, r:function(){ return "I'm <b>Maxi</b>, Dr. Dinesh's personal assistant cat, named after <b>MXene</b>, one of his favourite materials. 😸 I'm not a human or a full AI. I answer from what's on this site, and I pass anything else to Dinesh. 🐱"; } },
     { k:/(request|need|want|get|send|download|share|copy|access).{0,25}(pdf|paper|article|copy|full.?text)|\bpdf\b|full.?text|paywall/i, r:function(){ return "Easy! Open the paper in the list and press <b>Request PDF</b> under it. Dinesh gets your email and usually replies within 12 hours. ✉️<br>"+link("/publications/#all","Go to the paper list"); } },
     { k:/citation|cited|h.?index|i10|impact factor|scholar metric|how (well|much).*cited/i, r:function(){ return "From Google Scholar: <b>"+stat("Citations")+"</b> citations, <b>h-index "+stat("h-index")+"</b>, <b>i10-index "+stat("i10-index")+"</b>. Cumulative impact factor of his papers: <b>"+stat("Cumulative IF")+"</b>. 📈"; } },
     { k:/how many (paper|publication|article)|number of (paper|publication)|publication count|total (paper|publication)/i, r:function(){ var n=(KB.pubs||[]).length, f=(KB.pubs||[]).filter(function(x){return x.first_author;}).length; return "Dinesh has <b>"+n+"</b> journal publications on this site, <b>"+f+"</b> as first author. 📚<br>"+link("/publications/#all","See them all"); } },
