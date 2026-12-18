@@ -677,3 +677,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .hero__badges .badge__star{width:24px;height:24px}
 .hero__badges .badge__logo{height:24px;width:auto;display:block}
 @media(max-width:600px){.hero__badges .badge{height:auto;min-height:40px;padding:.4rem .9rem .4rem .5rem}}
+.pg__logo{width:70px;height:44px;padding:5px 6px}.pg{grid-template-columns:70px minmax(0,1fr) auto}.pg__logo img{object-fit:contain}
+@media(max-width:520px){.pg{grid-template-columns:56px minmax(0,1fr)}.pg__logo{width:56px;height:38px}}
+.pg__logo{box-sizing:border-box;overflow:hidden}.pg__logo img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;display:block}
+.pg__logo{display:flex;align-items:center;justify-content:center}.pg__logo img{width:100%;height:32px}@media(max-width:520px){.pg__logo img{height:26px}}
