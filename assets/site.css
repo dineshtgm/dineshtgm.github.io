@@ -687,3 +687,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .pub .jtile--img img{image-rendering:auto;transform:translateZ(0);backface-visibility:hidden}
 .pub:hover .jtile--img img{transform:scale(1.03)}
 @media (max-width:760px){.pub .jtile--img{width:84px;height:112px}}
+
+/* Request PDF */
+.reqpdf{display:inline-flex;align-items:center;gap:.4rem;margin-top:.6rem;font:700 .78rem var(--f-head);color:#1d5bd8;background:#fff;border:1px solid #bcd1f3;border-radius:99px;padding:.38rem .85rem;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.reqpdf svg{width:15px;height:15px}
+.reqpdf:hover{background:#1d5bd8;color:#fff;border-color:#1d5bd8}
+.rq{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:1rem}
+.rq[hidden]{display:none}
+.rq__back{position:absolute;inset:0;background:rgba(6,18,40,.55);backdrop-filter:blur(3px)}
+.rq__box{position:relative;width:min(540px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:18px;padding:1.6rem 1.6rem 1.2rem;box-shadow:0 30px 70px -20px rgba(6,18,40,.6)}
+.rq__x{position:absolute;top:.6rem;right:.8rem;border:0;background:none;font-size:1.7rem;line-height:1;color:#5a6984;cursor:pointer}
+.rq__paper{margin:.2rem 0 1rem;padding:.7rem .9rem;background:#f2f6fd;border-left:3px solid #1d5bd8;border-radius:8px;font:600 .88rem/1.45 var(--f-head);color:#13213d}
+.rq__note{margin:.6rem 0 0;font-size:.76rem;color:#6b7a94}
+.cform__status.ok{color:#15803d}.cform__status.err{color:#b91c1c}

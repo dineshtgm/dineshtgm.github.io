@@ -97,6 +97,7 @@ lead: "Peer-reviewed articles and reviews on thermally conductive and EMI-shield
             <p class="pub__a">{{ pub.authors | replace: "D. Mani", "<b class='me'>D. Mani</b>" }}</p>
             <p class="pub__j"><i>{{ pub.journal }}</i>{% if pub.details %}, {{ pub.details }}{% endif %} ({{ pub.year }})</p>
             {% if jn and jn.jif %}<p class="metrics"><span class="m m--if">IF {{ jn.jif }}</span>{% if jn.quartile %}<span class="m m--q">{{ jn.quartile }}</span>{% endif %}{% if jn.pct %}<span class="m m--pct">JCR top {{ 100 | minus: jn.pct | round: 1 }}%</span>{% endif %}</p>{% endif %}
+            <button type="button" class="reqpdf" data-title="{{ pub.title | escape }}" data-ref="{{ pub.journal | escape }}{% if pub.details %}, {{ pub.details | escape }}{% endif %} ({{ pub.year }}){% if pub.link != '' %} {{ pub.link }}{% endif %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 12v6M9 15l3 3 3-3"/></svg>Request PDF</button>
           </div>
         </div>
         {% if forloop.last %}</div>{% endif %}
@@ -105,3 +106,42 @@ lead: "Peer-reviewed articles and reviews on thermally conductive and EMI-shield
   </div>
 </section>
 
+{%- assign p = site.data.profile -%}
+<div class="rq" id="rq" hidden>
+  <div class="rq__back" data-close></div>
+  <form class="rq__box cform" id="rqForm" action="https://api.web3forms.com/submit" method="POST" role="dialog" aria-modal="true" aria-labelledby="rqH">
+    <button type="button" class="rq__x" data-close aria-label="Close">×</button>
+    <h3 class="cform__h" id="rqH">Request a PDF copy</h3>
+    <p class="rq__paper" id="rqPaper"></p>
+    <input type="hidden" name="access_key" value="{{ p.form_key }}">
+    <input type="hidden" name="subject" id="rqSubject" value="PDF request">
+    <input type="hidden" name="from_name" value="Website PDF request">
+    <input type="hidden" name="paper" id="rqPaperField">
+    <input type="hidden" name="reference" id="rqRef">
+    <input type="checkbox" name="botcheck" class="cform__trap" tabindex="-1" autocomplete="off">
+    <div class="cform__row">
+      <label>Name<input type="text" name="name" required autocomplete="name"></label>
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+    </div>
+    <label>Affiliation<input type="text" name="affiliation" placeholder="University / company (optional)" autocomplete="organization"></label>
+    <label>Message<textarea name="message" rows="3" placeholder="Optional note"></textarea></label>
+    <button class="btn btn--grad cform__btn" type="submit">Send request</button>
+    <p class="cform__status" id="rqStatus" role="status"></p>
+    <p class="rq__note">Your email is sent only to me, so I can reply with the paper.</p>
+  </form>
+</div>
+<script>
+(function(){
+  var m=document.getElementById('rq'),f=document.getElementById('rqForm'),st=document.getElementById('rqStatus');
+  if(!m)return;
+  function open(t,r){document.getElementById('rqPaper').textContent=t;document.getElementById('rqPaperField').value=t;document.getElementById('rqRef').value=r;document.getElementById('rqSubject').value='PDF request: '+t.slice(0,90);st.textContent='';st.className='cform__status';m.hidden=false;document.body.style.overflow='hidden';setTimeout(function(){f.querySelector('input[name=name]').focus()},50)}
+  function close(){m.hidden=true;document.body.style.overflow=''}
+  document.addEventListener('click',function(e){var b=e.target.closest('.reqpdf');if(b){open(b.dataset.title,b.dataset.ref)}else if(e.target.closest('[data-close]')){close()}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
+  f.addEventListener('submit',function(e){e.preventDefault();var btn=f.querySelector('button[type=submit]');btn.disabled=true;st.textContent='Sending…';
+    fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){return r.json()}).then(function(d){
+      if(d.success){st.textContent='Thank you! Your request was sent. I will email you the PDF soon.';st.className='cform__status ok';f.reset();setTimeout(close,2600)}
+      else{st.textContent='Sorry, it did not send. Please email {{ p.email }}.';st.className='cform__status err'}
+    }).catch(function(){st.textContent='Sorry, it did not send. Please email {{ p.email }}.';st.className='cform__status err'}).finally(function(){btn.disabled=false})});
+})();
+</script>
