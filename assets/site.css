@@ -604,3 +604,8 @@ a.cline:hover .cline__ic--brand{background:#fff;border-color:#b9c9e2}
 .badge__nrf{font:900 .7rem var(--f-head);letter-spacing:.06em;background:#fff;color:#0b3d91;border-radius:6px;padding:2px 6px}
 .badge__logo{height:18px;width:auto;background:#fff;border-radius:4px;padding:2px 4px}
 @media(max-width:700px){.grant{grid-template-columns:1fr;padding:1.2rem}.grant__logo{width:100px;height:70px}}
+
+.grant__logo{width:230px;height:92px;padding:12px 16px}
+.badge__logo{height:22px;padding:2px 5px}
+@media(max-width:700px){.grant__logo{width:200px;height:80px}}
+.badge__logo{height:26px}
