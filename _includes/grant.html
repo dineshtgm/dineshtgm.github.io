@@ -1,0 +1,10 @@
+{%- assign g = site.data.grants[0] -%}
+<div class="grant reveal">
+  <div class="grant__logo">{% if g.logo != "" %}<img src="{{ '/images/logos/' | append: g.logo | relative_url }}" alt="{{ g.funder }} logo">{% else %}<span class="grant__mark">{{ g.funder_short }}</span>{% endif %}</div>
+  <div class="grant__body">
+    <p class="grant__k"><span class="grant__role">{{ g.role }}</span> · Funded project · {{ g.period }}</p>
+    <h3 class="grant__t">{{ g.title }}</h3>
+    <p class="grant__ko" lang="ko">{{ g.title_ko }}</p>
+    <p class="grant__m">{{ g.funder }} · {{ g.program }} · Grant no. {{ g.number }} · {{ g.host }}</p>
+  </div>
+</div>

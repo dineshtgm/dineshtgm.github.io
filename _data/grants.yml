@@ -1,0 +1,13 @@
+# GRANTS & FUNDING (newest first). Shown on Home, Research and Experience pages.
+# logo: file name inside images/logos/ (leave "" to show a plain "NRF" text mark)
+- role: "Principal Investigator"
+  funder: "National Research Foundation of Korea (NRF)"
+  funder_short: "NRF"
+  program: "Basic Research Program B (Inclusive), Ministry of Education"
+  title: "Decoupled control of heat transfer and electrical insulation in 3D-structured composites for thermal management and absorption-dominant EMI shielding"
+  title_ko: "열관리 및 흡수 지배형 EMI 차폐를 위한 3차원 구조 기반 열전달과 전기절연의 분리 제어 연구"
+  number: "RS-2026-25579228"
+  period: "Sep 2026 – Aug 2029"
+  years: "2026 – 2029"
+  host: "Hanyang University ERICA"
+  logo: ""

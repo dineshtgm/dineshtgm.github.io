@@ -588,3 +588,19 @@ a.cline:hover .cline__ic--brand{background:#fff;border-color:#b9c9e2}
 @media(prefers-reduced-motion:reduce){.t-draw{animation:none;stroke-dashoffset:0}.t-end{animation:none;opacity:1}}
 
 .tag--acc{background:#16a34a;color:#fff;letter-spacing:.08em;box-shadow:0 0 0 0 rgba(22,163,74,.5);animation:accPulse 1.6s ease-out infinite}@keyframes accPulse{to{box-shadow:0 0 0 8px rgba(22,163,74,0)}}
+
+/* NRF grant */
+.section--grant{padding:40px 0 10px}
+.grant{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.6rem;align-items:center;background:rgba(255,255,255,.75);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:20px;padding:1.4rem 1.8rem;box-shadow:0 14px 34px -22px rgba(16,36,80,.45)}
+.grant__logo{width:120px;height:84px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
+.grant__logo img{max-width:100%;max-height:100%;object-fit:contain}
+.grant__mark{font:900 1.9rem/1 var(--f-head);letter-spacing:.06em;color:#0b3d91}
+.grant__k{margin:0 0 .35rem;font:700 .74rem var(--f-head);letter-spacing:.1em;text-transform:uppercase;color:#5a6984}
+.grant__role{color:#fff;background:linear-gradient(90deg,#1d5bd8,#3d8bff);border-radius:99px;padding:3px 10px}
+.grant__t{margin:0 0 .25rem;font:800 1.12rem/1.4 var(--f-head);color:#0f1d38}
+.grant__ko{margin:0 0 .45rem;color:#5a6984;font-size:.9rem}
+.grant__m{margin:0;color:#33435e;font-size:.86rem}
+.badge--grant{margin-top:.5rem}
+.badge__nrf{font:900 .7rem var(--f-head);letter-spacing:.06em;background:#fff;color:#0b3d91;border-radius:6px;padding:2px 6px}
+.badge__logo{height:18px;width:auto;background:#fff;border-radius:4px;padding:2px 4px}
+@media(max-width:700px){.grant{grid-template-columns:1fr;padding:1.2rem}.grant__logo{width:100px;height:70px}}
