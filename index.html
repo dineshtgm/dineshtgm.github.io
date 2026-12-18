@@ -12,8 +12,10 @@ layout: default
       <h1 class="hero__name">{{ p.name }}<span class="hero__deg">, Ph.D.</span></h1>
       <p class="hero__headline">{{ p.headline }}</p>
       <p class="hero__pos">{{ p.position }}</p>
+      <div class="hero__badges">
       {% if p.badge != "" %}<p class="badge"><span class="badge__star">★</span><span>{{ p.badge }}</span></p>{% endif %}
       {%- assign g0 = site.data.grants[0] -%}{% if g0 %}<p class="badge badge--grant">{% if g0.logo != "" %}<img class="badge__logo" src="{{ '/images/logos/nrf-mark-white.png' | relative_url }}" alt="NRF">{% else %}<span class="badge__nrf">{{ g0.funder_short }}</span>{% endif %}<span>{{ g0.role }}, <b>{{ g0.funder_short }} research grant</b> ({{ g0.years }})</span></p>{% endif %}
+      </div>
       <div class="hero__btns">
         <a class="btn btn--grad" href="{{ '/research/' | relative_url }}">Explore research</a>
         {% if p.cv_pdf != "" %}<a class="btn btn--ghost" href="{{ '/files/' | append: p.cv_pdf | relative_url }}" target="_blank" rel="noopener">↓ Download CV</a>{% endif %}

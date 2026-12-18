@@ -670,3 +670,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .hero__text .badge--grant{margin-top:0}
 .hero__text .badge:last-of-type{margin-bottom:1.6rem}
 .badge__logo{height:24px;width:auto;background:none;border-radius:0;padding:0}
+
+/* hero badges row: equal height, centred contents */
+.hero__badges{display:flex;flex-wrap:wrap;align-items:stretch;gap:.55rem;margin:0 0 1.6rem}
+.hero__badges .badge{margin:0!important;height:40px;min-height:0;padding:0 1rem 0 .5rem;align-items:center;box-sizing:border-box;line-height:1.2}
+.hero__badges .badge__star{width:24px;height:24px}
+.hero__badges .badge__logo{height:24px;width:auto;display:block}
+@media(max-width:600px){.hero__badges .badge{height:auto;min-height:40px;padding:.4rem .9rem .4rem .5rem}}
