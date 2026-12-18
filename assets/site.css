@@ -628,3 +628,4 @@ a.cline:hover .cline__ic--brand{background:#fff;border-color:#b9c9e2}
 @media(max-width:900px){.fund{grid-template-columns:1fr}}
 @media(max-width:520px){.pg{grid-template-columns:48px minmax(0,1fr)}.pg__s{display:none}.pg__logo{width:48px}}
 .grant__ko{word-break:keep-all}
+.pg__ko{margin:0 0 .2rem;font-size:.8rem;color:#5a6984;word-break:keep-all;line-height:1.45}
