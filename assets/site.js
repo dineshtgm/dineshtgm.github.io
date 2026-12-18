@@ -67,7 +67,7 @@
   }
   if (more) more.addEventListener("click", function(){ expanded = true; apply(); });
   q.addEventListener("input", apply);
-  try { var qq = new URLSearchParams(location.search).get("q"); if (qq){ q.value = qq; expanded = true; } } catch(e){}
+  try { var qq = new URLSearchParams(location.search).get("q"); if (qq){ q.value = qq; expanded = true; setTimeout(function(){ var t=document.getElementById("all"); if(t) t.scrollIntoView({block:"start"}); }, 60); } } catch(e){}
   document.querySelectorAll(".filter").forEach(function(b){
     b.addEventListener("click", function(){
       document.querySelectorAll(".filter").forEach(function(x){ x.classList.remove("is-on"); });
@@ -272,7 +272,7 @@
   var fab = document.getElementById("qaFab"), panel = document.getElementById("qaPanel"), body = document.getElementById("qaBody");
   var OPTIONS = [
     { i:"📄", t:"Latest papers",                 a:"Here are Dinesh's newest papers, freshest first. 📚",                                   u:"/publications/#year-2026" },
-    { i:"📥", t:"Get a paper PDF",               a:"Easy! Find the paper and press <b>Request PDF</b> under it. Dinesh usually replies within 12 hours. ✉️", u:"/publications/#publications" },
+    { i:"📥", t:"Get a paper PDF",               a:"Easy! Find the paper and press <b>Request PDF</b> under it. Dinesh usually replies within 12 hours. ✉️", u:"/publications/#all" },
     { i:"🔬", t:"Research areas",                a:"Here's what he works on: heat-conducting and EMI-absorbing polymer composites.",       u:"/research/" },
     { i:"💰", t:"Funded projects",               a:"Here are his NRF grant as PI and the projects he works on.",                          u:"/#funding" },
     { i:"💼", t:"Experience & education",        a:"Here's his research path, education and awards.",                                      u:"/experience/" },
@@ -320,7 +320,7 @@
   fab.addEventListener("click", function(){ panel.hidden ? open() : close(); });
   var sf = document.getElementById("qaSearch");
   if (sf) sf.addEventListener("submit", function(e){ e.preventDefault(); var v = document.getElementById("qaQ").value.trim(); if (!v) return;
-    say(v, true); typing(450, function(){ say("Sniffing through the papers for “" + v.replace(/[<>&]/g,"") + "”… 🔎"); setTimeout(function(){ location.href = base + "/publications/?q=" + encodeURIComponent(v) + "#publications"; }, 700); }); });
+    say(v, true); typing(450, function(){ say("Sniffing through the papers for “" + v.replace(/[<>&]/g,"") + "”… 🔎"); setTimeout(function(){ location.href = base + "/publications/?q=" + encodeURIComponent(v) + "#all"; }, 700); }); });
   document.getElementById("qaClose").addEventListener("click", function(){ close(); try{ sessionStorage.setItem("qaDismissed","1"); }catch(e){} });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !panel.hidden) close(); });
   // on arrival the cat peeks up from the bottom edge, jumps up, then offers help
