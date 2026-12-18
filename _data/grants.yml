@@ -14,7 +14,7 @@
   mark: "nrf-mark.png"
 
 # ---- Participating researcher (참여연구자) ----
-# title_ko: exact title from IRIS. A trailing "…" means the rest of the title still needs to be added.
+# title_ko: exact title from IRIS
 - role: "Participating Researcher"
   funder: "Korea Evaluation Institute of Industrial Technology (KEIT)"
   funder_ko: "한국산업기술기획평가원"
@@ -31,8 +31,8 @@
   funder_short: "KEIT"
   program: "PIM AI Semiconductor Core Technology Development"
   program_ko: "PIM인공지능반도체핵심기술개발"
-  title: "Heat-dissipating materials with thermal conductivity above 30 W/mK for PIM packages and a trench-filling process with voids below 5% …"
-  title_ko: "30W/mK 이상 열전도도를 갖는 PIM 패키지용 방열 소재 및 void 5% 이하 트렌치 충진 공정 …"
+  title: "Development of heat-dissipating materials with thermal conductivity above 30 W/mK for PIM packages and a trench-filling process with voids below 5%"
+  title_ko: "30W/mK 이상 열전도도를 갖는 PIM 패키지용 방열 소재 및 void 5% 이하 트렌치 충진 공정 개발"
   number: "RS-2025-02307651"
   logo: ""
 - role: "Participating Researcher"
