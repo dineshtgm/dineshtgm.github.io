@@ -573,3 +573,9 @@ a.cline:hover .cline__ic--brand{background:#fff;border-color:#b9c9e2}
 .mg svg{width:76px;height:76px;overflow:visible}
 .mg__p{transform-box:fill-box;transform-origin:center}
 @media(max-width:600px){.astep{grid-template-columns:46px minmax(0,1fr) 64px}.mg svg{width:58px;height:58px}}
+
+/* Version 2 · soft rounded tile, larger */
+.astep{grid-template-columns:64px minmax(0,1fr) 116px}
+.mg{width:112px;height:112px;border-radius:26px;background:linear-gradient(150deg,#f2f7ff,#e2ecfc);box-shadow:inset 0 0 0 1px #d6e3f7}
+.mg svg{width:100px;height:100px}
+@media(max-width:600px){.astep{grid-template-columns:46px minmax(0,1fr) 76px}.mg{width:72px;height:72px;border-radius:18px}.mg svg{width:64px;height:64px}}
