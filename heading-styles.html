@@ -1,0 +1,39 @@
+---
+layout: "default"
+title: "Heading styles"
+slug: "service"
+permalink: "/heading-styles/"
+sitemap: false
+kicker: "Preview"
+heading: "Five larger styles for the section headings"
+lead: "Shown with the Collaborators heading. The same style would be used for Editorial & Peer Review and Honours, so the page stays consistent."
+---
+<style>
+.hsx{max-width:600px;margin:0 auto 64px}.hsx .fvl{font-weight:800;color:#1d5fd1;margin:0 0 16px;font-size:14px}
+.hsx .demo{padding:22px 24px;background:#fff;border:1px dashed rgba(14,27,44,.15);border-radius:16px}
+.hsx .demo p.sub{margin:6px 0 0;color:#5a6680;font-size:14px}
+/* 1 bold title + blue underline bar */
+.h1x{font-size:28px;font-weight:800;color:#14203a;margin:0;letter-spacing:-.01em}
+.h1x::after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:linear-gradient(90deg,#1d5fd1,#7b5cff);margin-top:10px}
+/* 2 small eyebrow above big title */
+.h2x small{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#1d5fd1}
+.h2x b{display:block;font-size:30px;font-weight:800;color:#14203a;line-height:1.15;margin-top:4px}
+/* 3 icon tile + title */
+.h3x{display:flex;align-items:center;gap:14px}.h3x i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#1d5fd1,#4b8bff);color:#fff;font-style:normal;box-shadow:0 10px 22px -10px #1d5fd1}
+.h3x b{font-size:26px;font-weight:800;color:#14203a}
+/* 4 gradient text with line */
+.h4x{display:flex;align-items:center;gap:16px}.h4x b{font-size:30px;font-weight:800;background:linear-gradient(90deg,#0b3d91,#1d5fd1 50%,#7b5cff);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.h4x::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,rgba(29,95,209,.4),transparent)}
+/* 5 left bar, uppercase larger */
+.h5x{border-left:5px solid #1d5fd1;padding:2px 0 2px 14px;font-size:20px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#14203a;margin:0}
+@media(max-width:520px){.h2x b,.h4x b{font-size:25px}.h1x{font-size:24px}.h3x b{font-size:22px}}
+</style>
+{%- capture ic -%}<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M16 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm-8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13zm8 0c-.3 0-.6 0-1 .1 1.2.8 2 2 2 3.4V19h6v-2.5c0-2.3-4.7-3.5-7-3.5z"/></svg>{%- endcapture -%}
+<section class="section"><div class="wrap">
+<div class="hsx"><p class="fvl">Current</p><div class="demo"><p class="eyebrow" style="margin:0">Collaborators</p></div></div>
+<div class="hsx"><p class="fvl">Version 1 · Bold title with gradient underline</p><div class="demo"><h3 class="h1x">Collaborators</h3></div></div>
+<div class="hsx"><p class="fvl">Version 2 · Small label above a large title</p><div class="demo"><div class="h2x"><small>Research network</small><b>Collaborators</b></div></div></div>
+<div class="hsx"><p class="fvl">Version 3 · Icon tile + title</p><div class="demo"><div class="h3x"><i>{{ ic }}</i><b>Collaborators</b></div></div></div>
+<div class="hsx"><p class="fvl">Version 4 · Gradient text with a fading rule</p><div class="demo"><div class="h4x"><b>Collaborators</b></div></div></div>
+<div class="hsx"><p class="fvl">Version 5 · Larger uppercase with blue side bar</p><div class="demo"><h3 class="h5x">Collaborators</h3></div></div>
+</div></section>
