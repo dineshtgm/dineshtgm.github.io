@@ -916,3 +916,4 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .vc{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;opacity:.8}.vc[hidden]{display:none}.vc b{font-weight:700}
 .foot__r{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap}.foot__r .vc:not([hidden])::after{content:"·";margin-left:9px;opacity:.6}
 .ai{display:inline-flex;align-items:center;gap:5px}.ai svg{color:#f3a46b}
+.ai img{height:11px;width:auto;opacity:.85;display:inline-block}
