@@ -845,3 +845,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .x1__btn{display:inline-block;font:800 .82rem var(--f-head);color:#fff;background:linear-gradient(90deg,#0b4f6c,#2a8db0);border-radius:99px;padding:.5rem 1.1rem;text-decoration:none;box-shadow:0 8px 18px -8px rgba(11,79,108,.6)}
 .x1__btn:hover{filter:brightness(1.1)}
 @media(max-width:520px){.jt{width:64px;height:88px}.fan{width:86px;height:96px}.fan img{width:54px;height:72px}}
+
+.x1__fly{flex:none;display:block;line-height:0;border-radius:6px;overflow:hidden;box-shadow:0 14px 26px -12px rgba(43,26,110,.6);transition:transform .3s}
+.x1__fly img{width:120px;height:auto;display:block}.x1__fly:hover{transform:translateY(-3px) rotate(-1deg)}
+.x1__btn--v{background:linear-gradient(90deg,#4b2bbd,#7a6bff);box-shadow:0 8px 18px -8px rgba(75,43,189,.6)}
+@media(max-width:520px){.x1__fly img{width:86px}}
