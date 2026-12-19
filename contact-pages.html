@@ -1,0 +1,130 @@
+---
+layout: "default"
+title: "Contact page designs"
+slug: "contact"
+permalink: "/contact-pages/"
+sitemap: false
+kicker: "Preview"
+heading: "Five full Contact page designs"
+lead: "Each block below is a complete Contact page layout. Forms here don't send; the grey box marks the hCaptcha check. Pick one."
+---
+{%- assign p = site.data.profile -%}
+{%- capture MAP -%}<iframe title="Map: Engineering Building III, Hanyang University ERICA" src="https://maps.google.com/maps?q=Hanyang%20University%20ERICA%20Engineering%20Building%20III&amp;z=17&amp;output=embed" loading="lazy"></iframe>{%- endcapture -%}
+{%- capture CAP -%}<div class="kcap"><i></i>I am human<small>hCaptcha</small></div>{%- endcapture -%}
+{%- capture ICONS -%}{% for l in p.links %}<a class="kic" href="{{ l.url }}" target="_blank" rel="noopener" title="{{ l.name }}">{{ site.data.brand[l.name] }}</a>{% endfor %}{%- endcapture -%}
+{%- capture ADDR -%}Advanced Electronics &amp; Sensors Lab<br>Dept. of Materials Science &amp; Chemical Engineering<br>Hanyang University ERICA, Ansan 15588, Korea{%- endcapture -%}
+{%- capture FORM -%}<form class="kf" onsubmit="return false"><div class="kf__g"><label class="kfl"><span>Name</span><input type="text"></label><label class="kfl"><span>Email</span><input type="email"></label></div><label class="kfl"><span>Subject</span><input type="text" placeholder="Collaboration, job opportunity, invitation…"></label><label class="kfl"><span>Message</span><textarea rows="5"></textarea></label><div class="kf__f">{{ CAP }}<button class="kbtn">Send message →</button></div></form>{%- endcapture -%}
+<style>
+.kp{margin:0 auto 90px;max-width:1160px;text-align:left}.kp>.fvl{font-weight:800;color:#1d5fd1;font-size:15px;margin:0 0 14px;padding:0 4px}
+.kp a{text-decoration:none}.kp iframe{width:100%;height:100%;border:0;display:block}
+.kfr{border:1px dashed rgba(14,27,44,.16);border-radius:26px;padding:34px;background:#f6f8fc;overflow:hidden}
+.kcap{display:flex;align-items:center;gap:12px;width:300px;max-width:100%;height:70px;box-sizing:border-box;border:1px solid #d6dbe4;border-radius:4px;background:#f9f9f9;padding:0 14px;font-size:14px;color:#333}.kcap i{width:24px;height:24px;border:2px solid #c3c8d0;border-radius:4px;background:#fff}.kcap small{margin-left:auto;font-size:10px;color:#6a7280}
+.kf__g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.kfl{position:relative;display:block;margin-bottom:12px}
+.kfl input,.kfl textarea{width:100%;box-sizing:border-box;border:1.5px solid #dfe4ec;border-radius:12px;padding:24px 14px 9px;background:#fbfcfe;font:inherit;font-size:15px;outline:none;resize:vertical;transition:.2s}
+.kfl span{position:absolute;left:15px;top:8px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7a869c}
+.kfl input:focus,.kfl textarea:focus{border-color:#1d5fd6;background:#fff;box-shadow:0 0 0 4px rgba(29,95,214,.1)}
+.kf__f{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.kbtn{margin-left:auto;border:0;border-radius:12px;padding:15px 26px;font-weight:800;color:#fff;background:linear-gradient(90deg,#1d5fd6,#6b5cff);box-shadow:0 12px 24px -12px #1d5fd6;cursor:pointer;font-size:15px}
+.kic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#fff;border:1px solid rgba(14,27,44,.08);transition:.2s}.kic svg{width:22px;height:22px}.kic:hover{transform:translateY(-2px);box-shadow:0 10px 20px -12px rgba(14,27,44,.5)}
+.kcard{background:#fff;border:1px solid rgba(14,27,44,.08);border-radius:22px;box-shadow:0 22px 48px -34px rgba(14,27,44,.55)}
+.kh{font-size:34px;line-height:1.15;font-weight:800;color:#14203a;margin:0}.kh em{font-style:normal;background:linear-gradient(90deg,#1d5fd6,#6b5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.klbl{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7a869c;margin:0 0 6px}
+.kmail{display:flex;flex-direction:column;gap:4px}.kmail a{color:#1d5fd6;font-weight:700;font-size:15.5px}
+.kcall{font-size:14.5px;color:#3a4660;line-height:1.6;margin:0}
+/* ---------- V1 ---------- */
+.a1{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:start}
+.a1 .kh{margin:6px 0 14px}.a1__info{display:grid;grid-template-columns:auto 1fr;gap:16px 16px;margin:26px 0}
+.a1__ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#1d5fd6,#6b5cff);color:#fff;font-size:18px}
+.a1__info p{margin:0;font-size:14.5px;color:#3a4660;line-height:1.55}.a1__info b{display:block;color:#14203a;font-size:15px}
+.a1 .kcard{padding:28px}.a1 .kcard h3{margin:0 0 4px;font-size:22px;color:#14203a}.a1 .kcard .sub{margin:0 0 18px;color:#5a6680;font-size:14px}
+.a1__map{grid-column:1/-1;position:relative;height:280px;border-radius:22px;overflow:hidden;border:1px solid rgba(14,27,44,.1)}
+.a1__pin{position:absolute;left:20px;bottom:20px;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 16px 36px -18px rgba(14,27,44,.6);font-size:13.5px;color:#3a4660;line-height:1.5;max-width:330px}.a1__pin b{color:#14203a}
+.a1__pin a{display:inline-block;margin-top:6px;font-weight:700;color:#1d5fd6}
+/* ---------- V2 ---------- */
+.a2__top{text-align:center;max-width:720px;margin:0 auto 26px}.a2__top .kcall{margin-top:10px}
+.a2__tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
+.a2__t{padding:22px;display:flex;flex-direction:column;gap:8px}.a2__ti{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:20px;color:#fff;background:var(--c)}
+.a2__t b{font-size:16px;color:#14203a}.a2__t p{margin:0;font-size:13.5px;color:#4b5875;line-height:1.55}.a2__t .icons{display:flex;gap:8px;flex-wrap:wrap}
+.a2__row{display:grid;grid-template-columns:1fr 1.15fr;gap:22px}.a2__map{border-radius:22px;overflow:hidden;min-height:420px;border:1px solid rgba(14,27,44,.1)}
+.a2 .kcard{padding:26px}.a2 .kcard h3{margin:0 0 16px;font-size:21px;color:#14203a}
+/* ---------- V3 business card ---------- */
+.a3__ban{height:190px;border-radius:24px 24px 0 0;overflow:hidden;position:relative;filter:saturate(.85)}
+.a3__ban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,31,63,.05),rgba(15,31,63,.45));pointer-events:none}
+.a3__body{display:grid;grid-template-columns:360px 1fr;gap:26px;margin-top:-80px;position:relative;z-index:2;padding:0 26px}
+.a3__card{padding:26px;text-align:center}.a3__card img.ph{width:112px;height:112px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 10px 26px -10px rgba(14,27,44,.6);margin:-70px auto 10px;display:block}
+.a3__card h3{margin:0;font-size:21px;color:#14203a}.a3__card .lab{color:#1d5fd6;font-weight:700;font-size:14px;margin:4px 0 8px}.a3__card p{margin:0;font-size:13.5px;color:#4b5875;line-height:1.55}
+.a3__card .kmail{align-items:center;margin:16px 0;padding:14px 0;border-top:1px solid #eef1f6;border-bottom:1px solid #eef1f6}
+.a3__card .icons{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.a3__f{padding:28px;margin-top:40px}.a3__f h3{margin:0 0 4px;font-size:22px;color:#14203a}.a3__f .sub{margin:0 0 18px;color:#5a6680;font-size:14px}
+/* ---------- V4 dark ---------- */
+.a4{border-radius:28px;background:linear-gradient(150deg,#0f1f3f,#1b3768);padding:44px;color:#fff;position:relative;overflow:hidden}
+.a4::before{content:"";position:absolute;left:-80px;bottom:-80px;width:300px;height:300px;border-radius:50%;background:#1d5fd6;opacity:.35;filter:blur(60px)}
+.a4::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:#6b5cff;opacity:.35;filter:blur(60px)}
+.a4__g{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;position:relative;z-index:1}
+.a4 .kh{color:#fff}.a4 .kh em{background:linear-gradient(90deg,#7fb0ff,#b7a8ff);-webkit-background-clip:text;background-clip:text}
+.a4 .kcall{color:#c6d3ea;margin:14px 0 24px}.a4 .klbl{color:#8fa6cf}
+.a4__blk{margin-bottom:18px}.a4__blk p{margin:0;font-size:14.5px;color:#dfe7f6;line-height:1.55}.a4 .kmail a{color:#9cc2ff}
+.a4 .icons{display:flex;gap:8px;flex-wrap:wrap}.a4 .kic{background:rgba(255,255,255,.95)}
+.a4__map{height:170px;border-radius:16px;overflow:hidden;margin-top:18px;border:1px solid rgba(255,255,255,.15)}
+.a4 .kcard{padding:28px;color:#14203a}.a4 .kcard h3{margin:0 0 16px;font-size:22px}
+/* ---------- V5 centred ---------- */
+.a5{text-align:center}.a5 .ph{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 0 0 3px #1d5fd6,0 16px 30px -14px rgba(14,27,44,.6);margin:0 auto 14px;display:block}
+.a5 .kh{font-size:32px}.a5 .kcall{max-width:640px;margin:12px auto 20px}
+.a5__acts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.a5__btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;color:#fff;background:linear-gradient(90deg,#1d5fd6,#6b5cff)}.a5__btn.o{background:#fff;color:#1d5fd6;border:1.5px solid #c9d7f3}
+.a5 .kcard{max-width:720px;margin:0 auto 26px;padding:28px;text-align:left}.a5 .kcard h3{margin:0 0 16px;font-size:22px;color:#14203a;text-align:center}
+.a5__bot{display:grid;grid-template-columns:1fr 1.4fr;gap:0;max-width:900px!important;padding:0!important;margin:0 auto;text-align:left;overflow:hidden}
+.a5__bot .info{padding:24px}.a5__bot .info p{margin:0 0 14px;font-size:14px;color:#4b5875;line-height:1.55}.a5__bot .m{min-height:230px}
+@media(max-width:860px){.a1,.a2__row,.a4__g,.a3__body,.a5__bot{grid-template-columns:1fr}.a2__tiles{grid-template-columns:1fr}.kh{font-size:28px}.kfr{padding:18px}.a4{padding:26px}.a3__body{padding:0 10px}.a3__f{margin-top:0}}
+@media(max-width:520px){.kf__g{grid-template-columns:1fr}.kbtn{width:100%}}
+</style>
+<section class="section"><div class="wrap">
+
+<!-- V1 -->
+<div class="kp"><p class="fvl">Version 1 · Headline + contact details left, form card right, wide map with address card</p><div class="kfr"><div class="a1">
+<div><p class="eyebrow" style="margin:0">Get in touch</p><h2 class="kh">Let's talk about <em>heat, waves</em> and materials</h2><p class="kcall">{{ p.callout }}</p>
+<div class="a1__info"><span class="a1__ic">✉</span><div><b>Email</b><div class="kmail"><a href="mailto:dineshtgm@gmail.com">dineshtgm@gmail.com</a><a href="mailto:dineshtgm@hanyang.ac.kr">dineshtgm@hanyang.ac.kr</a></div></div>
+<span class="a1__ic">⌖</span><div><b>Lab</b><p>{{ ADDR }}</p></div>
+<span class="a1__ic">⏱</span><div><b>Response time</b><p>I usually reply within 12 hours.</p></div></div>
+<p class="klbl">Find me online</p><div style="display:flex;gap:8px;flex-wrap:wrap">{{ ICONS }}</div></div>
+<div class="kcard"><h3>Send me a message</h3><p class="sub">Collaborations, industry roles, invitations.</p>{{ FORM }}</div>
+<div class="a1__map">{{ MAP }}<div class="a1__pin"><b>Engineering Building III (제3공학관)</b><br>Hanyang University ERICA, Ansan<br><a href="https://maps.google.com/?q=Hanyang+University+ERICA+Engineering+Building+III" target="_blank" rel="noopener">Get directions →</a></div></div>
+</div></div></div>
+
+<!-- V2 -->
+<div class="kp"><p class="fvl">Version 2 · Three info tiles on top, then map beside the form</p><div class="kfr a2">
+<div class="a2__top"><p class="eyebrow" style="margin:0">Get in touch</p><h2 class="kh">Let's talk about <em>heat, waves</em> and materials</h2><p class="kcall">{{ p.callout }}</p></div>
+<div class="a2__tiles">
+<div class="kcard a2__t"><span class="a2__ti" style="--c:linear-gradient(135deg,#1d5fd6,#4b8bff)">✉</span><b>Email</b><div class="kmail"><a href="mailto:dineshtgm@gmail.com">dineshtgm@gmail.com</a><a href="mailto:dineshtgm@hanyang.ac.kr">dineshtgm@hanyang.ac.kr</a></div><p>Usually replies within 12 hours</p></div>
+<div class="kcard a2__t"><span class="a2__ti" style="--c:linear-gradient(135deg,#6b5cff,#9b8cff)">⌖</span><b>Lab address</b><p>{{ ADDR }}</p></div>
+<div class="kcard a2__t"><span class="a2__ti" style="--c:linear-gradient(135deg,#0ea5a0,#33c3b9)">↗</span><b>Profiles</b><p>Publications, citations and network</p><div class="icons">{{ ICONS }}</div></div>
+</div>
+<div class="a2__row"><div class="a2__map">{{ MAP }}</div><div class="kcard"><h3>Send me a message</h3>{{ FORM }}</div></div>
+</div></div>
+
+<!-- V3 -->
+<div class="kp"><p class="fvl">Version 3 · Map banner with a "business card" and the form overlapping it</p><div class="kfr" style="padding:0 0 30px">
+<div class="a3__ban">{{ MAP }}</div>
+<div class="a3__body">
+<div class="kcard a3__card"><img class="ph" src="{{ '/images/profile.jpg' | relative_url }}" alt="Dr. Dineshkumar Mani"><h3>Dr. Dineshkumar Mani</h3><p class="lab">Advanced Electronics &amp; Sensors Lab</p><p>Dept. of Materials Science &amp; Chemical Engineering<br>Hanyang University ERICA, Ansan 15588, Korea</p><div class="kmail"><a href="mailto:dineshtgm@gmail.com">dineshtgm@gmail.com</a><a href="mailto:dineshtgm@hanyang.ac.kr">dineshtgm@hanyang.ac.kr</a></div><div class="icons">{{ ICONS }}</div></div>
+<div class="kcard a3__f"><h3>Let's talk about <span style="color:#1d5fd6">heat, waves</span> and materials</h3><p class="sub">Open to collaboration, industry R&amp;D roles and invitations. I usually reply within 12 hours.</p>{{ FORM }}</div>
+</div></div></div>
+
+<!-- V4 -->
+<div class="kp"><p class="fvl">Version 4 · Dark navy section with a white form floating on it</p><div class="a4"><div class="a4__g">
+<div><p class="klbl" style="color:#9cc2ff">Get in touch</p><h2 class="kh">Let's talk about <em>heat, waves</em> and materials</h2><p class="kcall">{{ p.callout }}</p>
+<div class="a4__blk"><p class="klbl">Email</p><div class="kmail"><a href="mailto:dineshtgm@gmail.com">dineshtgm@gmail.com</a><a href="mailto:dineshtgm@hanyang.ac.kr">dineshtgm@hanyang.ac.kr</a></div></div>
+<div class="a4__blk"><p class="klbl">Lab</p><p>{{ ADDR }}</p></div>
+<div class="a4__blk"><p class="klbl">Profiles</p><div class="icons">{{ ICONS }}</div></div>
+<div class="a4__map">{{ MAP }}</div></div>
+<div class="kcard"><h3>Send me a message</h3>{{ FORM }}<p style="margin:14px 0 0;font-size:13px;color:#5a6680">⏱ I usually reply within <b>12 hours</b>.</p></div>
+</div></div></div>
+
+<!-- V5 -->
+<div class="kp"><p class="fvl">Version 5 · Centred: photo, quick actions, form, then address with map</p><div class="kfr a5">
+<img class="ph" src="{{ '/images/profile.jpg' | relative_url }}" alt="Dr. Dineshkumar Mani"><h2 class="kh">Let's talk about <em>heat, waves</em> and materials</h2><p class="kcall">{{ p.callout }}</p>
+<div class="a5__acts"><a class="a5__btn" href="mailto:dineshtgm@gmail.com">✉ dineshtgm@gmail.com</a>{% for l in p.links %}<a class="a5__btn o" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a>{% endfor %}</div>
+<div class="kcard"><h3>Send me a message</h3>{{ FORM }}</div>
+<div class="kcard a5__bot"><div class="info"><p class="klbl">Visit</p><p><b style="color:#14203a">Dr. Dineshkumar Mani</b><br>{{ ADDR }}</p><p class="klbl">Email</p><div class="kmail"><a href="mailto:dineshtgm@gmail.com">dineshtgm@gmail.com</a><a href="mailto:dineshtgm@hanyang.ac.kr">dineshtgm@hanyang.ac.kr</a></div></div><div class="m">{{ MAP }}</div></div>
+</div></div>
+
+</div></section>
