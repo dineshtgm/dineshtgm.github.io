@@ -974,3 +974,4 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .ct4 .cform__trap{display:none}
 .ct4 .kbtn:disabled{opacity:.6;cursor:wait;transform:none}
 .ct4 .h-captcha{margin:4px 0 2px;min-height:78px}
+.ct4 .kic{background:transparent;border:0;width:auto;height:auto;padding:2px}.ct4 .kic svg{width:30px;height:30px}.ct4 .icons{gap:16px;align-items:center}.ct4 .kic:hover{box-shadow:none;transform:translateY(-2px) scale(1.06)}
