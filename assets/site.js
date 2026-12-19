@@ -389,3 +389,16 @@
     setTimeout(function(){ qa.classList.remove("is-throwing"); }, 4600);
   }
 })();
+
+/* certificate lightbox */
+(function(){
+  var lb=document.getElementById("lb"); if(!lb) return;
+  var img=document.getElementById("lbImg"), cap=document.getElementById("lbCap");
+  function close(){ lb.hidden=true; img.src=""; document.body.style.overflow=""; }
+  document.addEventListener("click",function(e){
+    var t=e.target.closest(".aw__th");
+    if(t){ img.src=t.dataset.full; img.alt=t.dataset.cap||""; cap.textContent=t.dataset.cap||""; lb.hidden=false; document.body.style.overflow="hidden"; return; }
+    if(e.target.closest("[data-lbclose]")) close();
+  });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!lb.hidden) close(); });
+})();

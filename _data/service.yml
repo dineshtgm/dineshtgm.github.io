@@ -5,10 +5,10 @@ editorial:
   - { year: "now",  text: "Reviewer: 60+ verified reviews for 14 journals, incl. <i>Small</i>, <i>Chem. Eng. J.</i>, <i>ACS AMI</i>, <i>J. Mater. Sci. Technol.</i>", tag: "" }
 
 honours:
-  - { year: "2025", text: "Academic Excellence Award, doctoral research", tag: "Award" }
-  - { year: "2024", text: "Best Poster Award (RSC Nanoscale), AsiaNANO 2024, IIT Madras", tag: "Award" }
-  - { year: "2024", text: "Best Poster Award, Polymer Society of Korea, Fall Meeting", tag: "Award" }
-  - { year: "2023", text: "Best Oral Presenter Award, Polymer Society of Korea, Spring Meeting", tag: "Award" }
+  - { year: "2025", text: "Academic Excellence Award (학술상), doctoral research, Korea National University of Transportation", tag: "Award", cert: "phd-academic-excellence-2025", short: "Academic Excellence Award", venue: "Ph.D., Korea National University of Transportation" }
+  - { year: "2024", text: "Nanoscale Poster Prize (Royal Society of Chemistry), AsiaNANO 2024, IIT Madras, India", tag: "Award", cert: "nanoscale-poster-prize-2024", extra: "asianano-certificate-2024", short: "Nanoscale Poster Prize", venue: "Royal Society of Chemistry · AsiaNANO 2024, IIT Madras" }
+  - { year: "2024", text: "Excellent Paper Presentation Award, Top Prize (최우수논문발표상), Poster, Polymer Society of Korea, Fall Meeting", tag: "Award", cert: "psk-poster-2024", short: "Top Paper Presentation Award (Poster)", venue: "Polymer Society of Korea · Fall Meeting 2024" }
+  - { year: "2023", text: "Excellent Paper Presentation Award (우수논문발표상), Oral (English), Polymer Society of Korea, Spring Meeting", tag: "Award", cert: "psk-oral-2023", short: "Excellent Paper Presentation Award (Oral)", venue: "Polymer Society of Korea · Spring Meeting 2023" }
 
 mentoring:
   total: 5
@@ -19,10 +19,10 @@ mentoring:
   note: "Every mentee has published at least one peer-reviewed paper from this work."
 
 talks:
-  - { year: 2024, title: "Janus polyurethane composite for thermal conduction and EMI shielding", venue: "AsiaNANO 2024, IIT Madras, India", award: "Best Poster" }
-  - { year: 2024, title: "Janus PU films with aligned graphene fluoride and liquid metal", venue: "Polymer Society of Korea, Fall Meeting, Busan", award: "Best Poster" }
+  - { year: 2024, title: "Janus polyurethane composite for thermal conduction and EMI shielding", venue: "AsiaNANO 2024, IIT Madras, India", award: "Nanoscale Poster Prize" }
+  - { year: 2024, title: "Janus PU films with aligned graphene fluoride and liquid metal", venue: "Polymer Society of Korea, Fall Meeting, Busan", award: "Top Presentation Award" }
   - { year: 2023, title: "Anisotropically aligned graphene nanoplatelets in PU for high EMI shielding and thermal management", venue: "ACS Fall 2023, San Francisco, USA", award: "" }
-  - { year: 2023, title: "Aligned graphene nanoplatelets in PU films for in-plane thermal conductivity and EMI shielding", venue: "Polymer Society of Korea, Spring Meeting, Daejeon", award: "Best Oral" }
+  - { year: 2023, title: "Aligned graphene nanoplatelets in PU films for in-plane thermal conductivity and EMI shielding", venue: "Polymer Society of Korea, Spring Meeting, Daejeon", award: "Excellent Presentation Award" }
   - { year: 2022, title: "Hybrid MXene/rGO shell on PMMA bead core for tunable thermal and EMI nanocomposites", venue: "Polymer Society of Korea, Spring Meeting, Daejeon", award: "" }
   - { year: 2021, title: "Graphene fluoride assembled PU foam based epoxy composites", venue: "Society of Adhesion and Interface, Fall Meeting, Jeju", award: "" }
   - { year: 2020, title: "Vertically aligned copper nanowire networks in epoxy composites", venue: "Polymer Society of Korea, Fall Meeting, Jeju", award: "" }

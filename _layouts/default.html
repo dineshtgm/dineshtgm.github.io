@@ -59,6 +59,7 @@
 </footer>
 <!-- ===== quick-help assistant ===== -->
 <script type="application/json" id="qaKB">{"p":{"name":{{ p.name | jsonify }},"position":{{ p.position | jsonify }},"email":{{ p.email | jsonify }},"location":{{ p.location | jsonify }},"tags":{{ p.tags | jsonify }},"stats":{{ p.stats | jsonify }},"bio":{{ p.bio | jsonify }},"links":{{ p.links | jsonify }}},"areas":{{ site.data.research_areas | jsonify }},"exp":{{ site.data.experience | jsonify }},"svc":{{ site.data.service | jsonify }},"grants":{{ site.data.grants | jsonify }},"pubs":{{ site.data.publications | jsonify }}}</script>
+<div class="lb" id="lb" hidden><div class="lb__back" data-lbclose></div><figure class="lb__fig"><button type="button" class="lb__x" data-lbclose aria-label="Close">×</button><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure></div>
 <div class="qa" id="qa" data-base="{{ '/' | relative_url }}">
   <button class="qa__fab qa__catbtn" id="qaFab" aria-label="Open quick help" aria-expanded="false">
     <span class="qa__swing">
