@@ -8,6 +8,10 @@ heading: "Service to the field & recognition"
 lead: "Editorial roles, peer review, awards and collaborators."
 ---
 {%- assign p = site.data.profile -%}
+{%- assign C = site.data.collaborators -%}
+{%- capture pin -%}<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>{%- endcapture -%}
+{%- capture gs -%}<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6 9.2v4L12 20l6-3.8v-4L12 15.5 6 12.2z"/></svg>{%- endcapture -%}
+{%- capture web -%}<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-9 9h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>{%- endcapture -%}
 <!-- ===================== SERVICE ===================== -->
 <section class="section" id="service">
   <div class="wrap two">
@@ -21,7 +25,7 @@ lead: "Editorial roles, peer review, awards and collaborators."
       
       <ol class="h3">{% for s in site.data.service.honours %}<li class="reveal"><span class="h3__dot"></span><div class="h3__card"><div><span class="h3__y">{{ s.year }}</span><b>{{ s.short }}</b><em>{{ s.venue }}</em>{% if s.extra %}<button type="button" class="aw__th h__ex" data-full="{{ '/images/awards/' | append: s.extra | append: '.jpg' | relative_url }}" data-cap="Presentation certificate, AsiaNANO 2024">+ Presentation certificate</button>{% endif %}</div>{% if s.cert %}<button type="button" class="aw__th h3__b" data-full="{{ '/images/awards/' | append: s.cert | append: '.jpg' | relative_url }}" data-cap="{{ s.text | escape }}"><img src="{{ '/images/awards/' | append: s.cert | append: '-thumb.jpg' | relative_url }}" alt="Certificate: {{ s.short | escape }}" loading="lazy"></button>{% endif %}</div></li>{% endfor %}</ol>
       <p class="eyebrow cb__eb">Collaborators</p>
-      <div class="cb cb--side">{% for c in site.data.collaborators %}<article class="cb__c reveal" style="--ac:{{ c.accent }}"><div class="cb__logo"><img src="{{ '/images/logos/' | append: c.logo | relative_url }}" alt="{{ c.org }}" loading="lazy"></div><div class="cb__b"><span class="cb__role">{{ c.role }}</span><h3>{{ c.name }}</h3>{% if c.title %}<p class="cb__t">{{ c.title }}</p>{% endif %}{% if c.dept %}<p>{{ c.dept }}</p>{% endif %}<p class="cb__org">{{ c.org }}</p><div class="cb__f"><span class="cb__pl">{{ c.flag }} {{ c.place }}</span><span class="cb__ty">{{ c.type }}</span></div><div class="cb__lns">{% if c.link %}<a class="cb__ln" href="{{ c.link }}" target="_blank" rel="noopener">{{ c.link_label }} →</a>{% endif %}{% if c.link2 %}<a class="cb__ln cb__ln--o" href="{{ c.link2 }}" target="_blank" rel="noopener">{{ c.link2_label }} ↗</a>{% endif %}</div></div></article>{% endfor %}</div>
+      <div class="clb">{% assign groups = "Korea|Ireland" | split: "|" %}{% for g in groups %}<div class="v4__g"><p class="v4__h">{{ pin }} {{ g }}</p>{% for c in C %}{% if c.place contains g %}<div class="v4__c" style="--ac:{{ c.accent }}"><span class="v4__lg"><img src="{{ '/images/logos/' | append: c.logo | relative_url }}" alt="{{ c.org }}"></span><div class="v4__b"><small>{{ c.role }}</small><b>{{ c.name }}</b><em>{% if c.title %}{{ c.title }} · {% endif %}{{ c.org }}, {{ c.place | split: "," | first }}</em></div><div class="v4__a">{% if c.link %}<a href="{{ c.link }}" target="_blank" rel="noopener">{{ gs }}Scholar</a>{% endif %}{% if c.link2 %}<a class="o" href="{{ c.link2 }}" target="_blank" rel="noopener">{{ web }}Lab</a>{% endif %}</div></div>{% endif %}{% endfor %}</div>{% endfor %}</div>
     </div>
   </div>
 </section>
