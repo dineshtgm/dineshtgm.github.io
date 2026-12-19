@@ -1,0 +1,38 @@
+---
+layout: "default"
+title: "Editorial designs"
+slug: "service"
+permalink: "/editorial-styles/"
+sitemap: false
+kicker: "Preview"
+heading: "Five designs for Editorial & Peer Review"
+lead: "Shown at the same column width as on the Service page. Pick one."
+---
+<section class="section"><div class="wrap hvw"><div class="hv"><p class="fvl">Version 1 · Timeline (matches Honours)</p><p class="eyebrow">Editorial &amp; Peer Review</p><ol class="e1">{% for s in site.data.service.editorial %}<li><span class="e1__dot">{{ s.icon }}</span><div class="e1__card"><span class="e1__r">{{ s.role }}</span><b>{{ s.what }}</b><em>{{ s.where }}</em></div><span class="live"><i></i>Active</span></li>{% endfor %}</ol></div><div class="hv"><p class="fvl">Version 2 · Role cards</p><p class="eyebrow">Editorial &amp; Peer Review</p><div class="e2">{% for s in site.data.service.editorial %}<div class="e2__c"><span class="e2__ic">{{ s.icon }}</span><span class="e2__r">{{ s.role }}</span><b>{{ s.what }}</b><em>{{ s.where }}</em><span class="live"><i></i>Active</span></div>{% endfor %}</div></div><div class="hv"><p class="fvl">Version 3 · Stats + list</p><p class="eyebrow">Editorial &amp; Peer Review</p><div class="e3"><div class="e3__stats"><div><b>1</b><span>Journal editor</span></div><div><b>1</b><span>Special issue</span></div><div><b>60+</b><span>Reviews · 14 journals</span></div></div><ul class="e3__list">{% for s in site.data.service.editorial %}<li><span class="e3__r">{{ s.role }}</span><span>{{ s.what }}, {{ s.where }}</span></li>{% endfor %}</ul></div></div><div class="hv"><p class="fvl">Version 4 · Coloured role badges</p><p class="eyebrow">Editorial &amp; Peer Review</p><ul class="e4">{% for s in site.data.service.editorial %}<li><span class="e4__badge e4--{{ forloop.index }}">{{ s.icon }} {{ s.role }}</span><span class="e4__txt"><b>{{ s.what }}</b><em>{{ s.where }}</em></span><span class="live"><i></i>Active</span></li>{% endfor %}</ul></div><div class="hv"><p class="fvl">Version 5 · Icon rows</p><p class="eyebrow">Editorial &amp; Peer Review</p><div class="e5">{% for s in site.data.service.editorial %}<div class="e5__row"><span class="e5__ic e5--{{ forloop.index }}">{{ s.icon }}</span><div><b>{{ s.role }}</b><span>{{ s.what }}</span><em>{{ s.where }}</em></div></div>{% endfor %}</div></div></div></section>
+<style>
+.hvw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 48px}.hv{min-width:0}
+.fvl{font:800 12px var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:#c2410c;margin:0 0 6px}
+.hv b{font:800 .95rem/1.35 var(--f-head);color:#0f1d38}.hv em{font-style:normal;font-weight:400;font-size:.8rem;color:#6b7a94}
+.hv .live{margin-left:0}
+/* 1 */
+.e1{list-style:none;margin:0;padding:0 0 0 30px;position:relative}.e1:before{content:"";position:absolute;left:13px;top:10px;bottom:10px;width:2px;background:linear-gradient(#3d8bff,#7a6bff)}
+.e1 li{position:relative;display:flex;align-items:center;gap:.6rem;margin-bottom:12px;background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem}
+.e1__dot{position:absolute;left:-31px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid #3d8bff;display:grid;place-items:center;font-size:.85rem}
+.e1__card{flex:1;display:flex;flex-direction:column;min-width:0}.e1__r{font:800 .72rem var(--f-head);color:#1d5bd8;letter-spacing:.08em;text-transform:uppercase}
+/* 2 */
+.e2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.e2__c{display:flex;flex-direction:column;gap:.25rem;background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:14px;padding:1rem}
+.e2__ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#e6eefc,#f1e9ff);font-size:1.2rem;margin-bottom:.3rem}
+.e2__r{font:800 .7rem var(--f-head);color:#1d5bd8;letter-spacing:.08em;text-transform:uppercase}.e2 b{font-size:.86rem}.e2 em{font-size:.74rem}.e2 .live{align-self:flex-start;margin-top:.3rem}
+/* 3 */
+.e3__stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}.e3__stats div{background:linear-gradient(135deg,#1d5bd8,#3d8bff);color:#fff;border-radius:14px;padding:.9rem;text-align:center}
+.e3__stats b{display:block;color:#fff;font:900 1.7rem/1 var(--f-head)}.e3__stats span{font-size:.74rem;color:#dbe7ff}
+.e3__list{list-style:none;margin:0;padding:0}.e3__list li{display:flex;gap:.8rem;padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.86rem;color:#33435e}.e3__r{flex:none;width:7.5rem;font:800 .74rem var(--f-head);color:#1d5bd8;text-transform:uppercase;letter-spacing:.06em}
+/* 4 */
+.e4{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}.e4 li{display:flex;align-items:center;gap:.9rem;background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:14px;padding:.75rem .9rem}
+.e4__badge{flex:none;width:8.6rem;text-align:center;font:800 .72rem var(--f-head);color:#fff;border-radius:99px;padding:.4rem .5rem}.e4--1{background:linear-gradient(90deg,#1d5bd8,#3d8bff)}.e4--2{background:linear-gradient(90deg,#7a6bff,#a855f7)}.e4--3{background:linear-gradient(90deg,#0f8f7a,#1ab394)}
+.e4__txt{flex:1;display:flex;flex-direction:column;min-width:0}
+/* 5 */
+.e5{display:flex;flex-direction:column;gap:14px}.e5__row{display:flex;gap:1rem;align-items:flex-start}.e5__row div{display:flex;flex-direction:column}
+.e5__ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.5rem;color:#fff}.e5--1{background:linear-gradient(135deg,#1d5bd8,#3d8bff)}.e5--2{background:linear-gradient(135deg,#7a6bff,#a855f7)}.e5--3{background:linear-gradient(135deg,#0f8f7a,#1ab394)}
+.e5__row b{font-size:1rem}.e5__row span{font-size:.88rem;color:#33435e}
+</style>
