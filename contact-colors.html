@@ -1,0 +1,89 @@
+---
+layout: "default"
+title: "Contact colours"
+slug: "contact"
+permalink: "/contact-colors/"
+sitemap: false
+kicker: "Preview"
+heading: "Version 4 in five colour schemes"
+lead: "Same layout, new backgrounds, and a redesigned full-width Send button with a paper-plane icon under the check box. Pick one."
+---
+{%- assign p = site.data.profile -%}
+{%- capture MAP -%}<iframe title="Map: Engineering Building III, Hanyang University ERICA" src="https://maps.google.com/maps?q=Hanyang%20University%20ERICA%20Engineering%20Building%20III&amp;z=17&amp;output=embed" loading="lazy"></iframe>{%- endcapture -%}
+{%- capture CAP -%}<div class="kcap"><i></i>I am human<small>hCaptcha</small></div>{%- endcapture -%}
+{%- capture ICONS -%}{% for l in p.links %}<a class="kic" href="{{ l.url }}" target="_blank" rel="noopener" title="{{ l.name }}">{{ site.data.brand[l.name] }}</a>{% endfor %}{%- endcapture -%}
+{%- capture ADDR -%}Advanced Electronics &amp; Sensors Lab<br>Dept. of Materials Science &amp; Chemical Engineering<br>Hanyang University ERICA, Ansan 15588, Korea{%- endcapture -%}
+{%- capture FORM -%}<form class="kf" onsubmit="return false"><div class="kf__g"><label class="kfl"><span>Name</span><input type="text"></label><label class="kfl"><span>Email</span><input type="email"></label></div><label class="kfl"><span>Subject</span><input type="text" placeholder="Collaboration, job opportunity, invitation…"></label><label class="kfl"><span>Message</span><textarea rows="5"></textarea></label>{{ CAP }}<button class="kbtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M2.5 11.2 20.6 3.4c.8-.3 1.5.4 1.2 1.2l-7.8 18.1c-.3.8-1.5.7-1.7-.1l-1.8-6.9-6.9-1.8c-.8-.2-.9-1.4-.1-1.7zm8.6 4.1 1.2 4.6 5.6-13-13 5.6 4.6 1.2 4.2-3.6-2.6 5.2z"/></svg>Send message</button></form>{%- endcapture -%}
+<style>
+.kp{margin:0 auto 90px;max-width:1160px;text-align:left}.kp>.fvl{font-weight:800;color:#1d5fd1;font-size:15px;margin:0 0 14px;padding:0 4px}
+.kp a{text-decoration:none}.kp iframe{width:100%;height:100%;border:0;display:block}
+.kfr{border:1px dashed rgba(14,27,44,.16);border-radius:26px;padding:34px;background:#f6f8fc;overflow:hidden}
+.kcap{display:flex;align-items:center;gap:12px;width:300px;max-width:100%;height:70px;box-sizing:border-box;border:1px solid #d6dbe4;border-radius:4px;background:#f9f9f9;padding:0 14px;font-size:14px;color:#333}.kcap i{width:24px;height:24px;border:2px solid #c3c8d0;border-radius:4px;background:#fff}.kcap small{margin-left:auto;font-size:10px;color:#6a7280}
+.kf__g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.kfl{position:relative;display:block;margin-bottom:12px}
+.kfl input,.kfl textarea{width:100%;box-sizing:border-box;border:1.5px solid #dfe4ec;border-radius:12px;padding:24px 14px 9px;background:#fbfcfe;font:inherit;font-size:15px;outline:none;resize:vertical;transition:.2s}
+.kfl span{position:absolute;left:15px;top:8px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7a869c}
+.kfl input:focus,.kfl textarea:focus{border-color:#1d5fd6;background:#fff;box-shadow:0 0 0 4px rgba(29,95,214,.1)}
+.kbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;border:0;border-radius:14px;height:54px;font-weight:800;font-size:16px;letter-spacing:.01em;color:#fff;background:var(--btn);box-shadow:0 14px 26px -14px var(--btnsh);cursor:pointer;transition:transform .2s,filter .2s}.kbtn:hover{transform:translateY(-2px);filter:brightness(1.08)}.kbtn svg{transition:transform .25s}.kbtn:hover svg{transform:translate(3px,-3px)}.kcap{width:100%}
+.kic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#fff;border:1px solid rgba(14,27,44,.08);transition:.2s}.kic svg{width:22px;height:22px}.kic:hover{transform:translateY(-2px);box-shadow:0 10px 20px -12px rgba(14,27,44,.5)}
+.kcard{background:#fff;border:1px solid rgba(14,27,44,.08);border-radius:22px;box-shadow:0 22px 48px -34px rgba(14,27,44,.55)}
+.kh{font-size:34px;line-height:1.15;font-weight:800;color:#14203a;margin:0}.kh em{font-style:normal;background:linear-gradient(90deg,#1d5fd6,#6b5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.klbl{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7a869c;margin:0 0 6px}
+.kmail{display:flex;flex-direction:column;gap:4px}.kmail a{color:#1d5fd6;font-weight:700;font-size:15.5px}
+.kcall{font-size:14.5px;color:#3a4660;line-height:1.6;margin:0}
+
+.a4{border-radius:28px;background:var(--bg);padding:44px;color:var(--fg);position:relative;overflow:hidden}
+.a4::before{content:"";position:absolute;left:-80px;bottom:-80px;width:300px;height:300px;border-radius:50%;background:var(--g1);opacity:.45;filter:blur(60px)}
+.a4::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:var(--g2);opacity:.45;filter:blur(60px)}
+.a4__g{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;position:relative;z-index:1}
+.a4 .kh{color:var(--fg)}.a4 .kh em{background:var(--hl);-webkit-background-clip:text;background-clip:text;color:transparent}
+.a4 .kcall{color:var(--mut);margin:14px 0 24px}.a4 .klbl{color:var(--lbl)}
+.a4__blk{margin-bottom:18px}.a4__blk p{margin:0;font-size:14.5px;color:var(--txt);line-height:1.55}.a4 .kmail a{color:var(--link)}
+.a4 .icons{display:flex;gap:8px;flex-wrap:wrap}.a4 .kic{background:#fff}
+.a4__map{height:170px;border-radius:16px;overflow:hidden;margin-top:18px;border:1px solid var(--bd)}
+.a4 .kcard{padding:28px;color:#14203a}.a4 .kcard h3{margin:0 0 16px;font-size:22px}
+.a4 .rt{margin:12px 0 0;font-size:13px;color:#5a6680;text-align:center}
+@media(max-width:860px){.a4__g{grid-template-columns:1fr}.kh{font-size:28px}.a4{padding:24px}}
+@media(max-width:520px){.kf__g{grid-template-columns:1fr}}
+</style>
+<section class="section"><div class="wrap">
+<div class="kp"><p class="fvl">Version A · Soft sky glass (light)</p><div class="a4" style="--bg:linear-gradient(140deg,#e6f0ff,#f3ecff 60%,#e9f7ff);--fg:#14203a;--mut:#46536e;--lbl:#1d5fd6;--txt:#2c3852;--link:#1d5fd6;--bd:rgba(14,27,44,.1);--g1:#9cc2ff;--g2:#c9b8ff;--hl:linear-gradient(90deg,#1d5fd6,#6b5cff);--btn:linear-gradient(90deg,#1d5fd6,#6b5cff);--btnsh:#1d5fd6"><div class="a4__g">
+<div><p class="klbl">Get in touch</p><h2 class="kh">Let's talk about <em>heat, waves</em> and materials</h2><p class="kcall">{{ p.callout }}</p>
+<div class="a4__blk"><p class="klbl">Email</p><div class="kmail"><a href="mailto:dineshtgm@gmail.com">dineshtgm@gmail.com</a><a href="mailto:dineshtgm@hanyang.ac.kr">dineshtgm@hanyang.ac.kr</a></div></div>
+<div class="a4__blk"><p class="klbl">Lab</p><p>{{ ADDR }}</p></div>
+<div class="a4__blk"><p class="klbl">Profiles</p><div class="icons">{{ ICONS }}</div></div>
+<div class="a4__map">{{ MAP }}</div></div>
+<div class="kcard"><h3>Send me a message</h3>{{ FORM }}<p class="rt">⏱ I usually reply within <b>12 hours</b>.</p></div>
+</div></div></div>
+<div class="kp"><p class="fvl">Version B · Deep teal</p><div class="a4" style="--bg:linear-gradient(150deg,#0b3b3f,#0f5a5c);--fg:#fff;--mut:#c4e3e1;--lbl:#7fe0d6;--txt:#e3f4f2;--link:#8ff0e5;--bd:rgba(255,255,255,.16);--g1:#14b8a6;--g2:#38bdf8;--hl:linear-gradient(90deg,#7fe0d6,#9fd8ff);--btn:linear-gradient(90deg,#0f766e,#0ea5a0);--btnsh:#0f766e"><div class="a4__g">
+<div><p class="klbl">Get in touch</p><h2 class="kh">Let's talk about <em>heat, waves</em> and materials</h2><p class="kcall">{{ p.callout }}</p>
+<div class="a4__blk"><p class="klbl">Email</p><div class="kmail"><a href="mailto:dineshtgm@gmail.com">dineshtgm@gmail.com</a><a href="mailto:dineshtgm@hanyang.ac.kr">dineshtgm@hanyang.ac.kr</a></div></div>
+<div class="a4__blk"><p class="klbl">Lab</p><p>{{ ADDR }}</p></div>
+<div class="a4__blk"><p class="klbl">Profiles</p><div class="icons">{{ ICONS }}</div></div>
+<div class="a4__map">{{ MAP }}</div></div>
+<div class="kcard"><h3>Send me a message</h3>{{ FORM }}<p class="rt">⏱ I usually reply within <b>12 hours</b>.</p></div>
+</div></div></div>
+<div class="kp"><p class="fvl">Version C · Indigo to violet</p><div class="a4" style="--bg:linear-gradient(140deg,#2a2a8f,#5b3cc4 60%,#7a4fd6);--fg:#fff;--mut:#dcd6ff;--lbl:#c3b8ff;--txt:#efeaff;--link:#d6ccff;--bd:rgba(255,255,255,.18);--g1:#3b82f6;--g2:#e879f9;--hl:linear-gradient(90deg,#c3e0ff,#ffd1f7);--btn:linear-gradient(90deg,#4338ca,#7c3aed);--btnsh:#5b21b6"><div class="a4__g">
+<div><p class="klbl">Get in touch</p><h2 class="kh">Let's talk about <em>heat, waves</em> and materials</h2><p class="kcall">{{ p.callout }}</p>
+<div class="a4__blk"><p class="klbl">Email</p><div class="kmail"><a href="mailto:dineshtgm@gmail.com">dineshtgm@gmail.com</a><a href="mailto:dineshtgm@hanyang.ac.kr">dineshtgm@hanyang.ac.kr</a></div></div>
+<div class="a4__blk"><p class="klbl">Lab</p><p>{{ ADDR }}</p></div>
+<div class="a4__blk"><p class="klbl">Profiles</p><div class="icons">{{ ICONS }}</div></div>
+<div class="a4__map">{{ MAP }}</div></div>
+<div class="kcard"><h3>Send me a message</h3>{{ FORM }}<p class="rt">⏱ I usually reply within <b>12 hours</b>.</p></div>
+</div></div></div>
+<div class="kp"><p class="fvl">Version D · Warm cream (light)</p><div class="a4" style="--bg:linear-gradient(140deg,#fbf5ea,#f6ecdc);--fg:#1f2a44;--mut:#5b5446;--lbl:#b4652a;--txt:#3b3a36;--link:#1d5fd6;--bd:rgba(60,40,10,.12);--g1:#f8c99a;--g2:#ffe2b8;--hl:linear-gradient(90deg,#c2410c,#e08a2b);--btn:linear-gradient(90deg,#1f2a44,#34446b);--btnsh:#1f2a44"><div class="a4__g">
+<div><p class="klbl">Get in touch</p><h2 class="kh">Let's talk about <em>heat, waves</em> and materials</h2><p class="kcall">{{ p.callout }}</p>
+<div class="a4__blk"><p class="klbl">Email</p><div class="kmail"><a href="mailto:dineshtgm@gmail.com">dineshtgm@gmail.com</a><a href="mailto:dineshtgm@hanyang.ac.kr">dineshtgm@hanyang.ac.kr</a></div></div>
+<div class="a4__blk"><p class="klbl">Lab</p><p>{{ ADDR }}</p></div>
+<div class="a4__blk"><p class="klbl">Profiles</p><div class="icons">{{ ICONS }}</div></div>
+<div class="a4__map">{{ MAP }}</div></div>
+<div class="kcard"><h3>Send me a message</h3>{{ FORM }}<p class="rt">⏱ I usually reply within <b>12 hours</b>.</p></div>
+</div></div></div>
+<div class="kp"><p class="fvl">Version E · Charcoal slate with blue accent</p><div class="a4" style="--bg:linear-gradient(150deg,#1b2230,#2b3445);--fg:#fff;--mut:#c2cad8;--lbl:#7fb0ff;--txt:#e2e7f0;--link:#9cc2ff;--bd:rgba(255,255,255,.14);--g1:#3b82f6;--g2:#22d3ee;--hl:linear-gradient(90deg,#7fb0ff,#67e8f9);--btn:linear-gradient(90deg,#2563eb,#0ea5e9);--btnsh:#2563eb"><div class="a4__g">
+<div><p class="klbl">Get in touch</p><h2 class="kh">Let's talk about <em>heat, waves</em> and materials</h2><p class="kcall">{{ p.callout }}</p>
+<div class="a4__blk"><p class="klbl">Email</p><div class="kmail"><a href="mailto:dineshtgm@gmail.com">dineshtgm@gmail.com</a><a href="mailto:dineshtgm@hanyang.ac.kr">dineshtgm@hanyang.ac.kr</a></div></div>
+<div class="a4__blk"><p class="klbl">Lab</p><p>{{ ADDR }}</p></div>
+<div class="a4__blk"><p class="klbl">Profiles</p><div class="icons">{{ ICONS }}</div></div>
+<div class="a4__map">{{ MAP }}</div></div>
+<div class="kcard"><h3>Send me a message</h3>{{ FORM }}<p class="rt">⏱ I usually reply within <b>12 hours</b>.</p></div>
+</div></div></div>
+</div></section>
