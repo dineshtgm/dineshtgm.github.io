@@ -750,3 +750,4 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .live i:after{content:"";position:absolute;inset:0;border-radius:50%;background:#22c55e;animation:livePing 1.6s cubic-bezier(0,0,.2,1) infinite}
 @keyframes livePing{0%{transform:scale(1);opacity:.8}80%,100%{transform:scale(2.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){.live i:after{animation:none}}
+.pg__logo--tipa img,.pg__logo--nrf img{height:52px}@media(max-width:520px){.pg__logo--tipa img,.pg__logo--nrf img{height:40px}}
