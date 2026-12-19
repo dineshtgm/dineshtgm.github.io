@@ -914,3 +914,4 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .eyebrow.sh{border-left:5px solid #1d5fd6;padding:2px 0 2px 14px;font-size:1.25rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#14203a;line-height:1.3;margin-bottom:1.1rem}
 @media(max-width:600px){.eyebrow.sh{font-size:1.05rem;border-left-width:4px;padding-left:11px}}
 .vc{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;opacity:.8}.vc[hidden]{display:none}.vc b{font-weight:700}
+.foot__r{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap}.foot__r .vc:not([hidden])::after{content:"·";margin-left:9px;opacity:.6}
