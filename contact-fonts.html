@@ -1,0 +1,34 @@
+---
+layout: "default"
+title: "Contact font options"
+slug: "contact"
+permalink: "/contact-fonts/"
+sitemap: false
+kicker: "Preview"
+heading: "Five fonts for your contact details"
+lead: "Same block, same colours as the Contact page; only the font changes. Pick one."
+---
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Lora:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&family=Poppins:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap">
+<style>
+.fo{max-width:640px;margin:0 auto 46px;text-align:left}.fo .fvl{font-weight:800;color:#1d5fd1;margin:0 0 12px;font-size:14px;font-family:Manrope,sans-serif}
+.fo .bx{border-radius:22px;padding:28px 32px;background:linear-gradient(140deg,#e6f0ff,#f3ecff 60%,#e9f7ff)}
+.fo p{margin:0;font-size:15.5px;color:#3a4660;line-height:1.6}.fo .n{font-size:1.55rem;font-weight:800;color:#14203a;margin-bottom:4px}.fo .l{font-weight:700;color:#1d5fd6}
+.fo .m{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:10px}.fo .k{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#7a869c}.fo .m a{color:#1d5fd6;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(29,95,214,.35)}
+.f-cur *{font-family:Manrope,sans-serif}
+.f1x *{font-family:Merriweather,Georgia,serif}.f1x .n{font-weight:900}
+.f2x *{font-family:Lora,Georgia,serif}.f2x .n{font-weight:700;font-size:1.7rem}
+.f3x .n{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:1.85rem}.f3x p:not(.n),.f3x a,.f3x span{font-family:"Source Sans 3",sans-serif}.f3x p{font-size:16.5px}
+.f4x *{font-family:"IBM Plex Sans",sans-serif}
+.f5x *{font-family:Poppins,sans-serif}.f5x .n{font-weight:700}.f5x p{font-size:15px}
+.f6x *{font-family:"Libre Baskerville",Georgia,serif}.f6x p{font-size:14.5px}
+</style>
+{%- capture B -%}<p class="n">Dr. Dineshkumar Mani</p><p class="l">Advanced Electronics &amp; Sensors Lab</p><p>Department of Materials Science and Chemical Engineering</p><p>Hanyang University ERICA, Ansan 15588, Republic of Korea</p><p class="m"><span class="k">Mail</span><a href="mailto:dineshtgm@gmail.com">dineshtgm@gmail.com</a><a href="mailto:dineshtgm@hanyang.ac.kr">dineshtgm@hanyang.ac.kr</a></p>{%- endcapture -%}
+<section class="section"><div class="wrap">
+<div class="fo"><p class="fvl">Current · Manrope (the site's font)</p><div class="bx f-cur">{{ B }}</div></div>
+<div class="fo"><p class="fvl">Version 1 · Merriweather (classic academic serif, like your lab page)</p><div class="bx f1x">{{ B }}</div></div>
+<div class="fo"><p class="fvl">Version 2 · Lora (soft, elegant serif)</p><div class="bx f2x">{{ B }}</div></div>
+<div class="fo"><p class="fvl">Version 3 · Playfair Display name + Source Sans text (editorial)</p><div class="bx f3x">{{ B }}</div></div>
+<div class="fo"><p class="fvl">Version 4 · IBM Plex Sans (technical, engineering feel)</p><div class="bx f4x">{{ B }}</div></div>
+<div class="fo"><p class="fvl">Version 5 · Poppins (rounded, modern)</p><div class="bx f5x">{{ B }}</div></div>
+<div class="fo"><p class="fvl">Extra · Libre Baskerville (formal, traditional)</p><div class="bx f6x">{{ B }}</div></div>
+</div></section>
