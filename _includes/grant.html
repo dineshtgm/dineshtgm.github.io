@@ -5,7 +5,7 @@
     <div class="grant grant--pi">
       <div class="grant__logo grant__logo--clear"><img src="{{ '/images/logos/nrf-white.png' | relative_url }}" alt="{{ g.funder }} logo"><img class="grant__logo-color" src="{{ '/images/logos/nrf-clear.png' | relative_url }}" alt="" aria-hidden="true"></div>
       <p class="grant__pi"><span class="grant__star">★</span>Principal Investigator · Lead</p>
-      <p class="grant__k">{{ g.period }} · Ongoing</p>
+      <p class="grant__k">{{ g.period }} <span class="live"><i></i>Ongoing</span></p>
       <h3 class="grant__t">{{ g.title }}</h3>
       <p class="grant__ko" lang="ko">{{ g.title_ko }}</p>
       <p class="grant__m">{{ g.funder }} · {{ g.program }}<br>Grant no. {{ g.number }} · {{ g.host }}</p>
@@ -18,7 +18,7 @@
       <li class="pg">
         <span class="pg__logo">{% if q.logo != "" %}<img src="{{ '/images/logos/' | append: q.logo | relative_url }}" alt="{{ q.funder_short }}">{% else %}<b>{{ q.funder_short }}</b>{% endif %}</span>
         <div><p class="pg__t">{{ q.title }}</p><p class="pg__ko" lang="ko">{{ q.title_ko }}</p><p class="pg__m">{{ q.funder }} · {{ q.program }} · {{ q.number }}</p></div>
-        <span class="pg__s">Ongoing</span>
+        <span class="pg__s live"><i></i>Ongoing</span>
       </li>
       {%- endfor %}
     </ul>
