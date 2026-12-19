@@ -17,7 +17,7 @@
       {%- for q in site.data.grants offset:1 %}
       <li class="pg">
         <span class="pg__logo pg__logo--{{ q.funder_short | downcase }}">{% if q.logo != "" %}<img src="{{ '/images/logos/' | append: q.logo | relative_url }}" alt="{{ q.funder_short }}">{% else %}<b>{{ q.funder_short }}</b>{% endif %}</span>
-        <div><p class="pg__t">{{ q.title }}</p><p class="pg__ko" lang="ko">{{ q.title_ko }}</p><p class="pg__m">{{ q.funder }} · {{ q.program }} · {{ q.number }}</p></div>
+        <div><p class="pg__t">{{ q.title }}</p><p class="pg__ko" lang="ko">{{ q.title_ko }}</p><p class="pg__m">{{ q.funder }} · {{ q.program }}{% if q.number %} · {{ q.number }}{% endif %}</p></div>
         <span class="pg__s live"><i></i>Ongoing</span>
       </li>
       {%- endfor %}
