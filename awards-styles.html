@@ -1,0 +1,52 @@
+---
+layout: "default"
+title: "Awards designs"
+slug: "home"
+permalink: "/awards-styles/"
+sitemap: false
+kicker: "Preview"
+heading: "Five designs for Awards & recognition"
+lead: "Click any certificate to open it. Pick one."
+---
+<section class="section"><div class="wrap"><p class="fvl">Version 1 · Medal cards</p><div class="a1w">{% for s in site.data.service.honours %}{% if s.cert %}<button type="button" class="aw__th a1" data-full="{{ '/images/awards/' | append: s.cert | append: '.jpg' | relative_url }}" data-cap="{{ s.text | escape }}"><span class="a1__rib"></span><span class="a1__medal">🏅</span><span class="a1__img"><img src="{{ '/images/awards/' | append: s.cert | append: '-thumb.jpg' | relative_url }}" alt=""></span><span class="a1__y">{{ s.year }}</span><span class="a1__t">{{ s.short }}</span><span class="a1__v">{{ s.venue }}</span></button>{% endif %}{% endfor %}</div><p class="fvl">Version 2 · Timeline</p><div class="a2">{% for s in site.data.service.honours %}{% if s.cert %}<button type="button" class="aw__th a2__i" data-full="{{ '/images/awards/' | append: s.cert | append: '.jpg' | relative_url }}" data-cap="{{ s.text | escape }}"><span class="a2__dot">{{ s.year }}</span><span class="a2__img"><img src="{{ '/images/awards/' | append: s.cert | append: '-thumb.jpg' | relative_url }}" alt=""></span><span class="a2__t">{{ s.short }}</span><span class="a2__v">{{ s.venue }}</span></button>{% endif %}{% endfor %}</div><p class="fvl">Version 3 · Framed gallery</p><div class="a3">{% for s in site.data.service.honours %}{% if s.cert %}<button type="button" class="aw__th a3__i" data-full="{{ '/images/awards/' | append: s.cert | append: '.jpg' | relative_url }}" data-cap="{{ s.text | escape }}"><span class="a3__frame"><img src="{{ '/images/awards/' | append: s.cert | append: '-thumb.jpg' | relative_url }}" alt=""></span><span class="a3__plaque"><b>{{ s.short }}</b><em>{{ s.year }} · {{ s.venue }}</em></span></button>{% endif %}{% endfor %}</div><p class="fvl">Version 4 · Side-by-side list</p><div class="a4">{% for s in site.data.service.honours %}{% if s.cert %}<button type="button" class="aw__th a4__i" data-full="{{ '/images/awards/' | append: s.cert | append: '.jpg' | relative_url }}" data-cap="{{ s.text | escape }}"><span class="a4__img"><img src="{{ '/images/awards/' | append: s.cert | append: '-thumb.jpg' | relative_url }}" alt=""></span><span class="a4__txt"><span class="a4__y">🏆 {{ s.year }}</span><span class="a4__t">{{ s.short }}</span><span class="a4__v">{{ s.venue }}</span><span class="a4__go">View certificate →</span></span></button>{% endif %}{% endfor %}</div><p class="fvl">Version 5 · Certificate stack + list</p><div class="a5"><div class="a5__stack">{% for s in site.data.service.honours %}{% if s.cert %}<button type="button" class="aw__th a5__c" data-full="{{ '/images/awards/' | append: s.cert | append: '.jpg' | relative_url }}" data-cap="{{ s.text | escape }}"><img src="{{ '/images/awards/' | append: s.cert | append: '-thumb.jpg' | relative_url }}" alt=""></button>{% endif %}{% endfor %}</div><ol class="a5__list">{% for s in site.data.service.honours %}<li><span class="a5__y">{{ s.year }}</span><span><b>{{ s.short }}</b><em>{{ s.venue }}</em></span></li>{% endfor %}</ol></div></div></section>
+<style>
+.fvl{font:800 12px var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:#1d5fd6;margin:48px 0 14px}.fvl:first-child{margin-top:0}
+.aw__th{font:inherit;color:inherit;cursor:zoom-in;text-align:left;border:0;background:none;padding:0}
+.aw__th img{width:auto;height:auto;object-fit:contain;box-shadow:none;border-radius:0}
+/* 1 medal cards */
+.a1w{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.a1{position:relative;display:flex!important;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(180deg,#fffaf0,#fff);border:1px solid #f1dfb8!important;border-radius:18px;padding:30px 16px 18px!important;box-shadow:0 14px 30px -22px rgba(180,130,20,.6)}
+.a1__rib{position:absolute;top:0;left:50%;width:34px;height:26px;transform:translateX(-50%);background:linear-gradient(90deg,#1d5bd8 50%,#d4302c 50%);clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)}
+.a1__medal{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-size:1.7rem;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.a1__img{margin:22px 0 12px;height:200px;display:grid;place-items:center}.a1__img img{max-height:200px;max-width:100%;box-shadow:0 8px 18px -8px rgba(0,0,0,.35)!important}
+.a1__y{font:900 .8rem var(--f-head);color:#b8860b;letter-spacing:.1em}.a1__t{font:800 .95rem/1.35 var(--f-head);color:#0f1d38;margin:.2rem 0}.a1__v{font-size:.78rem;color:#6b7a94}
+/* 2 timeline */
+.a2{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-top:44px}
+.a2:before{content:"";position:absolute;left:0;right:0;top:18px;height:3px;background:linear-gradient(90deg,#3d8bff,#ff8a3d);border-radius:3px}
+.a2__i{position:relative;display:flex!important;flex-direction:column;align-items:center;text-align:center}
+.a2__dot{position:absolute;top:-44px;left:50%;transform:translateX(-50%);background:#fff;border:3px solid #3d8bff;border-radius:99px;padding:3px 12px;font:900 .8rem var(--f-head);color:#1d5bd8}
+.a2__img{height:210px;display:grid;place-items:center;margin-bottom:.6rem}.a2__img img{max-height:210px;max-width:100%;transform:rotate(-2deg);box-shadow:0 16px 26px -14px rgba(14,27,44,.5)!important;transition:transform .25s}
+.a2__i:nth-child(even) .a2__img img{transform:rotate(2deg)}.a2__i:hover .a2__img img{transform:rotate(0) scale(1.04)}
+.a2__t{font:800 .92rem/1.35 var(--f-head);color:#0f1d38}.a2__v{font-size:.78rem;color:#6b7a94}
+/* 3 framed gallery */
+.a3{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;padding:30px 24px;border-radius:20px;background:linear-gradient(180deg,#f4efe6,#ebe3d4)}
+.a3__i{display:flex!important;flex-direction:column;align-items:center}
+.a3__frame{display:grid;place-items:center;padding:12px;background:#fff;border:10px solid #3b2a1a;border-image:linear-gradient(135deg,#6b4a2b,#2e1f12,#8a6239) 1;box-shadow:0 18px 30px -14px rgba(40,25,10,.6)}
+.a3__frame img{height:190px;max-width:180px}
+.a3__plaque{margin-top:14px;padding:.45rem .8rem;background:linear-gradient(135deg,#e8c873,#c49a3a);border-radius:4px;text-align:center;box-shadow:0 4px 8px rgba(0,0,0,.2)}
+.a3__plaque b{display:block;font:800 .8rem/1.3 var(--f-head);color:#3b2a1a}.a3__plaque em{font-style:normal;font-size:.68rem;color:#4a3720}
+/* 4 side by side */
+.a4{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.a4__i{display:flex!important;gap:1.2rem;align-items:center;background:rgba(255,255,255,.85);border:1px solid var(--line)!important;border-radius:16px;padding:14px!important}
+.a4__img{flex:none;width:130px;height:170px;display:grid;place-items:center;background:#f2f6fd;border-radius:10px}.a4__img img{max-height:156px;max-width:118px;box-shadow:0 6px 14px -6px rgba(0,0,0,.35)!important}
+.a4__txt{display:flex;flex-direction:column;gap:.25rem}.a4__y{font:800 .74rem var(--f-head);color:#c2410c;letter-spacing:.08em}.a4__t{font:800 1rem/1.35 var(--f-head);color:#0f1d38}.a4__v{font-size:.82rem;color:#5a6984}.a4__go{margin-top:.4rem;font:700 .8rem var(--f-head);color:#1d5bd8}
+/* 5 stack + list */
+.a5{display:grid;grid-template-columns:1fr 1.1fr;gap:2rem;align-items:center;background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:20px;padding:24px 28px}
+.a5__stack{position:relative;height:300px}
+.a5__c{position:absolute!important;top:20px;left:50%;transition:transform .3s}
+.a5__c img{height:250px;box-shadow:0 14px 26px -12px rgba(14,27,44,.5)!important;border:4px solid #fff!important}
+.a5__c:nth-child(1){transform:translateX(-118%) rotate(-10deg)}.a5__c:nth-child(2){transform:translateX(-78%) rotate(-3deg)}.a5__c:nth-child(3){transform:translateX(-32%) rotate(4deg)}.a5__c:nth-child(4){transform:translateX(12%) rotate(10deg)}.a5__c img{height:230px!important}
+.a5__c:hover{z-index:5;transform:translateY(-14px) scale(1.06)!important}
+.a5__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.8rem}.a5__list li{display:flex;gap:1rem;align-items:baseline}
+.a5__y{font:900 .9rem var(--f-head);color:#1d5bd8;min-width:3rem}.a5__list b{display:block;font:800 .95rem var(--f-head);color:#0f1d38}.a5__list em{font-style:normal;font-size:.8rem;color:#6b7a94}
+</style>
