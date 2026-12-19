@@ -1,0 +1,92 @@
+---
+layout: "default"
+title: "Contact form designs"
+slug: "contact"
+permalink: "/contact-styles/"
+sitemap: false
+kicker: "Preview"
+heading: "Five designs for the message form"
+lead: "Shown at the same width as on the Contact page. The grey box marks where the hCaptcha check appears. Pick one."
+---
+<style>
+.fx{text-align:left;max-width:640px;margin:0 auto 70px}.fx .fvl{font-weight:800;color:#1d5fd1;margin:0 0 14px;font-size:14px}
+.fx form{margin:0}.fx input,.fx textarea{font:inherit}
+.cap{display:flex;align-items:center;gap:12px;width:300px;max-width:100%;height:74px;border:1px solid #d6dbe4;border-radius:4px;background:#f9f9f9;padding:0 14px;font-size:14px;color:#333;flex:none}.cap i{width:26px;height:26px;border:2px solid #c3c8d0;border-radius:4px;background:#fff}.cap small{margin-left:auto;font-size:10px;color:#6a7280}
+.note{display:flex;align-items:center;gap:8px;font-size:13px;color:#4b5875}.note b{color:#14203a}
+/* 1 clean card, labels inside, captcha+button row */
+.f1{background:#fff;border:1px solid rgba(14,27,44,.08);border-radius:20px;padding:26px 28px;box-shadow:0 20px 44px -32px rgba(14,27,44,.5)}
+.f1 h3{margin:0 0 4px;font-size:22px;color:#14203a}.f1 .sub{margin:0 0 20px;color:#5a6680;font-size:14px}
+.f1 .g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.f1 .fl{position:relative;display:block;margin-bottom:12px}
+.f1 .fl input,.f1 .fl textarea{width:100%;box-sizing:border-box;border:1.5px solid #dfe4ec;border-radius:12px;padding:24px 14px 9px;background:#fbfcfe;font-size:15px;outline:none;transition:.2s;resize:vertical}
+.f1 .fl span{position:absolute;left:15px;top:8px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7a869c}
+.f1 .fl input:focus,.f1 .fl textarea:focus{border-color:#1d5fd6;background:#fff;box-shadow:0 0 0 4px rgba(29,95,214,.1)}
+.f1 .foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px}
+.f1 button{margin-left:auto;border:0;border-radius:12px;padding:15px 26px;font-weight:800;color:#fff;background:linear-gradient(90deg,#1d5fd6,#6b5cff);box-shadow:0 12px 24px -12px #1d5fd6;cursor:pointer}
+/* 2 topic chips + tinted header */
+.f2{border-radius:22px;overflow:hidden;background:#fff;border:1px solid rgba(14,27,44,.08);box-shadow:0 20px 44px -32px rgba(14,27,44,.5)}
+.f2 .hd{padding:22px 26px;background:linear-gradient(120deg,#e8f0ff,#f1ecff);display:flex;align-items:center;gap:14px}.f2 .hd i{width:44px;height:44px;border-radius:12px;background:#1d5fd6;color:#fff;display:grid;place-items:center;font-style:normal;font-size:20px}
+.f2 .hd b{display:block;font-size:20px;color:#14203a}.f2 .hd small{color:#4b5875;font-size:13px}
+.f2 .bd{padding:22px 26px}.f2 .k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#45506a;margin:0 0 8px}
+.f2 .chips{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:16px}.f2 .chips label{cursor:pointer}.f2 .chips input{display:none}.f2 .chips span{display:inline-block;padding:8px 14px;border-radius:999px;border:1.5px solid #dbe2ee;font-size:13.5px;font-weight:600;color:#3a4660;transition:.2s}.f2 .chips input:checked+span{background:#1d5fd6;border-color:#1d5fd6;color:#fff}
+.f2 .g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.f2 input[type=text],.f2 input[type=email],.f2 textarea{width:100%;box-sizing:border-box;border:0;border-radius:12px;background:#f2f5fa;padding:14px;font-size:15px;outline:none;resize:vertical}.f2 input:focus,.f2 textarea:focus{background:#fff;box-shadow:0 0 0 2px #1d5fd6}
+.f2 .foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:14px}
+.f2 button{border:0;border-radius:999px;padding:14px 26px;font-weight:800;color:#fff;background:#14203a;cursor:pointer}.f2 button:hover{background:#1d5fd6}
+/* 3 dark navy */
+.f3{border-radius:22px;padding:28px;background:linear-gradient(150deg,#0f1f3f,#1b3768);color:#fff;box-shadow:0 26px 50px -30px rgba(14,27,44,.9);position:relative;overflow:hidden}
+.f3::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:#6b5cff;opacity:.35;filter:blur(40px)}
+.f3 h3{margin:0;font-size:22px}.f3 .sub{color:#b9c7e2;font-size:14px;margin:4px 0 20px}
+.f3 .g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;position:relative;z-index:1}
+.f3 label{display:block;font-size:12px;font-weight:700;color:#b9c7e2;position:relative;z-index:1}.f3 input,.f3 textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;border-radius:12px;padding:13px 14px;font-size:15px;outline:none;resize:vertical}.f3 input::placeholder,.f3 textarea::placeholder{color:#8fa1c4}.f3 input:focus,.f3 textarea:focus{border-color:#7fb0ff;background:rgba(255,255,255,.12)}
+.f3 .foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;position:relative;z-index:1}.f3 button{margin-left:auto;border:0;border-radius:12px;padding:15px 26px;font-weight:800;color:#0f1f3f;background:#fff;cursor:pointer}
+.f3 .note{color:#b9c7e2;margin-top:14px;position:relative;z-index:1}.f3 .note b{color:#fff}
+/* 4 minimal underline */
+.f4{background:#fff;border-radius:20px;padding:30px 32px;border:1px solid rgba(14,27,44,.08)}
+.f4 h3{margin:0 0 22px;font-size:26px;color:#14203a;font-weight:800}.f4 h3 em{font-style:normal;color:#1d5fd6}
+.f4 .g{display:grid;grid-template-columns:1fr 1fr;gap:22px}.f4 label{display:block;margin-bottom:20px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7a869c}
+.f4 input,.f4 textarea{display:block;width:100%;box-sizing:border-box;border:0;border-bottom:2px solid #e0e5ee;padding:10px 0;font-size:16px;color:#14203a;outline:none;background:transparent;resize:vertical;transition:.2s}.f4 input:focus,.f4 textarea:focus{border-color:#1d5fd6}
+.f4 .foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.f4 button{margin-left:auto;border:0;background:none;font-weight:800;font-size:16px;color:#1d5fd6;cursor:pointer;display:inline-flex;align-items:center;gap:10px}.f4 button span{width:46px;height:46px;border-radius:50%;background:#1d5fd6;color:#fff;display:grid;place-items:center;font-size:20px;transition:.2s}.f4 button:hover span{transform:translateX(4px)}
+/* 5 split: reasons left strip */
+.f5{display:grid;grid-template-columns:190px 1fr;border-radius:22px;overflow:hidden;background:#fff;border:1px solid rgba(14,27,44,.08);box-shadow:0 20px 44px -32px rgba(14,27,44,.5)}
+.f5 aside{background:linear-gradient(170deg,#1d5fd6,#6b5cff);color:#fff;padding:24px 20px;display:flex;flex-direction:column;gap:14px}.f5 aside b{font-size:18px;line-height:1.25}
+.f5 aside ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:13.5px}.f5 aside li{display:flex;gap:8px;align-items:flex-start}.f5 aside li::before{content:"✓";font-weight:800}
+.f5 aside small{margin-top:auto;font-size:12px;opacity:.9}
+.f5 .m{padding:24px 24px 22px}.f5 label{display:block;font-size:13px;font-weight:700;color:#3a4660;margin-bottom:12px}.f5 input,.f5 textarea{display:block;width:100%;box-sizing:border-box;margin-top:5px;border:1.5px solid #dfe4ec;border-radius:10px;padding:11px 12px;font-size:15px;outline:none;resize:vertical}.f5 input:focus,.f5 textarea:focus{border-color:#1d5fd6}
+.f5 .g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.f5 .cap{width:100%;box-sizing:border-box}.f5 button{width:100%;margin-top:12px;border:0;border-radius:10px;padding:14px;font-weight:800;color:#fff;background:#1d5fd6;cursor:pointer}
+@media(max-width:560px){.f1 .g,.f2 .g,.f3 .g,.f4 .g,.f5 .g{grid-template-columns:1fr}.f5{grid-template-columns:1fr}.f1 button,.f3 button{width:100%}}
+</style>
+<section class="section"><div class="wrap">
+
+<div class="fx"><p class="fvl">Version 1 · Clean card, labels inside the fields, check and button on one row</p>
+<form class="f1" onsubmit="return false"><h3>Send me a message</h3><p class="sub">I usually reply within 12 hours.</p>
+<div class="g"><label class="fl"><span>Name</span><input type="text"></label><label class="fl"><span>Email</span><input type="email"></label></div>
+<label class="fl"><span>Subject</span><input type="text" placeholder="Collaboration, job opportunity, invitation…"></label>
+<label class="fl"><span>Message</span><textarea rows="5"></textarea></label>
+<div class="foot"><div class="cap"><i></i>I am human<small>hCaptcha</small></div><button>Send message →</button></div></form></div>
+
+<div class="fx"><p class="fvl">Version 2 · Tinted header, topic chips, soft grey fields</p>
+<form class="f2" onsubmit="return false"><div class="hd"><i>✉</i><div><b>Send me a message</b><small>Replies usually within 12 hours</small></div></div><div class="bd">
+<p class="k">What is it about?</p><div class="chips"><label><input type="radio" name="t2" checked><span>Collaboration</span></label><label><input type="radio" name="t2"><span>Job opportunity</span></label><label><input type="radio" name="t2"><span>Invitation / talk</span></label><label><input type="radio" name="t2"><span>Paper request</span></label><label><input type="radio" name="t2"><span>Other</span></label></div>
+<div class="g"><input type="text" placeholder="Your name"><input type="email" placeholder="Your email"></div>
+<textarea rows="5" placeholder="Your message"></textarea>
+<div class="foot"><div class="cap"><i></i>I am human<small>hCaptcha</small></div><button>Send message</button></div></div></form></div>
+
+<div class="fx"><p class="fvl">Version 3 · Dark navy panel</p>
+<form class="f3" onsubmit="return false"><h3>Send me a message</h3><p class="sub">Collaborations, industry roles, invitations.</p>
+<div class="g"><label>Name<input type="text" placeholder="Your name"></label><label>Email<input type="email" placeholder="you@example.com"></label></div>
+<div class="g" style="grid-template-columns:1fr"><label>Subject<input type="text" placeholder="Collaboration, job opportunity, invitation…"></label><label>Message<textarea rows="5" placeholder="Write your message"></textarea></label></div>
+<div class="foot"><div class="cap"><i></i>I am human<small>hCaptcha</small></div><button>Send message →</button></div>
+<p class="note">⏱ <span>I usually reply within <b>12 hours</b>.</span></p></form></div>
+
+<div class="fx"><p class="fvl">Version 4 · Minimal, underlined fields</p>
+<form class="f4" onsubmit="return false"><h3>Let's <em>talk</em>.</h3>
+<div class="g"><label>Name<input type="text"></label><label>Email<input type="email"></label></div>
+<label>Subject<input type="text" placeholder="Collaboration, job opportunity, invitation…"></label>
+<label>Message<textarea rows="4"></textarea></label>
+<div class="foot"><div class="cap"><i></i>I am human<small>hCaptcha</small></div><button>Send <span>→</span></button></div></form></div>
+
+<div class="fx"><p class="fvl">Version 5 · Split panel with "reach out for" list</p>
+<form class="f5" onsubmit="return false"><aside><b>Send me a message</b><ul><li>Research collaboration</li><li>Industry R&amp;D roles</li><li>Talks &amp; invitations</li><li>Co-authoring reviews</li></ul><small>⏱ Reply within 12 hours</small></aside>
+<div class="m"><div class="g"><label>Name<input type="text"></label><label>Email<input type="email"></label></div><label>Subject<input type="text" placeholder="Collaboration, job, invitation…"></label><label>Message<textarea rows="4"></textarea></label><div class="cap"><i></i>I am human<small>hCaptcha</small></div><button>Send message</button></div></form></div>
+
+</div></section>
