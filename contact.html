@@ -16,6 +16,19 @@ lead: "Collaborations, industry opportunities, speaking invitations."
       <div class="callout">{{ p.callout }}</div>
     </div>
     <div class="contactpg">
+      <div class="contactcard">
+        <h3 class="cform__h contactcard__h">Contact information</h3>
+        <div class="ci">
+          <p class="ci__n">Dr. Dineshkumar Mani</p>
+          <p class="ci__l">Advanced Electronics &amp; Sensors Lab</p>
+          <p>Department of Materials Science and Chemical Engineering</p>
+          <p>Hanyang University ERICA, Ansan 15588, Republic of Korea</p>
+          <p class="ci__m"><span class="ci__k">Mail</span><a href="mailto:dineshtgm@gmail.com">dineshtgm@gmail.com</a><a href="mailto:dineshtgm@hanyang.ac.kr">dineshtgm@hanyang.ac.kr</a></p>
+        </div>
+        <div class="ci__map"><iframe title="Map: Engineering Building III, Hanyang University ERICA" src="https://maps.google.com/maps?q=Hanyang%20University%20ERICA%20Engineering%20Building%20III&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <p class="ci__sub">Find me online</p>
+        {% for l in p.links %}<a class="cline" href="{{ l.url }}" target="_blank" rel="noopener"><span class="cline__ic{% if site.data.brand[l.name] %} cline__ic--brand{% endif %}">{% if site.data.brand[l.name] %}{{ site.data.brand[l.name] }}{% else %}{{ site.data.icons[l.name] }}{% endif %}</span><span class="cline__t"><span class="cline__k">{{ l.name }}</span><span class="cline__v">Open profile</span></span><span class="cline__go">↗</span></a>{% endfor %}
+      </div>
       <form class="cform" id="cform" action="https://api.web3forms.com/submit" method="POST">
         <h3 class="cform__h">Send me a message</h3>
         <input type="hidden" name="access_key" value="{{ p.form_key }}">
@@ -32,12 +45,6 @@ lead: "Collaborations, industry opportunities, speaking invitations."
         <button class="btn btn--grad cform__btn" type="submit">Send message</button>
         <p class="cform__status" id="cformStatus" role="status"></p>
       </form>
-      <div class="contactcard">
-        <h3 class="cform__h contactcard__h">Find me online</h3>
-        <a class="cline" href="mailto:{{ p.email }}"><span class="cline__ic">{{ site.data.icons["Email"] }}</span><span class="cline__t"><span class="cline__k">Email</span><span class="cline__v">{{ p.email }}</span></span><span class="cline__go">→</span></a>
-        {% for l in p.links %}<a class="cline" href="{{ l.url }}" target="_blank" rel="noopener"><span class="cline__ic{% if site.data.brand[l.name] %} cline__ic--brand{% endif %}">{% if site.data.brand[l.name] %}{{ site.data.brand[l.name] }}{% else %}{{ site.data.icons[l.name] }}{% endif %}</span><span class="cline__t"><span class="cline__k">{{ l.name }}</span><span class="cline__v">Open profile</span></span><span class="cline__go">↗</span></a>{% endfor %}
-        <div class="cline"><span class="cline__ic">{{ site.data.icons["Location"] }}</span><span class="cline__t"><span class="cline__k">Location</span><span class="cline__v">{{ p.location }}</span></span></div>
-      </div>
     </div>
   </div>
 </section>
