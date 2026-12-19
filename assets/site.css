@@ -732,3 +732,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .qa__lnk{display:inline-block;margin-top:.35rem;font-weight:700;color:#1d5bd8}
 .qa__opts--mini .qa__opt{padding:.45rem .8rem;font-size:.82rem}
 .grant__logo-color{display:none!important}
+/* PI card: light theme to match the site's white glassy look */
+.grant--pi{background:radial-gradient(520px 260px at 100% 0%,rgba(61,139,255,.14),transparent 60%),radial-gradient(420px 240px at 0% 100%,rgba(255,138,61,.08),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.95),rgba(238,244,255,.92));color:#13213d;backdrop-filter:blur(8px);box-shadow:0 20px 44px -24px rgba(29,91,216,.45),0 0 0 1.5px #bcd1f3}
+.grant--pi .grant__logo--clear img{display:none!important}
+.grant--pi .grant__logo--clear img.grant__logo-color{display:block!important}
+.grant--pi .grant__t{color:#0f1d38}
+.grant--pi .grant__k{color:#5a6984}
+.grant--pi .grant__ko{color:#5a6984}
+.grant--pi .grant__m{color:#33435e}
+.fund__h--pi{color:#1d5bd8}
