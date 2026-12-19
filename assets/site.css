@@ -850,3 +850,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .x1__fly img{width:120px;height:auto;display:block}.x1__fly:hover{transform:translateY(-3px) rotate(-1deg)}
 .x1__btn--v{background:linear-gradient(90deg,#4b2bbd,#7a6bff);box-shadow:0 8px 18px -8px rgba(75,43,189,.6)}
 @media(max-width:520px){.x1__fly img{width:86px}}
+
+/* uniform guest-editor cards */
+.x1__ban{aspect-ratio:1200/628;overflow:hidden;background:#e9f3f8}.x1__ban img{width:100%;height:100%;object-fit:cover}
+.x1__row{display:flex;gap:1rem;align-items:flex-start;padding:14px 16px 16px}
+.x1__c--feat .x1__row .x1__b{padding:0}
+.x1__cov{flex:none;display:block;line-height:0;border-radius:5px;overflow:hidden;box-shadow:0 10px 20px -10px rgba(14,27,44,.55);transition:transform .25s}
+.x1__cov img{width:72px;height:96px;object-fit:cover;display:block}.x1__cov--lg img{width:86px;height:114px}
+.x1__cov:hover{transform:translateY(-2px)}
+@media(max-width:520px){.x1__cov img{width:56px;height:75px}.x1__cov--lg img{width:68px;height:90px}}
