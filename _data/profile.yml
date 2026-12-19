@@ -29,12 +29,12 @@ tags:
 # Numbers in the stats row. Update citations / h-index from Google Scholar now and then.
 stats:
   - { value: 30,   label: "Publications", suffix: "+" }
-  - { value: 1085, label: "Citations", suffix: "+" }
+  - { value: 1089, label: "Citations", suffix: "+" }
   - { value: 270,  label: "Cumulative IF", suffix: "+" }
   - { value: 19,   label: "h-index" }
   - { value: 21,   label: "i10-index" }
   - { value: 60,   label: "Peer reviews", suffix: "+" }
-stats_note: "Citations, h-index and i10-index from Google Scholar, 17 Dec 2026. Cumulative IF: sum of JCR 2025 impact factors of all indexed papers."
+stats_note: "Citations, h-index and i10-index from Google Scholar, 19 Dec 2026. Cumulative IF: sum of JCR 2025 impact factors of all indexed papers."
 
 bio:
   - "My research addresses two coupled constraints on high-density electronics: <b>thermal dissipation</b> and <b>electromagnetic interference (EMI)</b>. I develop polymer composites whose functional performance is set not by filler loading alone, but by the <b>spatial architecture of the filler network</b>."
