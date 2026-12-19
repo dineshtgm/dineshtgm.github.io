@@ -20,15 +20,9 @@ lead: "Editorial roles, peer review, awards and collaborators."
       <p class="eyebrow">Honours</p>
       
       <ol class="h3">{% for s in site.data.service.honours %}<li class="reveal"><span class="h3__dot"></span><div class="h3__card"><div><span class="h3__y">{{ s.year }}</span><b>{{ s.short }}</b><em>{{ s.venue }}</em>{% if s.extra %}<button type="button" class="aw__th h__ex" data-full="{{ '/images/awards/' | append: s.extra | append: '.jpg' | relative_url }}" data-cap="Presentation certificate, AsiaNANO 2024">+ Presentation certificate</button>{% endif %}</div>{% if s.cert %}<button type="button" class="aw__th h3__b" data-full="{{ '/images/awards/' | append: s.cert | append: '.jpg' | relative_url }}" data-cap="{{ s.text | escape }}"><img src="{{ '/images/awards/' | append: s.cert | append: '-thumb.jpg' | relative_url }}" alt="Certificate: {{ s.short | escape }}" loading="lazy"></button>{% endif %}</div></li>{% endfor %}</ol>
+      <p class="eyebrow cb__eb">Collaborators</p>
+      <div class="cb cb--side">{% for c in site.data.collaborators %}<article class="cb__c reveal" style="--ac:{{ c.accent }}"><div class="cb__logo"><img src="{{ '/images/logos/' | append: c.logo | relative_url }}" alt="{{ c.org }}" loading="lazy"></div><div class="cb__b"><span class="cb__role">{{ c.role }}</span><h3>{{ c.name }}</h3>{% if c.title %}<p class="cb__t">{{ c.title }}</p>{% endif %}{% if c.dept %}<p>{{ c.dept }}</p>{% endif %}<p class="cb__org">{{ c.org }}</p><div class="cb__f"><span class="cb__pl">{{ c.flag }} {{ c.place }}</span><span class="cb__ty">{{ c.type }}</span></div><div class="cb__lns">{% if c.link %}<a class="cb__ln" href="{{ c.link }}" target="_blank" rel="noopener">{{ c.link_label }} →</a>{% endif %}{% if c.link2 %}<a class="cb__ln cb__ln--o" href="{{ c.link2 }}" target="_blank" rel="noopener">{{ c.link2_label }} ↗</a>{% endif %}</div></div></article>{% endfor %}</div>
     </div>
-  </div>
-</section>
-
-<!-- ===================== COLLABORATORS ===================== -->
-<section class="section section--tint" id="collaborators">
-  <div class="wrap">
-    <p class="eyebrow">Collaborators</p>
-    <div class="cb">{% for c in site.data.collaborators %}<article class="cb__c reveal" style="--ac:{{ c.accent }}"><div class="cb__logo"><img src="{{ '/images/logos/' | append: c.logo | relative_url }}" alt="{{ c.org }}" loading="lazy"></div><div class="cb__b"><span class="cb__role">{{ c.role }}</span><h3>{{ c.name }}</h3>{% if c.title %}<p class="cb__t">{{ c.title }}</p>{% endif %}{% if c.dept %}<p>{{ c.dept }}</p>{% endif %}<p class="cb__org">{{ c.org }}</p><div class="cb__f"><span class="cb__pl">{{ c.flag }} {{ c.place }}</span><span class="cb__ty">{{ c.type }}</span></div>{% if c.link %}<a class="cb__ln" href="{{ c.link }}" target="_blank" rel="noopener">{{ c.link_label }} →</a>{% endif %}</div></article>{% endfor %}</div>
   </div>
 </section>
 

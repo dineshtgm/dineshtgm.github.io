@@ -10,6 +10,8 @@
   accent: "#7a1f2b"
   link: "https://scholar.google.com/citations?user=JBI3ciYAAAAJ&hl=en"
   link_label: "Google Scholar"
+  link2: "https://pml.ut.ac.kr/frontpage.asp?catalogid=pmst&language=ko"
+  link2_label: "Lab website"
 - name: "Dr. Sebastian Anand"
   role: "Collaborator"
   dept: "School of Chemistry & CRANN Institute"
