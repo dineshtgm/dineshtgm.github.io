@@ -863,3 +863,23 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .x1__pub{margin-left:auto;flex:none;align-self:center;line-height:0;transition:transform .25s}.x1__pub img{height:64px;width:auto;display:block}.x1__pub:hover{transform:translateY(-2px)}
 @media(max-width:520px){.x1__pub img{height:44px}}
 @media(max-width:520px){.x1__pub img{height:36px}.x1__b b a{white-space:nowrap}}
+/* collaborators */
+.cb{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:14px}
+.cb__c{position:relative;display:flex;flex-direction:column;background:rgba(255,255,255,.85);border:1px solid rgba(14,27,44,.08);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(14,27,44,.45);transition:transform .25s,box-shadow .25s}
+.cb__c::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--ac)}
+.cb__c:hover{transform:translateY(-4px);box-shadow:0 26px 50px -28px rgba(14,27,44,.55)}
+.cb__logo{height:110px;display:flex;align-items:center;justify-content:center;padding:18px 22px;background:#fff;border-bottom:1px solid rgba(14,27,44,.06)}
+.cb__logo img{max-height:64px;max-width:100%;width:auto;object-fit:contain}
+.cb__b{padding:18px 22px 22px;display:flex;flex-direction:column;gap:3px;flex:1}
+.cb__role{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,#fff);border:1px solid color-mix(in srgb,var(--ac) 25%,#fff);padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.cb__b h3{margin:0 0 2px;font-size:19px;line-height:1.25}
+.cb__b p{margin:0;font-size:14px;color:#55627a;line-height:1.45}
+.cb__b .cb__t{font-weight:600;color:#2a3550}
+.cb__b .cb__org{font-weight:600;color:#1a2540}
+.cb__f{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:12.5px}
+.cb__pl{color:#45506a}
+.cb__ty{margin-left:auto;font-weight:600;color:#45506a;background:#eef2f8;border-radius:999px;padding:2px 10px}
+.cb__ln{margin-top:14px;align-self:flex-start;font-size:13.5px;font-weight:700;color:#fff;background:var(--ac);padding:8px 14px;border-radius:999px;text-decoration:none;transition:filter .2s}
+.cb__ln:hover{filter:brightness(1.12)}
+@media(max-width:900px){.cb{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.cb{grid-template-columns:1fr;gap:16px}.cb__logo{height:92px}.cb__logo img{max-height:54px}}

@@ -5,7 +5,7 @@ slug: "service"
 permalink: "/service/"
 kicker: "Service & Honours"
 heading: "Service to the field & recognition"
-lead: "Editorial roles, peer review and awards."
+lead: "Editorial roles, peer review, awards and collaborators."
 ---
 {%- assign p = site.data.profile -%}
 <!-- ===================== SERVICE ===================== -->
@@ -23,3 +23,12 @@ lead: "Editorial roles, peer review and awards."
     </div>
   </div>
 </section>
+
+<!-- ===================== COLLABORATORS ===================== -->
+<section class="section section--tint" id="collaborators">
+  <div class="wrap">
+    <p class="eyebrow">Collaborators</p>
+    <div class="cb">{% for c in site.data.collaborators %}<article class="cb__c reveal" style="--ac:{{ c.accent }}"><div class="cb__logo"><img src="{{ '/images/logos/' | append: c.logo | relative_url }}" alt="{{ c.org }}" loading="lazy"></div><div class="cb__b"><span class="cb__role">{{ c.role }}</span><h3>{{ c.name }}</h3>{% if c.title %}<p class="cb__t">{{ c.title }}</p>{% endif %}{% if c.dept %}<p>{{ c.dept }}</p>{% endif %}<p class="cb__org">{{ c.org }}</p><div class="cb__f"><span class="cb__pl">{{ c.flag }} {{ c.place }}</span><span class="cb__ty">{{ c.type }}</span></div>{% if c.link %}<a class="cb__ln" href="{{ c.link }}" target="_blank" rel="noopener">{{ c.link_label }} →</a>{% endif %}</div></article>{% endfor %}</div>
+  </div>
+</section>
+
