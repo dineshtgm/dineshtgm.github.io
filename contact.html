@@ -9,43 +9,39 @@ lead: "Collaborations, industry opportunities, speaking invitations."
 ---
 {%- assign p = site.data.profile -%}
 <section class="section" id="contact">
-  <div class="wrap">
-    <div class="contacthead">
-      <p class="eyebrow">Get in touch</p>
-      <h2 class="h2">Let's talk about <em>heat, waves</em> and materials</h2>
-      <div class="callout">{{ p.callout }}</div>
-    </div>
-    <div class="contactpg">
-      <div class="contactcard">
-        <h3 class="cform__h contactcard__h">Contact information</h3>
-        <div class="ci">
-          <p class="ci__n">Dr. Dineshkumar Mani</p>
-          <p class="ci__l">Advanced Electronics &amp; Sensors Lab</p>
+  <div class="wrap ct4">
+    <div class="a4"><div class="a4__g">
+      <div>
+        <p class="klbl">Get in touch</p>
+        <h2 class="kh">Let's talk about <em>heat, waves</em> and materials</h2>
+        <p class="kcall">{{ p.callout }}</p>
+        <div class="ci2">
+          <p class="n">Dr. Dineshkumar Mani</p>
+          <p class="l">Advanced Electronics &amp; Sensors Lab</p>
           <p>Department of Materials Science and Chemical Engineering</p>
           <p>Hanyang University ERICA, Ansan 15588, Republic of Korea</p>
-          <p class="ci__m"><span class="ci__k">Mail</span><a href="mailto:dineshtgm@gmail.com">dineshtgm@gmail.com</a><a href="mailto:dineshtgm@hanyang.ac.kr">dineshtgm@hanyang.ac.kr</a></p>
+          <p class="m"><span class="k">Mail</span><a href="mailto:dineshtgm@gmail.com">dineshtgm@gmail.com</a><a href="mailto:dineshtgm@hanyang.ac.kr">dineshtgm@hanyang.ac.kr</a></p>
         </div>
-        <div class="ci__map"><iframe title="Map: Engineering Building III, Hanyang University ERICA" src="https://maps.google.com/maps?q=Hanyang%20University%20ERICA%20Engineering%20Building%20III&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-        <p class="ci__sub">Find me online</p>
-        {% for l in p.links %}<a class="cline" href="{{ l.url }}" target="_blank" rel="noopener"><span class="cline__ic{% if site.data.brand[l.name] %} cline__ic--brand{% endif %}">{% if site.data.brand[l.name] %}{{ site.data.brand[l.name] }}{% else %}{{ site.data.icons[l.name] }}{% endif %}</span><span class="cline__t"><span class="cline__k">{{ l.name }}</span><span class="cline__v">Open profile</span></span><span class="cline__go">↗</span></a>{% endfor %}
+        <div class="a4__blk"><p class="klbl">Profiles</p><div class="icons">{% for l in p.links %}<a class="kic" href="{{ l.url }}" target="_blank" rel="noopener" title="{{ l.name }}" aria-label="{{ l.name }}">{{ site.data.brand[l.name] }}</a>{% endfor %}</div></div>
+        <div class="a4__map"><iframe title="Map: Engineering Building III, Hanyang University ERICA" src="https://maps.google.com/maps?q=Hanyang%20University%20ERICA%20Engineering%20Building%20III&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       </div>
-      <form class="cform" id="cform" action="https://api.web3forms.com/submit" method="POST">
-        <h3 class="cform__h">Send me a message</h3>
-        <input type="hidden" name="access_key" value="{{ p.form_key }}">
-        <input type="hidden" name="subject" value="New message from dineshtgm.github.io">
-        <input type="hidden" name="from_name" value="Website contact form">
-        <input type="checkbox" name="botcheck" class="cform__trap" tabindex="-1" autocomplete="off">
-        <div class="cform__row">
-          <label>Name<input type="text" name="name" required autocomplete="name"></label>
-          <label>Email<input type="email" name="email" required autocomplete="email"></label>
-        </div>
-        <label>Subject<input type="text" name="topic" placeholder="Collaboration, job opportunity, invitation…"></label>
-        <label class="cform__grow">Message<textarea name="message" rows="6" required></textarea></label>
-        <div class="h-captcha cform__cap" data-captcha="true"></div>
-        <button class="btn btn--grad cform__btn" type="submit">Send message</button>
-        <p class="cform__status" id="cformStatus" role="status"></p>
-      </form>
-    </div>
+      <div class="kcard">
+        <h3>Send me a message</h3>
+        <form class="kf" id="cform" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="{{ p.form_key }}">
+          <input type="hidden" name="subject" value="New message from dineshtgm.github.io">
+          <input type="hidden" name="from_name" value="Website contact form">
+          <input type="checkbox" name="botcheck" class="cform__trap" tabindex="-1" autocomplete="off">
+          <div class="kf__g"><label class="kfl"><span>Name</span><input type="text" name="name" required autocomplete="name"></label><label class="kfl"><span>Email</span><input type="email" name="email" required autocomplete="email"></label></div>
+          <label class="kfl"><span>Subject</span><input type="text" name="topic" placeholder="Collaboration, job opportunity, invitation…"></label>
+          <label class="kfl"><span>Message</span><textarea name="message" rows="5" required></textarea></label>
+          <div class="h-captcha kcap" data-captcha="true"></div>
+          <button class="kbtn" type="submit"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M2.5 11.2 20.6 3.4c.8-.3 1.5.4 1.2 1.2l-7.8 18.1c-.3.8-1.5.7-1.7-.1l-1.8-6.9-6.9-1.8c-.8-.2-.9-1.4-.1-1.7zm8.6 4.1 1.2 4.6 5.6-13-13 5.6 4.6 1.2 4.2-3.6-2.6 5.2z"/></svg>Send message</button>
+          <p class="cform__status" id="cformStatus" role="status"></p>
+        </form>
+        <p class="rt">⏱ I usually reply within <b>12 hours</b>.</p>
+      </div>
+    </div></div>
   </div>
 </section>
 <script src="https://web3forms.com/client/script.js" async defer></script>
