@@ -82,8 +82,8 @@ layout: default
 
 
 <!-- ===================== EXPLORE ===================== -->
-<section class="section section--grant" id="funding"><div class="wrap"><p class="eyebrow">Funding</p>{% include grant.html %}</div></section>
-<section class="section section--awards" id="awards"><div class="wrap"><div class="aws__head"><p class="eyebrow">Awards &amp; recognition</p><a class="aws__more" href="{{ '/service/' | relative_url }}">All honours →</a></div>
+<section class="section section--grant" id="funding"><div class="wrap"><p class="eyebrow sh">Funding</p>{% include grant.html %}</div></section>
+<section class="section section--awards" id="awards"><div class="wrap"><div class="aws__head"><p class="eyebrow sh">Awards &amp; recognition</p><a class="aws__more" href="{{ '/service/' | relative_url }}">All honours →</a></div>
 <div class="a1w">{% for s in site.data.service.honours %}{% if s.cert %}<button type="button" class="aw__th a1 reveal" data-full="{{ '/images/awards/' | append: s.cert | append: '.jpg' | relative_url }}" data-cap="{{ s.text | escape }}"><span class="a1__rib"></span><span class="a1__medal">🏅</span><span class="a1__img"><img src="{{ '/images/awards/' | append: s.cert | append: '-thumb.jpg' | relative_url }}" alt="Certificate: {{ s.short | escape }}" loading="lazy"></span><span class="a1__y">{{ s.year }}</span><span class="a1__t">{{ s.short }}</span><span class="a1__v">{{ s.venue }}</span></button>{% endif %}{% endfor %}</div></div></section>
 <section class="section section--tint">
   <div class="wrap">
