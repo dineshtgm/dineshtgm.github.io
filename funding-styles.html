@@ -1,0 +1,89 @@
+---
+layout: "default"
+title: "Funding layouts"
+slug: "home"
+permalink: "/funding-styles/"
+sitemap: false
+kicker: "Preview"
+heading: "Five layouts for the Funding section"
+lead: "Pick one."
+---
+{%- assign g = site.data.grants[0] -%}
+<section class="section"><div class="wrap fsw">
+
+<p class="fvl">Version 1 · Timeline</p>
+<div class="f1">
+  <div class="f1__item f1__item--pi"><span class="f1__dot"></span><div class="f1__card"><div class="f1__top"><span class="f1__logo"><img src="{{ '/images/logos/nrf.png' | relative_url }}" alt="NRF"></span><span class="f1__role">★ Principal Investigator</span><span class="f1__per">{{ g.period }}</span></div><h4>{{ g.title }}</h4><p class="f1__ko">{{ g.title_ko }}</p><p class="f1__m">{{ g.funder }} · {{ g.program }} · {{ g.number }}</p></div></div>
+  {% for q in site.data.grants offset:1 %}<div class="f1__item"><span class="f1__dot"></span><div class="f1__card"><div class="f1__top"><span class="f1__logo">{% if q.logo != '' %}<img src="{{ '/images/logos/' | append: q.logo | relative_url }}" alt="{{ q.funder_short }}">{% else %}<b>{{ q.funder_short }}</b>{% endif %}</span><span class="f1__role f1__role--p">Participating Researcher</span><span class="f1__per">Ongoing</span></div><h4>{{ q.title }}</h4><p class="f1__m">{{ q.funder }} · {{ q.number }}</p></div></div>{% endfor %}
+</div>
+
+<p class="fvl">Version 2 · Compact table</p>
+<div class="f2"><table>
+  <thead><tr><th>Agency</th><th>Project</th><th>Role</th><th>Grant no.</th><th>Status</th></tr></thead>
+  <tbody>
+  <tr class="f2__pi"><td><span class="f2__logo"><img src="{{ '/images/logos/nrf.png' | relative_url }}" alt="NRF"></span></td><td><b>{{ g.title }}</b><span>{{ g.title_ko }}</span></td><td><span class="f2__r f2__r--pi">★ PI</span></td><td>{{ g.number }}</td><td>{{ g.years }}</td></tr>
+  {% for q in site.data.grants offset:1 %}<tr><td><span class="f2__logo">{% if q.logo != '' %}<img src="{{ '/images/logos/' | append: q.logo | relative_url }}" alt="{{ q.funder_short }}">{% else %}<b>{{ q.funder_short }}</b>{% endif %}</span></td><td><b>{{ q.title }}</b><span>{{ q.title_ko }}</span></td><td><span class="f2__r">Participant</span></td><td>{{ q.number }}</td><td>Ongoing</td></tr>{% endfor %}
+  </tbody></table></div>
+
+<p class="fvl">Version 3 · Card grid</p>
+<div class="f3">
+  <div class="f3__c f3__c--pi"><span class="f3__rib">★ PI</span><span class="f3__logo"><img src="{{ '/images/logos/nrf-white.png' | relative_url }}" alt="NRF"></span><h4>{{ g.title }}</h4><p>{{ g.program }} · {{ g.period }}</p><p class="f3__no">{{ g.number }}</p></div>
+  {% for q in site.data.grants offset:1 %}<div class="f3__c"><span class="f3__logo">{% if q.logo != '' %}<img src="{{ '/images/logos/' | append: q.logo | relative_url }}" alt="{{ q.funder_short }}">{% else %}<b>{{ q.funder_short }}</b>{% endif %}</span><h4>{{ q.title }}</h4><p>{{ q.funder_short }} · {{ q.program }}</p><p class="f3__no">{{ q.number }} · Participant</p></div>{% endfor %}
+</div>
+
+<p class="fvl">Version 4 · PI banner + participant strip</p>
+<div class="f4">
+  <div class="f4__pi"><span class="f4__logo"><img src="{{ '/images/logos/nrf-white.png' | relative_url }}" alt="NRF"></span><div><p class="f4__k">★ Principal Investigator · {{ g.period }}</p><h4>{{ g.title }}</h4><p class="f4__m">{{ g.funder }} · {{ g.program }} · {{ g.number }}</p></div></div>
+  <p class="f4__h">Also contributing to</p>
+  <div class="f4__row">{% for q in site.data.grants offset:1 %}<div class="f4__c"><span class="f4__l">{% if q.logo != '' %}<img src="{{ '/images/logos/' | append: q.logo | relative_url }}" alt="{{ q.funder_short }}">{% else %}<b>{{ q.funder_short }}</b>{% endif %}</span><p>{{ q.title | truncatewords: 12 }}</p><span class="f4__no">{{ q.funder_short }} · {{ q.number }}</span></div>{% endfor %}</div>
+</div>
+
+<p class="fvl">Version 5 · Summary + expandable list</p>
+<div class="f5">
+  <div class="f5__stats"><div><b>1</b><span>PI grant</span></div><div><b>{{ site.data.grants.size | minus: 1 }}</b><span>Projects as participant</span></div><div><b>3</b><span>Funding agencies</span></div><div class="f5__logos"><img src="{{ '/images/logos/nrf.png' | relative_url }}" alt=""><img src="{{ '/images/logos/keit.png' | relative_url }}" alt=""><img src="{{ '/images/logos/tipa.png' | relative_url }}" alt=""></div></div>
+  <details class="f5__d f5__d--pi" open><summary><span class="f5__l"><img src="{{ '/images/logos/nrf.png' | relative_url }}" alt="NRF"></span><span class="f5__t"><em>★ PI</em>{{ g.title }}</span><span class="f5__y">{{ g.years }}</span></summary><div class="f5__b"><p lang="ko">{{ g.title_ko }}</p><p>{{ g.funder }} · {{ g.program }} · Grant no. {{ g.number }} · {{ g.host }}</p></div></details>
+  {% for q in site.data.grants offset:1 %}<details class="f5__d"><summary><span class="f5__l">{% if q.logo != '' %}<img src="{{ '/images/logos/' | append: q.logo | relative_url }}" alt="{{ q.funder_short }}">{% else %}<b>{{ q.funder_short }}</b>{% endif %}</span><span class="f5__t"><em>Participant</em>{{ q.title }}</span><span class="f5__y">Ongoing</span></summary><div class="f5__b"><p lang="ko">{{ q.title_ko }}</p><p>{{ q.funder }} · {{ q.program }} · {{ q.number }}</p></div></details>{% endfor %}
+</div>
+
+</div></section>
+<style>
+.fsw{display:flex;flex-direction:column;gap:14px}
+.fvl{font:800 12px var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:#1d5fd6;margin:46px 0 4px}.fvl:first-child{margin-top:0}
+.f1 h4,.f3 h4,.f4 h4{margin:.3rem 0;font:800 .98rem/1.4 var(--f-head);color:#0f1d38}
+/* v1 */
+.f1{position:relative;padding-left:34px}.f1:before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(#ff8a3d,#3d8bff 30%,#c9d8f2)}
+.f1__item{position:relative;margin-bottom:14px}.f1__dot{position:absolute;left:-29px;top:22px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #8fb3ef}
+.f1__item--pi .f1__dot{width:20px;height:20px;left:-32px;border-color:#ff8a3d;box-shadow:0 0 0 5px rgba(255,138,61,.2)}
+.f1__card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem}.f1__item--pi .f1__card{border:2px solid #ffb27a;background:linear-gradient(135deg,#fff7ef,#fff)}
+.f1__top{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}.f1__logo img,.f1__logo b{height:30px;display:block}.f1__logo b{font:900 .9rem var(--f-head);color:#0b3d91;line-height:30px}
+.f1__role{font:800 .7rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#ff8a3d,#ff5a3c);padding:4px 10px;border-radius:99px}.f1__role--p{background:#e6eefc;color:#1d5bd8}
+.f1__per{margin-left:auto;font:700 .75rem var(--f-head);color:#6b7a94}.f1__ko{margin:0;color:#5a6984;font-size:.85rem}.f1__m{margin:.2rem 0 0;color:#6b7a94;font-size:.8rem}
+/* v2 */
+.f2{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px}.f2 table{width:100%;border-collapse:collapse;font-size:.85rem}
+.f2 th{text-align:left;font:800 .7rem var(--f-head);letter-spacing:.1em;text-transform:uppercase;color:#6b7a94;padding:.8rem 1rem;border-bottom:1px solid var(--line);background:#f6f9fe}
+.f2 td{padding:.8rem 1rem;border-bottom:1px solid #eef2f8;vertical-align:middle;color:#33435e}.f2 td b{display:block;color:#0f1d38;font:700 .9rem/1.35 var(--f-head)}.f2 td span{color:#6b7a94;font-size:.78rem}
+.f2__pi td{background:#fff7ef}.f2__logo img,.f2__logo b{height:30px;max-width:90px;object-fit:contain;display:block}.f2__logo b{font:900 .85rem var(--f-head);color:#0b3d91}
+.f2__r{display:inline-block;font:800 .7rem var(--f-head)!important;letter-spacing:.06em;padding:4px 10px;border-radius:99px;background:#e6eefc;color:#1d5bd8!important;white-space:nowrap}.f2__r--pi{background:linear-gradient(90deg,#ff8a3d,#ff5a3c);color:#fff!important}
+/* v3 */
+.f3{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.f3__c{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.2rem}
+.f3__c--pi{grid-column:span 2;background:linear-gradient(160deg,#0b2350,#061a3a);color:#dbe6f7;border:0;padding:1.6rem}.f3__c--pi h4{color:#fff;font-size:1.2rem}
+.f3__rib{position:absolute;top:16px;right:-6px;background:linear-gradient(90deg,#ff8a3d,#ff5a3c);color:#fff;font:800 .75rem var(--f-head);padding:5px 14px;border-radius:6px 0 0 6px;box-shadow:0 4px 10px rgba(255,90,60,.4)}
+.f3__logo img,.f3__logo b{height:34px;display:block;margin-bottom:.6rem}.f3__c--pi .f3__logo img{height:60px}.f3__logo b{font:900 1rem var(--f-head);color:#0b3d91}
+.f3 p{margin:.2rem 0;font-size:.8rem;color:#6b7a94}.f3__c--pi p{color:#b9c9e4}.f3__no{font-weight:700}
+/* v4 */
+.f4__pi{display:flex;gap:1.6rem;align-items:center;background:linear-gradient(120deg,#0b2350,#1d4fb0);border-radius:20px;padding:1.6rem 2rem;color:#dbe6f7;box-shadow:0 18px 40px -20px rgba(6,26,58,.7)}
+.f4__logo img{height:70px;display:block}.f4__k{margin:0;font:800 .75rem var(--f-head);letter-spacing:.1em;text-transform:uppercase;color:#ffb27a}.f4__pi h4{color:#fff;font-size:1.15rem}.f4__m{margin:0;font-size:.82rem;color:#b9c9e4}
+.f4__h{margin:1.2rem 0 .6rem;font:800 .75rem var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:#5a6984}
+.f4__row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.f4__c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem}
+.f4__l img,.f4__l b{height:30px;display:block;margin-bottom:.5rem}.f4__l b{font:900 .9rem var(--f-head);color:#0b3d91}.f4__c p{margin:0 0 .4rem;font:700 .84rem/1.4 var(--f-head);color:#0f1d38}.f4__no{font-size:.74rem;color:#6b7a94}
+/* v5 */
+.f5__stats{display:grid;grid-template-columns:repeat(3,auto) 1fr;gap:2rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem 1.4rem;margin-bottom:10px}
+.f5__stats b{display:block;font:900 1.8rem/1 var(--f-head);color:#1d5bd8}.f5__stats span{font-size:.78rem;color:#6b7a94}.f5__logos{display:flex;gap:1rem;justify-content:flex-end}.f5__logos img{height:30px}
+.f5__d{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}.f5__d--pi{border:2px solid #ffb27a}
+.f5__d summary{display:grid;grid-template-columns:90px 1fr auto;gap:1rem;align-items:center;padding:.8rem 1rem;cursor:pointer;list-style:none}.f5__d summary::-webkit-details-marker{display:none}
+.f5__l img,.f5__l b{height:30px;max-width:90px;object-fit:contain;display:block}.f5__l b{font:900 .85rem var(--f-head);color:#0b3d91}
+.f5__t{font:700 .9rem/1.4 var(--f-head);color:#0f1d38}.f5__t em{font-style:normal;display:inline-block;margin-right:.5rem;font:800 .65rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:#e6eefc;color:#1d5bd8;vertical-align:middle}
+.f5__d--pi .f5__t em{background:linear-gradient(90deg,#ff8a3d,#ff5a3c);color:#fff}.f5__y{font:700 .78rem var(--f-head);color:#6b7a94}
+.f5__b{padding:0 1rem 1rem calc(90px + 2rem);font-size:.82rem;color:#5a6984}.f5__b p{margin:.2rem 0}
+@media(max-width:800px){.f3{grid-template-columns:1fr}.f3__c--pi{grid-column:auto;grid-row:auto}.f4__row{grid-template-columns:1fr 1fr}.f4__pi{flex-direction:column;align-items:flex-start}.f5__stats{grid-template-columns:repeat(3,1fr)}.f5__logos{grid-column:1/-1;justify-content:flex-start}}
+</style>
