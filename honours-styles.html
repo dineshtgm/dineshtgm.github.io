@@ -1,0 +1,47 @@
+---
+layout: "default"
+title: "Honours designs"
+slug: "service"
+permalink: "/honours-styles/"
+sitemap: false
+kicker: "Preview"
+heading: "Five designs for the Honours section"
+lead: "Shown at the same column width as on the Service page. Pick one."
+---
+<section class="section"><div class="wrap hvw"><div class="hv"><p class="fvl">Version 1 · Medal mini-cards</p><p class="eyebrow">Honours</p><div class="h1">{% for s in site.data.service.honours %}<button type="button" class="aw__th h1__c" data-full="{{ '/images/awards/' | append: s.cert | append: '.jpg' | relative_url }}" data-cap="{{ s.text | escape }}"><span class="h1__m">🏅</span><span class="h1__img"><img src="{{ '/images/awards/' | append: s.cert | append: '-thumb.jpg' | relative_url }}" alt=""></span><span class="h1__y">{{ s.year }}</span><span class="h1__t">{{ s.short }}</span><span class="h1__v">{{ s.venue }}</span></button>{% endfor %}</div></div><div class="hv"><p class="fvl">Version 2 · Compact rows</p><p class="eyebrow">Honours</p><ul class="h2">{% for s in site.data.service.honours %}<li><span class="h2__img"><button type="button" class="aw__th h2__b" data-full="{{ '/images/awards/' | append: s.cert | append: '.jpg' | relative_url }}" data-cap="{{ s.text | escape }}"><img src="{{ '/images/awards/' | append: s.cert | append: '-thumb.jpg' | relative_url }}" alt=""></button></span><span class="h2__txt"><span class="h2__y">{{ s.year }}</span><b>{{ s.short }}</b><em>{{ s.venue }}</em>{% if s.extra %}<button type="button" class="aw__th h__ex" data-full="{{ '/images/awards/' | append: s.extra | append: '.jpg' | relative_url }}" data-cap="Presentation certificate, AsiaNANO 2024">+ Presentation certificate</button>{% endif %}</span></li>{% endfor %}</ul></div><div class="hv"><p class="fvl">Version 3 · Vertical timeline</p><p class="eyebrow">Honours</p><ol class="h3">{% for s in site.data.service.honours %}<li><span class="h3__dot"></span><div class="h3__card"><div><span class="h3__y">{{ s.year }}</span><b>{{ s.short }}</b><em>{{ s.venue }}</em>{% if s.extra %}<button type="button" class="aw__th h__ex" data-full="{{ '/images/awards/' | append: s.extra | append: '.jpg' | relative_url }}" data-cap="Presentation certificate, AsiaNANO 2024">+ Presentation certificate</button>{% endif %}</div><button type="button" class="aw__th h3__b" data-full="{{ '/images/awards/' | append: s.cert | append: '.jpg' | relative_url }}" data-cap="{{ s.text | escape }}"><img src="{{ '/images/awards/' | append: s.cert | append: '-thumb.jpg' | relative_url }}" alt=""></button></div></li>{% endfor %}</ol></div><div class="hv"><p class="fvl">Version 4 · Trophy list + View button</p><p class="eyebrow">Honours</p><ul class="h4">{% for s in site.data.service.honours %}<li><span class="h4__ic">🏆</span><span class="h4__txt"><b>{{ s.short }}</b><em>{{ s.venue }} · {{ s.year }}</em></span><button type="button" class="aw__th h4__btn" data-full="{{ '/images/awards/' | append: s.cert | append: '.jpg' | relative_url }}" data-cap="{{ s.text | escape }}">View</button></li>{% endfor %}</ul></div><div class="hv"><p class="fvl">Version 5 · Certificate grid with captions</p><p class="eyebrow">Honours</p><div class="h5">{% for s in site.data.service.honours %}<button type="button" class="aw__th h5__c" data-full="{{ '/images/awards/' | append: s.cert | append: '.jpg' | relative_url }}" data-cap="{{ s.text | escape }}"><img src="{{ '/images/awards/' | append: s.cert | append: '-thumb.jpg' | relative_url }}" alt=""><span class="h5__y">{{ s.year }}</span><span class="h5__cap"><b>{{ s.short }}</b><em>{{ s.venue }}</em></span></button>{% endfor %}</div></div></div></section>
+<style>
+.hvw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px}
+.fvl{font:800 12px var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:#c2410c;margin:0 0 6px}
+.aw__th{font:inherit;color:inherit;cursor:zoom-in;text-align:left;border:0;background:none;padding:0;box-shadow:none}
+.aw__th img{width:auto;height:auto;object-fit:contain;border-radius:2px;box-shadow:0 6px 14px -6px rgba(0,0,0,.35)}
+.h__ex{display:inline-block;margin-top:.3rem;font:700 .74rem var(--f-head)!important;color:#1d5bd8!important}
+/* 1 */
+.h1{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.h1__c{position:relative;display:flex!important;flex-direction:column;align-items:center;text-align:center!important;background:linear-gradient(180deg,#fffaf0,#fff)!important;border:1px solid #f1dfb8!important;border-radius:14px;padding:22px 10px 12px!important}
+.h1__m{position:absolute;top:4px;font-size:1.2rem}.h1__img{height:150px;display:grid;place-items:center;margin:8px 0}.h1__img img{max-height:150px;max-width:100%}
+.h1__y{font:900 .72rem var(--f-head);color:#b8860b}.h1__t{font:800 .84rem/1.3 var(--f-head);color:#0f1d38}.h1__v{font-size:.72rem;color:#6b7a94}
+/* 2 */
+.h2{list-style:none;margin:0;padding:0}.h2 li{display:flex;gap:1rem;align-items:center;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.h2__img{flex:none;width:70px;height:92px;display:grid;place-items:center;background:#f2f6fd;border-radius:8px}.h2__img img{max-height:84px;max-width:62px}
+.h2__txt{display:flex;flex-direction:column}.h2__y{font:800 .7rem var(--f-head);color:#c2410c;letter-spacing:.08em}.h2 b{font:800 .92rem/1.35 var(--f-head);color:#0f1d38}.h2 em{font-style:normal;font-size:.78rem;color:#6b7a94}
+/* 3 */
+.h3{list-style:none;margin:0;padding:0 0 0 22px;position:relative}.h3:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(#ff8a3d,#3d8bff)}
+.h3 li{position:relative;margin-bottom:12px}.h3__dot{position:absolute;left:-22px;top:18px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #ff8a3d}
+.h3__card{display:flex;justify-content:space-between;gap:.8rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem}
+.h3__card>div{display:flex;flex-direction:column}.h3__y{font:800 .7rem var(--f-head);color:#c2410c}.h3 b{font:800 .9rem/1.3 var(--f-head);color:#0f1d38}.h3 em{font-style:normal;font-size:.76rem;color:#6b7a94}
+.h3__b img{height:76px;max-width:60px}
+/* 4 */
+.h4{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.h4 li{display:flex;align-items:center;gap:.9rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem}
+.h4__ic{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#fff3d6,#ffe1a3);font-size:1.15rem}
+.h4__txt{flex:1;display:flex;flex-direction:column}.h4 b{font:800 .9rem/1.3 var(--f-head);color:#0f1d38}.h4 em{font-style:normal;font-size:.76rem;color:#6b7a94}
+.h4__btn{flex:none;font:700 .78rem var(--f-head)!important;color:#1d5bd8!important;border:1px solid #bcd1f3!important;border-radius:99px!important;padding:.35rem .9rem!important;background:#fff!important}.h4__btn:hover{background:#1d5bd8!important;color:#fff!important}
+/* 5 */
+.h5{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.h5__c{position:relative;display:block!important;height:230px;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#eef3fc,#e2ebf9)!important}
+.h5__c img{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-height:200px;max-width:80%;transition:transform .3s}
+.h5__c:hover img{transform:translateX(-50%) scale(1.05)}
+.h5__y{position:absolute;top:10px;left:10px;background:#c2410c;color:#fff;font:800 .7rem var(--f-head);padding:3px 8px;border-radius:99px}
+.h5__cap{position:absolute;left:0;right:0;bottom:0;padding:.6rem .8rem;background:linear-gradient(transparent,rgba(10,22,46,.88) 45%);color:#fff;display:flex;flex-direction:column}
+.h5__cap b{font:800 .82rem/1.3 var(--f-head)}.h5__cap em{font-style:normal;font-size:.7rem;color:#cfe0f5}
+.h2 b,.h2 em,.h2__y{letter-spacing:normal;word-spacing:normal}.h2 b{letter-spacing:0}.h2 em,.h3 em,.h4 em{font-weight:400}.hv{min-width:0}.h4 li{min-width:0}.h4__txt{min-width:0}
+</style>
