@@ -741,3 +741,4 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .grant--pi .grant__ko{color:#5a6984}
 .grant--pi .grant__m{color:#33435e}
 .fund__h--pi{color:#1d5bd8}
+.pg{grid-template-columns:120px minmax(0,1fr) auto}.pg__logo{width:120px;height:76px;border:0;background:none;box-shadow:none;padding:0}.pg__logo img{height:64px}@media(max-width:520px){.pg{grid-template-columns:80px minmax(0,1fr)}.pg__logo{width:80px;height:56px}.pg__logo img{height:46px}}
