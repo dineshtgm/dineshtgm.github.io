@@ -5,36 +5,26 @@ slug: "home"
 permalink: "/funding-colors/"
 sitemap: false
 kicker: "Preview"
-heading: "Five colour versions of the Funding section"
-lead: "Same layout, different colours. Pick one."
+heading: "Five light colour versions of the Funding section"
+lead: "Same layout, light colours. Pick one."
 ---
-<section class="section"><div class="wrap"><p class="fvl">Version 1 · Royal blue</p><div class="fc fc1">{% include grant.html %}</div><p class="fvl">Version 2 · Sunset orange</p><div class="fc fc2">{% include grant.html %}</div><p class="fvl">Version 3 · NRF green</p><div class="fc fc3">{% include grant.html %}</div><p class="fvl">Version 4 · Light & clean</p><div class="fc fc4">{% include grant.html %}</div><p class="fvl">Version 5 · Deep violet</p><div class="fc fc5">{% include grant.html %}</div></div></section>
-<style>
-.fvl{font:800 12px var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:#1d5fd6;margin:44px 0 12px}.fvl:first-child{margin-top:0}
+<section class="section"><div class="wrap"><p class="fvl">Version 1 · Sky blue (current)</p><div class="fc fc1">{% include grant.html %}</div><p class="fvl">Version 2 · Soft peach</p><div class="fc fc2">{% include grant.html %}</div><p class="fvl">Version 3 · Fresh mint</p><div class="fc fc3">{% include grant.html %}</div><p class="fvl">Version 4 · Lavender</p><div class="fc fc4">{% include grant.html %}</div><p class="fvl">Version 5 · Pearl & gold</p><div class="fc fc5">{% include grant.html %}</div></div></section>
+<style>.fvl{font:800 12px var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:#1d5fd6;margin:44px 0 12px}.fvl:first-child{margin-top:0}
 .fc .reveal{opacity:1!important;transform:none!important}
-/* 1 royal blue */
-.fc1 .grant--pi{background:radial-gradient(480px 240px at 100% 0%,rgba(255,255,255,.18),transparent 60%),linear-gradient(150deg,#1d4fb0,#3d8bff)}
-.fc1 .grant__pi{background:#fff;color:#1d4fb0;box-shadow:0 0 18px rgba(255,255,255,.45)}
-.fc1 .grant--pi .grant__k{color:#cfe0ff}.fc1 .fund__h--pi{color:#1d4fb0}
-/* 2 sunset */
-.fc2 .grant--pi{background:radial-gradient(480px 240px at 100% 0%,rgba(255,220,150,.35),transparent 60%),linear-gradient(150deg,#9a2a0c,#e8592a 60%,#ff8a3d)}
-.fc2 .grant__pi{background:#fff;color:#c2410c;box-shadow:0 0 18px rgba(255,255,255,.5)}
-.fc2 .grant--pi .grant__k,.fc2 .grant--pi .grant__ko,.fc2 .grant--pi .grant__m{color:#ffe4d0}
-.fc2 .pg__s{background:#fff0e6;color:#c2410c}.fc2 .fund__dot{background:#ffb27a}
-/* 3 NRF green */
-.fc3 .grant--pi{background:radial-gradient(480px 240px at 100% 0%,rgba(141,219,72,.28),transparent 60%),linear-gradient(150deg,#06372f,#0f6b56 60%,#1a9e7a)}
-.fc3 .grant__pi{background:linear-gradient(90deg,#8ddb48,#3fbf6a);color:#06372f;box-shadow:0 0 20px rgba(141,219,72,.5)}
-.fc3 .grant--pi .grant__k,.fc3 .grant--pi .grant__ko,.fc3 .grant--pi .grant__m{color:#c9f0dd}.fc3 .fund__h--pi{color:#0f6b56}
-.fc3 .fund__dot--pi{background:linear-gradient(135deg,#0f6b56,#8ddb48);box-shadow:0 0 0 4px rgba(26,158,122,.18)}
-.fc3 .pg__s{background:#e3f6ec;color:#0f6b56}.fc3 .fund__dot{background:#9fd8bd}
-/* 4 light */
-.fc4 .grant--pi{background:linear-gradient(160deg,#ffffff,#fff6ee);color:#13213d;box-shadow:0 18px 40px -22px rgba(255,138,61,.6),0 0 0 2px #ffc896}
-.fc4 .grant--pi:before{opacity:.9}
-.fc4 .grant__logo--clear img{display:none!important}.fc4 .grant__logo--clear img.grant__logo-color{display:block!important}
-.fc4 .grant--pi .grant__t{color:#0f1d38}.fc4 .grant--pi .grant__k{color:#8a6a52}.fc4 .grant--pi .grant__ko{color:#5a6984}.fc4 .grant--pi .grant__m{color:#4a5874}
-/* 5 violet */
-.fc5 .grant--pi{background:radial-gradient(480px 240px at 100% 0%,rgba(255,138,214,.25),transparent 60%),linear-gradient(150deg,#1e0b4b,#4c1d95 60%,#7c3aed)}
-.fc5 .grant__pi{background:linear-gradient(90deg,#f472b6,#a855f7);box-shadow:0 0 20px rgba(244,114,182,.55)}
-.fc5 .grant--pi .grant__k,.fc5 .grant--pi .grant__ko,.fc5 .grant--pi .grant__m{color:#e2d6ff}.fc5 .fund__h--pi{color:#6d28d9}
-.fc5 .fund__dot--pi{background:linear-gradient(135deg,#7c3aed,#f472b6)}.fc5 .pg__s{background:#f1e9ff;color:#6d28d9}.fc5 .fund__dot{background:#c4b5fd}
+.fc2 .grant--pi{background:radial-gradient(520px 260px at 100% 0%,rgba(255,170,110,.22),transparent 60%),linear-gradient(160deg,#ffffff,#fff1e6);box-shadow:0 20px 44px -24px #ffc9a099,0 0 0 1.5px #ffc9a0}
+.fc2 .grant__pi{background:linear-gradient(90deg,#ff8a3d,#ff5a3c);box-shadow:0 0 18px rgba(255,138,61,.5)}
+.fc2 .fund__h--pi{color:#c2410c}.fc2 .fund__dot--pi{background:linear-gradient(135deg,#ff8a3d,#ff5a3c)}
+.fc2 .pg__s{background:#fff0e6;color:#c2410c}.fc2 .pg{border-color:#ffc9a066}
+.fc3 .grant--pi{background:radial-gradient(520px 260px at 100% 0%,rgba(141,219,72,.2),transparent 60%),linear-gradient(160deg,#ffffff,#e9f8f0);box-shadow:0 20px 44px -24px #a8e0c399,0 0 0 1.5px #a8e0c3}
+.fc3 .grant__pi{background:linear-gradient(90deg,#1a9e7a,#3fbf6a);box-shadow:0 0 18px rgba(26,158,122,.45)}
+.fc3 .fund__h--pi{color:#0f6b56}.fc3 .fund__dot--pi{background:linear-gradient(135deg,#0f6b56,#8ddb48)}
+.fc3 .pg__s{background:#e3f6ec;color:#0f6b56}.fc3 .pg{border-color:#a8e0c366}
+.fc4 .grant--pi{background:radial-gradient(520px 260px at 100% 0%,rgba(167,139,250,.22),transparent 60%),linear-gradient(160deg,#ffffff,#f2edff);box-shadow:0 20px 44px -24px #cdbdfa99,0 0 0 1.5px #cdbdfa}
+.fc4 .grant__pi{background:linear-gradient(90deg,#a855f7,#ec4899);box-shadow:0 0 18px rgba(168,85,247,.45)}
+.fc4 .fund__h--pi{color:#6d28d9}.fc4 .fund__dot--pi{background:linear-gradient(135deg,#7c3aed,#ec4899)}
+.fc4 .pg__s{background:#f1e9ff;color:#6d28d9}.fc4 .pg{border-color:#cdbdfa66}
+.fc5 .grant--pi{background:radial-gradient(520px 260px at 100% 0%,rgba(212,160,23,.14),transparent 60%),linear-gradient(160deg,#ffffff,#f3f4f7);box-shadow:0 20px 44px -24px #e3cf9699,0 0 0 1.5px #e3cf96}
+.fc5 .grant__pi{background:linear-gradient(90deg,#d4a017,#b8860b);box-shadow:0 0 18px rgba(212,160,23,.45)}
+.fc5 .fund__h--pi{color:#8a6a10}.fc5 .fund__dot--pi{background:linear-gradient(135deg,#d4a017,#f5d36b)}
+.fc5 .pg__s{background:#fbf3dc;color:#8a6a10}.fc5 .pg{border-color:#e3cf9666}
 </style>
